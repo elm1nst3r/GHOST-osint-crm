@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🔒 Security
+
+- DOMPurify 3.4.18 → 3.5.1 (GHSA-hrxw-jjj6-2g2j). The advisory concerns the
+  `SAFE_FOR_TEMPLATES` option, which GHOST doesn't use; updated so the
+  dependency audit is clean again.
+
 ## [3.4.2] - 2026-12-08
 
 Happy festive season!
