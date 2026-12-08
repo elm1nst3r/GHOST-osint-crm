@@ -45,6 +45,7 @@
         "case_id": null,
         "case_name": null,
         "notes": "Received the Fellowship in Lothlórien. No case assigned.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e3ecf2'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%23f4f6f8'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23d7c58c'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f6dfcb'/%3E%3Cpath d='M18 27c0-10 6-16 14-16s14 6 14 16v26h-7V30H25v23h-7z' fill='%23f0dfa6'/%3E%3Cpath d='M21 27l-6-8 7 4zM43 27l6-8-7 4z' fill='%23f6dfcb'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f6dfcb'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%23f0dfa6'/%3E%3Cpath d='M21 21q11-4 22 0' fill='none' stroke='%23d8dde6' stroke-width='1.4'/%3E%3Ccircle cx='32' cy='19' r='1.4' fill='%23fff6c2'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -81,6 +82,7 @@
         "case_id": null,
         "case_name": null,
         "notes": "Hosted the Council at Rivendell. No case assigned.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e0d3dc'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%236a2f45'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23c3a35a'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f6dfcb'/%3E%3Cpath d='M18 27c0-10 6-16 14-16s14 6 14 16v26h-7V30H25v23h-7z' fill='%23251c1a'/%3E%3Cpath d='M21 27l-6-8 7 4zM43 27l6-8-7 4z' fill='%23f6dfcb'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f6dfcb'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%23251c1a'/%3E%3Cpath d='M21 21q11-4 22 0' fill='none' stroke='%23d6d6dc' stroke-width='1.4'/%3E%3Ccircle cx='32' cy='19' r='1.4' fill='%23bfe3ff'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -119,6 +121,7 @@
         "case_id": 4,
         "case_name": "Scouring of the Shire",
         "notes": "Landlord of the Prancing Pony. Forgot to send Gandalf’s letter.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23efe1c8'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%23f1ede4'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%238a5a3a'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23e8b49a'/%3E%3Cellipse cx='32' cy='28' rx='12.5' ry='12.5' fill='%23e8b49a'/%3E%3Ccircle cx='25' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='39' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 31c-1-4 0-8 2-9-1 3 0 6 1 9zM44 31c1-4 0-8-2-9 1 3 0 6-1 9z' fill='%238a7a6a'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "work",
@@ -174,6 +177,7 @@
         "case_id": 4,
         "case_name": "Scouring of the Shire",
         "notes": "Bree local; informant for the Black Riders. Sold a half-starved pony to Butterbur.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d6cdc0'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%235c4a3a'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23d9a77f'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23d9a77f'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M24 25.5l6 1M40 25.5l-6 1' fill='none' stroke='%232d2621' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-2-6-6-8-12-8s-10 2-12 8z' fill='%233d342c'/%3E%3Cpath d='M22 32c1 6 5 9 10 9s9-3 10-9c-3 3-6 4-10 4s-7-1-10-4z' fill='%2355493f'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -248,6 +252,7 @@
         "case_id": 4,
         "case_name": "Scouring of the Shire",
         "notes": "Bought up farms, mills and Bag End; brought in ruffians. Money traced to Isengard.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ddd2e4'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%235d3f74'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23e8dcc5'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cellipse cx='32' cy='28' rx='12.5' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='25' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='39' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='36' cy='33' r='1' fill='%23c0504d'/%3E%3Cpath d='M20 27c0-9 5-14 12-14s12 5 12 14c-3-4-8-6-12-6s-9 1-12 6z' fill='%232e2420'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -300,6 +305,7 @@
         "case_id": 2,
         "case_name": "Isengard Industries",
         "notes": "Niece of Théoden. Rode to the Pelennor in disguise.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e9e4f0'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%23e9e6df'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23b5a46a'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f6dfcb'/%3E%3Cpath d='M18 27c0-10 6-16 14-16s14 6 14 16v26h-7V30H25v23h-7z' fill='%23e6c46a'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f6dfcb'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%23e6c46a'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -335,6 +341,7 @@
         "case_id": 2,
         "case_name": "Isengard Industries",
         "notes": "Kept in a stupor by Gríma’s counsel until Gandalf’s visit.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e7dcc6'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%233f5d35'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23c2a14a'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23e8b49a'/%3E%3Cpath d='M19 27c0-10 6-15 13-15s13 5 13 15v11h-5V30H24v8h-5z' fill='%23cfc2a0'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23e8b49a'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 30c0 10 5 17 12 18 7-1 12-8 12-18-3 5-7 8-12 8s-9-3-12-8z' fill='%23cfc2a0'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M21 18l2-6 3 4 6-6 6 6 3-4 2 6z' fill='%23e2b33c'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -373,6 +380,7 @@
         "case_id": 2,
         "case_name": "Isengard Industries",
         "notes": "Adviser to Théoden, in Saruman’s pay.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23c9ccd2'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%231e1f24'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23e4e0d6'/%3E%3Cpath d='M19 27c0-10 6-15 13-15s13 5 13 15v11h-5V30H24v8h-5z' fill='%2317171b'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23e4e0d6'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M24 25.5l6 1M40 25.5l-6 1' fill='none' stroke='%2317171b' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M20 27c0-9 5-14 12-14s12 5 12 14c-3-4-8-6-12-6s-9 1-12 6z' fill='%2317171b'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "work",
@@ -465,6 +473,7 @@
         "case_id": 2,
         "case_name": "Isengard Industries",
         "notes": "Head of the White Council turned to Sauron. Runs Isengard Industries; later seen in the Shire as \"Sharkey\".",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23bfc6d3'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%23f3f3f6'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23c9cbd4'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cpath d='M18 27c0-10 6-16 14-16s14 6 14 16v26h-7V30H25v23h-7z' fill='%23f7f7f9'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M24 25.5l6 1M40 25.5l-6 1' fill='none' stroke='%239a9ca6' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 27c0-9 5-14 12-14s12 5 12 14c-3-4-8-6-12-6s-9 1-12 6z' fill='%23f7f7f9'/%3E%3Cpath d='M21 31c0 13 5 24 11 26 6-2 11-13 11-26-3 5-6 8-11 8s-8-3-11-8z' fill='%23e6e7ec'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -524,6 +533,7 @@
         "case_id": 3,
         "case_name": "The Fellowship",
         "notes": "Looked into the palantír of Orthanc.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ece2c8'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%235b7d6a'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23e3cf8f'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='25' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='39' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='24' r='4.2' fill='%23a85a2c'/%3E%3Ccircle cx='23' cy='19' r='4.2' fill='%23a85a2c'/%3E%3Ccircle cx='27' cy='16' r='4.2' fill='%23a85a2c'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%23a85a2c'/%3E%3Ccircle cx='37' cy='16' r='4.2' fill='%23a85a2c'/%3E%3Ccircle cx='41' cy='19' r='4.2' fill='%23a85a2c'/%3E%3Ccircle cx='43' cy='24' r='4.2' fill='%23a85a2c'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -568,6 +578,7 @@
         "case_id": 3,
         "case_name": "The Fellowship",
         "notes": "Taken by Uruk-hai at Amon Hen with Pippin; escaped into Fangorn.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d6e0ea'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%234d6c8a'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23e7dcc0'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='25' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='39' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='24' r='4.2' fill='%239b6a3c'/%3E%3Ccircle cx='23' cy='19' r='4.2' fill='%239b6a3c'/%3E%3Ccircle cx='27' cy='16' r='4.2' fill='%239b6a3c'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%239b6a3c'/%3E%3Ccircle cx='37' cy='16' r='4.2' fill='%239b6a3c'/%3E%3Ccircle cx='41' cy='19' r='4.2' fill='%239b6a3c'/%3E%3Ccircle cx='43' cy='24' r='4.2' fill='%239b6a3c'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -615,6 +626,7 @@
         "case_id": 3,
         "case_name": "The Fellowship",
         "notes": "Killed at Amon Hen defending Merry and Pippin. Had tried to take the Ring.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e3cfc9'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%237c2f2f'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%238b6a4f'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23e8b49a'/%3E%3Cpath d='M19 27c0-10 6-15 13-15s13 5 13 15v11h-5V30H24v8h-5z' fill='%238a4b2a'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23e8b49a'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%238a4b2a'/%3E%3Cpath d='M22 32c1 6 5 9 10 9s9-3 10-9c-3 3-6 4-10 4s-7-1-10-4z' fill='%238a4b2a'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -664,6 +676,7 @@
         "case_id": 3,
         "case_name": "The Fellowship",
         "notes": "Dwarf of Erebor.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e8d5c0'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%236b4a2f'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23e8b49a'/%3E%3Cellipse cx='32' cy='28' rx='12.5' ry='12.5' fill='%23e8b49a'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M24 25.5l6 1M40 25.5l-6 1' fill='none' stroke='%23a14a25' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M17 29c-1 14 6 26 15 28 9-2 16-14 15-28-4 7-9 10-15 10s-11-3-15-10z' fill='%23b4532a'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M19 25c0-9 6-14 13-14s13 5 13 14z' fill='%238d8f94'/%3E%3Crect x='30.5' y='24' width='3' height='8' fill='%236f7176'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -700,6 +713,7 @@
         "case_id": 3,
         "case_name": "The Fellowship",
         "notes": "Elf of Mirkwood, son of Thranduil.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23dbe8d4'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%2355783f'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23a2864c'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f6dfcb'/%3E%3Cpath d='M18 27c0-10 6-16 14-16s14 6 14 16v26h-7V30H25v23h-7z' fill='%23ead28a'/%3E%3Cpath d='M21 27l-6-8 7 4zM43 27l6-8-7 4z' fill='%23f6dfcb'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f6dfcb'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 27c0-9 5-14 12-14s12 5 12 14c-3-4-8-6-12-6s-9 1-12 6z' fill='%23ead28a'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -737,6 +751,7 @@
         "case_id": 3,
         "case_name": "The Fellowship",
         "notes": "Ranger met at Bree; heir of Isildur. Led the Fellowship after Moria.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d8d2c4'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%233c4636'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%236b5a43'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23d9a77f'/%3E%3Cpath d='M19 27c0-10 6-15 13-15s13 5 13 15v11h-5V30H24v8h-5z' fill='%232f251d'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23d9a77f'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%232f251d'/%3E%3Cpath d='M22 32c1 6 5 9 10 9s9-3 10-9c-3 3-6 4-10 4s-7-1-10-4z' fill='%233b2f25'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "favorite_hotel",
@@ -803,6 +818,7 @@
         "case_id": 3,
         "case_name": "The Fellowship",
         "notes": "Commissioned this investigation. Comes and goes without notice.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9dde3'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%237d8590'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cpath d='M19 27c0-10 6-15 13-15s13 5 13 15v20h-6V30H25v17h-6z' fill='%23c9ccd1'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M24 25.5l6 1M40 25.5l-6 1' fill='none' stroke='%23b4b7bc' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M21 31c0 13 5 24 11 26 6-2 11-13 11-26-3 5-6 8-11 8s-8-3-11-8z' fill='%23c9ccd1'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M20 18L38 0l6 18z' fill='%236d747f'/%3E%3Cpath d='M12 18h40l-5 3.5H17z' fill='%236d747f'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "other",
@@ -866,6 +882,7 @@
         "case_id": 1,
         "case_name": "The One Ring",
         "notes": "Met Frodo and Sam in Ithilien and let them go on.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d3dfcf'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%233f5c3b'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cpath d='M19 27c0-10 6-15 13-15s13 5 13 15v11h-5V30H24v8h-5z' fill='%236d4a2c'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%236d4a2c'/%3E%3Cpath d='M22 32c1 6 5 9 10 9s9-3 10-9c-3 3-6 4-10 4s-7-1-10-4z' fill='%238a6643'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "work",
@@ -907,6 +924,7 @@
         "case_id": 1,
         "case_name": "The One Ring",
         "notes": "Maker of the Ring. Location believed to be Barad-dûr; never seen in person.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%233a2420'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%23121214'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M18 40V24c0-10 6-15 14-15s14 5 14 15v16l-6-3V26H24v11zM20 14l-4-10 8 7zM44 14l4-10-8 7zM32 9l0-8 3 8z' fill='%231d1d22'/%3E%3Crect x='24' y='26' width='16' height='3' fill='%231d1d22'/%3E%3Cpath d='M25 30h5M34 30h5' stroke='%23ff7b1c' stroke-width='2'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -944,6 +962,7 @@
         "case_id": 1,
         "case_name": "The One Ring",
         "notes": "Held the Ring for centuries. Escaped custody in Mirkwood. Follows the Ring-bearer.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23bcc7c0'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%237d8576'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23b9c0a8'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23b9c0a8'/%3E%3Ccircle cx='27' cy='28' r='3.2' fill='%23eef4d0'/%3E%3Ccircle cx='37' cy='28' r='3.2' fill='%23eef4d0'/%3E%3Ccircle cx='27' cy='28' r='1.6' fill='%232b3a1e'/%3E%3Ccircle cx='37' cy='28' r='1.6' fill='%232b3a1e'/%3E%3Cpath d='M27 16c1 2 0 5-1 6M33 15c0 3-1 5-2 7M38 17c0 2-1 4-2 5' fill='none' stroke='%23e1e1d6' stroke-width='1.2'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "other",
@@ -1033,6 +1052,7 @@
         "case_id": 1,
         "case_name": "The One Ring",
         "notes": "Held the Ring for sixty years. Left the Shire after his birthday party; now in Rivendell.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f0d9c4'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%23a3372e'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23efe2c4'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23e8b49a'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23e8b49a'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='24' r='4.2' fill='%23e8e4dc'/%3E%3Ccircle cx='23' cy='19' r='4.2' fill='%23e8e4dc'/%3E%3Ccircle cx='27' cy='16' r='4.2' fill='%23e8e4dc'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%23e8e4dc'/%3E%3Ccircle cx='37' cy='16' r='4.2' fill='%23e8e4dc'/%3E%3Ccircle cx='41' cy='19' r='4.2' fill='%23e8e4dc'/%3E%3Ccircle cx='43' cy='24' r='4.2' fill='%23e8e4dc'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
@@ -1088,6 +1108,7 @@
         "case_id": 1,
         "case_name": "The One Ring",
         "notes": "Gardener at Bag End; with Frodo the whole way. Most reliable account of the journey.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e6dcc3'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%237a5a3a'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23efe6cf'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23d9a77f'/%3E%3Cellipse cx='32' cy='28' rx='12.5' ry='12.5' fill='%23d9a77f'/%3E%3Ccircle cx='25' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='39' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='24' r='4.2' fill='%239a6b3e'/%3E%3Ccircle cx='23' cy='19' r='4.2' fill='%239a6b3e'/%3E%3Ccircle cx='27' cy='16' r='4.2' fill='%239a6b3e'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%239a6b3e'/%3E%3Ccircle cx='37' cy='16' r='4.2' fill='%239a6b3e'/%3E%3Ccircle cx='41' cy='19' r='4.2' fill='%239a6b3e'/%3E%3Ccircle cx='43' cy='24' r='4.2' fill='%239a6b3e'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "work",
@@ -1142,6 +1163,7 @@
         "case_id": 1,
         "case_name": "The One Ring",
         "notes": "Current Ring-bearer. Inherited Bag End and the Ring from Bilbo.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23cfe3c8'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%235d7a3a'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23e9e4d0'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='24' r='4.2' fill='%235a3a22'/%3E%3Ccircle cx='23' cy='19' r='4.2' fill='%235a3a22'/%3E%3Ccircle cx='27' cy='16' r='4.2' fill='%235a3a22'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%235a3a22'/%3E%3Ccircle cx='37' cy='16' r='4.2' fill='%235a3a22'/%3E%3Ccircle cx='41' cy='19' r='4.2' fill='%235a3a22'/%3E%3Ccircle cx='43' cy='24' r='4.2' fill='%235a3a22'/%3E%3C/svg%3E",
         "locations": [
           {
             "type": "primary_residence",
