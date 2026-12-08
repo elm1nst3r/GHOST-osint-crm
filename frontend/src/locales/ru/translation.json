@@ -1840,7 +1840,9 @@
     "paletteBy": "Палитра:",
     "darkOnlyHint": "{{name}} только темный, поэтому режим не меняет его.",
     "themeAccent": "Акцент {{name}}",
-    "themeAccentShort": "Тема"
+    "themeAccentShort": "Тема",
+    "festiveFieldTitle": "Festive season",
+    "festiveFieldDescription": "Light snowfall from 1 December to 6 January. Switch it off if it distracts you."
   },
   "projectSelector": {
     "title": "Активные проекты",
