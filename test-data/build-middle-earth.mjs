@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { avatarFor } from './avatars.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const THIS_YEAR = 2026;
@@ -193,6 +194,7 @@ const people = peopleRows.map(([id, first, patronymic, last, aliases, age, categ
   case_id: caseId,
   case_name: caseId ? cases.find((c) => c.id === caseId).case_name : null,
   notes,
+  profile_picture_url: avatarFor(id),
   locations: locations[id] || [],
   osint_data: osint[id] || [],
   connections: ties.filter(([a]) => a === id).map(([, b, type, note]) => ({ person_id: b, type, ...(note ? { note } : {}) })),

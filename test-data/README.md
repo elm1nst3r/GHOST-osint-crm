@@ -22,6 +22,7 @@ screenshots. Everything in it is made up.
 | **OSINT data** | Emails, phones, usernames, websites, an IP address and a document ID |
 | **Saved records** | 4 integration records (prison register, interrogation log, town register, court rolls), with OSINT entries taken from them |
 | **To-dos** | 5, in different states |
+| **Profile pictures** | A drawn portrait for each person (`avatars.mjs`, GHOST's own, embedded as small SVG `data:` addresses) |
 
 Emails use the reserved `.example` domain, phone numbers the fictional
 `555-01xx` range, and the IP address a documentation range (`192.0.2.0/24`).

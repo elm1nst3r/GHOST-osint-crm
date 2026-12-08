@@ -93,3 +93,6 @@ cursor/
 .agents/
 *.md.backup
 *_BACKUP.md
+
+# Local promo video work (/brag)
+brag-output*/
