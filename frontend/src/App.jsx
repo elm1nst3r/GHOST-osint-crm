@@ -11,6 +11,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { DataProvider, useData } from './contexts/DataContext';
 import { UIProvider, useUI } from './contexts/UIContext';
 import { ThemeProvider, useTheme } from './contexts/ThemeContext';
+import FestiveSnow from './components/effects/FestiveSnow';
 import { ProjectProvider, useProject } from './contexts/ProjectContext';
 import { ScratchpadProvider } from './contexts/ScratchpadContext';
 import { ModulesProvider, useModules } from './contexts/ModulesContext';
@@ -675,6 +676,7 @@ const AppShell = () => {
 
 const App = () => (
   <ThemeProvider>
+    <FestiveSnow />
     <BrowserRouter>
       <AuthProvider>
         <ProjectProvider>

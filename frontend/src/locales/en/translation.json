@@ -1840,7 +1840,9 @@
     "paletteBy": "Palette:",
     "darkOnlyHint": "{{name}} is dark only, so the mode doesn’t change it.",
     "themeAccent": "The accent of {{name}}",
-    "themeAccentShort": "Theme"
+    "themeAccentShort": "Theme",
+    "festiveFieldTitle": "Festive season",
+    "festiveFieldDescription": "Light snowfall from 1 December to 6 January. Switch it off if it distracts you."
   },
   "projectSelector": {
     "title": "Active project",

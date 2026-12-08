@@ -31,6 +31,7 @@ const DEFAULTS = {
   accent: 'blue',       // one of ACCENT_PRESETS ids, or 'auto' = the theme's own
   density: 'comfortable', // 'comfortable' | 'compact'
   surface: 'solid',     // 'solid' | 'glass'
+  festive: true,        // snow in the festive season (utils/season.js)
 };
 
 const prefersDark = () =>
@@ -134,6 +135,7 @@ export const ThemeProvider = ({ children }) => {
   const setAccent    = useCallback((accent)    => setSettings((s) => ({ ...s, accent })), []);
   const setDensity   = useCallback((density)   => setSettings((s) => ({ ...s, density })), []);
   const setSurface   = useCallback((surface)   => setSettings((s) => ({ ...s, surface })), []);
+  const setFestive   = useCallback((festive)   => setSettings((s) => ({ ...s, festive })), []);
 
   const theme = activeTheme(settings, instanceDefault);
   // Compatibility API for the old boolean dark-mode toggle
@@ -154,6 +156,7 @@ export const ThemeProvider = ({ children }) => {
       accent: settings.accent, setAccent,
       density: settings.density, setDensity,
       surface: settings.surface, setSurface,
+      festive: settings.festive !== false, setFestive,
       darkMode, setDarkMode, toggleDarkMode,
       accentPresets: ACCENT_PRESETS,
     }}>
