@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.4.3] - 2026-12-08
+
 ### 🔒 Security
 
 - DOMPurify 3.4.18 → 3.5.1 (GHSA-hrxw-jjj6-2g2j). The advisory concerns the
