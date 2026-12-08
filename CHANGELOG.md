@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.4.2] - 2026-12-08
+
+Happy festive season!
+
+### ✨ Added
+
+- **A little snow.** From 1 December to 6 January a few flakes drift down
+  the screen and a thin layer of snow builds up along the bottom (never
+  more than about 12 px). It sits behind dialogs, never gets in the way of
+  a click, and stays still when your system asks for reduced motion.
+  Settings → Appearance → Festive season switches it off.
+
 ## [3.4.1] - 2026-11-22
 
 ### 🐛 Fixed

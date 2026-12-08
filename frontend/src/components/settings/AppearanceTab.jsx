@@ -89,6 +89,7 @@ const AppearanceTab = () => {
     accent, setAccent,
     density, setDensity,
     surface, setSurface,
+    festive, setFestive,
     accentPresets,
   } = useTheme();
 
@@ -215,6 +216,20 @@ const AppearanceTab = () => {
             { value: 'glass', label: t('appearanceTab.glass') },
           ]}
         />
+      </Field>
+
+      <Field title={t('appearanceTab.festiveFieldTitle')} description={t('appearanceTab.festiveFieldDescription')}>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={festive}
+          aria-label={t('appearanceTab.festiveFieldTitle')}
+          onClick={() => setFestive(!festive)}
+          className={`relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors duration-150
+            focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-primary/50 ${festive ? 'bg-accent-primary' : 'bg-slate-300 dark:bg-slate-600'}`}
+        >
+          <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-150 ${festive ? 'translate-x-5.5 rtl:-translate-x-5.5' : 'translate-x-0.5 rtl:-translate-x-0.5'}`} />
+        </button>
       </Field>
 
       <p className="text-xs text-slate-400 dark:text-slate-500 mt-4">
