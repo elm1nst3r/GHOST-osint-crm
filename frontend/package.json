@@ -56,5 +56,8 @@
     "vite": "^8.3.8",
     "vitest": "^5.1.0",
     "vitest-browser-react": "^2.3.0"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
   }
 }
