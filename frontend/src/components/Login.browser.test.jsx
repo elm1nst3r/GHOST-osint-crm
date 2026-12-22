@@ -47,6 +47,17 @@ async function enterPassword(screen) {
 beforeEach(() => i18n.changeLanguage('en'));
 afterEach(() => vi.restoreAllMocks());
 
+test('shows the name and logo set in Settings, not a fixed one (discussion #139)', async () => {
+  fakeServer(signedOut);
+  const logo = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+  const screen = await render(
+    <ThemeProvider><AuthProvider><Login onLogin={() => {}} appName="Garden Club" appLogo={logo} /></AuthProvider></ThemeProvider>,
+  );
+  await expect.element(screen.getByRole('heading', { name: 'Garden Club' })).toBeVisible();
+  expect(document.querySelector('img').getAttribute('src')).toBe(logo);
+  expect(document.body.textContent).not.toMatch(/ghost|osint/i);
+});
+
 test('password, then a code from the authenticator app', async () => {
   fakeServer({
     ...signedOut,

@@ -160,7 +160,7 @@ const SECTIONS = {
 const AppShell = () => {
   const { t, i18n } = useTranslation();
   const { authenticated, currentUser, authLoading, sessionWait, retrySessionNow, mfaSetupRequired, handleLogin, handleLogout } = useAuth();
-  const { refreshAll, appSettings, fetchBusinesses, fetchTools } = useData();
+  const { refreshAll, appSettings, brandingKnown, fetchBusinesses, fetchTools } = useData();
   const { refetchProjects, activeProjectId } = useProject();
   const {
     activeSection, setActiveSection,
@@ -383,7 +383,14 @@ const AppShell = () => {
   }
 
   if (!authenticated) {
-    return mfaSetupRequired ? <TwoFactorSetupGate /> : <Login onLogin={handleLogin} />;
+    if (mfaSetupRequired) return <TwoFactorSetupGate />;
+    return (
+      <Login
+        onLogin={handleLogin}
+        appName={brandingKnown ? appSettings.appName : ''}
+        appLogo={brandingKnown ? appSettings.appLogo : null}
+      />
+    );
   }
 
   return (
