@@ -137,7 +137,9 @@ const SecondStep = ({ methods, onDone, onRestart }) => {
   );
 };
 
-const Login = ({ onLogin }) => {
+// appName / appLogo: Settings → General. An empty name means it isn't known yet
+// (the heading keeps its height, so nothing jumps when it arrives).
+const Login = ({ onLogin, appName, appLogo }) => {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const { completeLogin } = useAuth();
@@ -188,11 +190,15 @@ const Login = ({ onLogin }) => {
       {theme.effect === 'matrix' && <Suspense fallback={null}><MatrixRain /></Suspense>}
       <div className="relative max-w-md w-full space-y-8">
         <div>
-          <div className="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900">
-            <LogIn className="h-6 w-6 text-blue-600 dark:text-blue-300" />
-          </div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white">
-            GHOST OSINT CRM
+          {appLogo ? (
+            <img src={appLogo} alt="" className="mx-auto h-12 w-12 object-contain rounded-lg" />
+          ) : (
+            <div className="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900">
+              <LogIn className="h-6 w-6 text-blue-600 dark:text-blue-300" />
+            </div>
+          )}
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white wrap-break-word">
+            {appName || '\u00a0'}
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
             {t('login.subtitle')}

@@ -20,6 +20,10 @@ const readCachedAppSettings = () => {
   }
 };
 
+const hasCachedAppSettings = () => {
+  try { return !!localStorage.getItem(APP_SETTINGS_CACHE_KEY); } catch { return false; }
+};
+
 const cacheAppSettings = (settings) => {
   try { localStorage.setItem(APP_SETTINGS_CACHE_KEY, JSON.stringify(settings)); } catch { /* storage unavailable */ }
 };
@@ -54,6 +58,9 @@ export const DataProvider = ({ children }) => {
   const transactionsLoadedRef = useRef(0);
 
   const [appSettings, setAppSettings] = useState(readCachedAppSettings);
+  // False only on a browser's first visit, until the server has answered: the
+  // sign-in page then shows no name rather than flashing the default one.
+  const [brandingKnown, setBrandingKnown] = useState(hasCachedAppSettings);
   const { setInstanceDefaultTheme } = useTheme();
 
   // Load the real, server-side branding once on mount (works before login —
@@ -76,8 +83,14 @@ export const DataProvider = ({ children }) => {
           return updated;
         });
       })
-      .catch((err) => console.error('Error fetching branding settings:', err));
+      .catch((err) => console.error('Error fetching branding settings:', err))
+      .finally(() => setBrandingKnown(true));
   }, [setInstanceDefaultTheme]);
+
+  // The browser tab shows the instance's name too, signed in or not.
+  useEffect(() => {
+    if (brandingKnown && appSettings.appName) document.title = appSettings.appName;
+  }, [brandingKnown, appSettings.appName]);
 
   // Fetch people from a given offset. offset=0 replaces the list; offset>0 appends.
   const fetchPeople = useCallback(async (offset = 0) => {
@@ -230,7 +243,7 @@ export const DataProvider = ({ children }) => {
       assets, setAssets, fetchAssets, assetsMeta, loadMoreAssets,
       cryptoWallets, setCryptoWallets, fetchCryptoWallets, cryptoWalletsMeta, loadMoreCryptoWallets,
       transactions, setTransactions, fetchTransactions, transactionsMeta, loadMoreTransactions,
-      appSettings, setAppSettings: persistAppSettings, handleAppNameChange,
+      appSettings, brandingKnown, setAppSettings: persistAppSettings, handleAppNameChange,
       refreshAll,
     }}>
       {children}
