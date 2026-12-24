@@ -2,7 +2,7 @@ import { useState, useEffect, useEffectEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FileText, Filter, User } from 'lucide-react';
 import { auditLogsAPI } from '../utils/authAPI';
-import { formatDateTime } from '../utils/format';
+import { formatDateTime, dayStart, dayEnd } from '../utils/format';
 
 // Old and new values are stored as text, often JSON (a whole address list,
 // or a full record on create/delete). Pretty-printed and wrapped inside the
@@ -58,7 +58,9 @@ const AuditLogs = () => {
   const loadLogs = async () => {
     try {
       setLoading(true);
-      const data = await auditLogsAPI.getAll(filters);
+      const data = await auditLogsAPI.getAll({
+        ...filters, start_date: dayStart(filters.start_date), end_date: dayEnd(filters.end_date),
+      });
       setLogs(data.logs);
       setTotal(data.total);
       setError('');
@@ -72,8 +74,8 @@ const AuditLogs = () => {
   const loadStats = async () => {
     try {
       const data = await auditLogsAPI.getStats({
-        start_date: filters.start_date,
-        end_date: filters.end_date
+        start_date: dayStart(filters.start_date),
+        end_date: dayEnd(filters.end_date)
       });
       setStats(data);
     } catch (err) {

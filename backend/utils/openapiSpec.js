@@ -1239,7 +1239,7 @@ const spec = {
           intParam('user_id', 'Filter by the user who made the change'),
           queryParam('action', 'Filter by action'),
           queryParam('start_date', 'Entries at or after this timestamp'),
-          queryParam('end_date', 'Entries at or before this timestamp'),
+          queryParam('end_date', 'Entries up to this day (included) or timestamp'),
           ...paginationParams.map((param) => ({ ...param, schema: { type: 'integer', default: param.schema.default } })),
         ],
       }),
@@ -1259,7 +1259,7 @@ const spec = {
         admin: true,
         params: [
           queryParam('start_date', 'Count entries at or after this timestamp'),
-          queryParam('end_date', 'Count entries at or before this timestamp'),
+          queryParam('end_date', 'Count entries up to this day (included) or timestamp'),
         ],
       }),
     },

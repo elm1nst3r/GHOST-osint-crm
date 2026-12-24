@@ -1,5 +1,10 @@
 // File: backend/config/database.js
-const { Pool } = require('pg');
+const { Pool, types } = require('pg');
+
+// Send DATE columns as the plain day ("2026-06-15"). By default pg turns them
+// into midnight in the server's time zone, which reads as the day before in
+// some browsers, and in the edit forms when the server is east of UTC.
+types.setTypeParser(types.builtins.DATE, (value) => value);
 
 // Database connection pool
 const pool = new Pool({

@@ -6,6 +6,7 @@ import { assetsAPI, modelOptionsAPI, casesAPI, transactionsAPI } from '../utils/
 import { useData } from '../contexts/DataContext';
 import { useProject } from '../contexts/ProjectContext';
 import { optionLabel } from '../utils/optionLabels';
+import { localToday } from '../utils/format';
 
 const inputClass = 'w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-hidden focus:border-blue-500 dark:bg-gray-700 dark:text-white';
 const labelClass = 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1';
@@ -98,7 +99,7 @@ const AddEditAssetForm = ({ asset, onClose }) => {
         person_id: holderKind === 'person' ? holderId || null : null,
         business_id: holderKind === 'business' ? holderId || null : null,
         external: holderKind === 'external' ? holderExternal || null : null,
-        occurred_on: holderDate || null,
+        occurred_on: holderDate || localToday(),
       };
     }
     try {
@@ -111,7 +112,7 @@ const AddEditAssetForm = ({ asset, onClose }) => {
             to_person_id: holderKind === 'person' ? holderId || null : null,
             to_business_id: holderKind === 'business' ? holderId || null : null,
             to_external: holderKind === 'external' ? holderExternal || null : null,
-            occurred_on: holderDate || new Date().toISOString().slice(0, 10),
+            occurred_on: holderDate || localToday(),
             case_id: form.case_id || null,
             project_id: asset.project_id,
           });

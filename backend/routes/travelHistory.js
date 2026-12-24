@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { wallClock } = require('../utils/dates');
 const { pool } = require('../config/database');
 const { requireAuth } = require('../middleware/auth');
 const { validateIdParam } = require('../middleware/validation');
@@ -41,8 +42,8 @@ router.post('/people/:id/travel-history', requireAuth, validateIdParam, validate
     latitude, longitude, arrival_date, departure_date, purpose, transportation_mode, notes
   } = req.body;
 
-  const parsedArrival = arrival_date ? new Date(arrival_date) : null;
-  const parsedDeparture = departure_date ? new Date(departure_date) : null;
+  const parsedArrival = wallClock(arrival_date);
+  const parsedDeparture = wallClock(departure_date);
 
   try {
     // travel_history is always created as a sub-resource of a person (issue
@@ -83,8 +84,8 @@ router.put('/travel-history/:id', requireAuth, validateIdParam, validate(TravelH
     latitude, longitude, arrival_date, departure_date, purpose, transportation_mode, notes
   } = req.body;
 
-  const parsedArrival = arrival_date ? new Date(arrival_date) : null;
-  const parsedDeparture = departure_date ? new Date(departure_date) : null;
+  const parsedArrival = wallClock(arrival_date);
+  const parsedDeparture = wallClock(departure_date);
 
   try {
     const existing = await pool.query('SELECT project_id FROM travel_history WHERE id = $1', [travelId]);
