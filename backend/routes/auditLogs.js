@@ -4,6 +4,7 @@ const router = express.Router();
 const { pool } = require('../config/database');
 const { requireAdmin } = require('../middleware/auth');
 const { apiLimiter } = require('../middleware/rateLimiters');
+const { untilSql } = require('../utils/dates');
 
 
 router.use(apiLimiter);
@@ -60,7 +61,7 @@ router.get('/', requireAdmin, async (req, res) => {
     }
 
     if (end_date) {
-      query += ` AND al.created_at <= $${valueIndex++}`;
+      query += ` AND ${untilSql('al.created_at', end_date, valueIndex++)}`;
       values.push(end_date);
     }
 
@@ -100,7 +101,7 @@ router.get('/', requireAdmin, async (req, res) => {
     }
 
     if (end_date) {
-      countQuery += ` AND al.created_at <= $${countIndex++}`;
+      countQuery += ` AND ${untilSql('al.created_at', end_date, countIndex++)}`;
       countValues.push(end_date);
     }
 
@@ -165,19 +166,19 @@ router.get('/stats', requireAdmin, async (req, res) => {
     let valueIndex = 1;
 
     if (start_date) {
-      dateFilter += ` AND created_at >= $${valueIndex++}`;
+      dateFilter += ` AND al.created_at >= $${valueIndex++}`;
       values.push(start_date);
     }
 
     if (end_date) {
-      dateFilter += ` AND created_at <= $${valueIndex++}`;
+      dateFilter += ` AND ${untilSql('al.created_at', end_date, valueIndex++)}`;
       values.push(end_date);
     }
 
     // Get stats by action
     const actionStats = await pool.query(
       `SELECT action, COUNT(*) as count
-       FROM audit_logs
+       FROM audit_logs al
        WHERE 1=1 ${dateFilter}
        GROUP BY action
        ORDER BY count DESC`,
@@ -187,7 +188,7 @@ router.get('/stats', requireAdmin, async (req, res) => {
     // Get stats by entity type
     const entityStats = await pool.query(
       `SELECT entity_type, COUNT(*) as count
-       FROM audit_logs
+       FROM audit_logs al
        WHERE 1=1 ${dateFilter}
        GROUP BY entity_type
        ORDER BY count DESC`,

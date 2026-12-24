@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest';
 import i18n from '../i18n';
-import { ageFrom, personAge, formatDay, formatDate, formatDateTime, formatNumber } from './format';
+import { localToday, dayStart, dayEnd, ageFrom, personAge, formatDay, formatDate, formatDateTime, formatNumber } from './format';
 
 const originalTz = process.env.TZ;
 beforeAll(() => { process.env.TZ = 'America/Los_Angeles'; }); // west of UTC
@@ -86,4 +86,17 @@ describe('personAge and formatDay (discussion #140)', () => {
     expect(formatDay('2020-06-15T00:00:00.000Z')).toBe('Jun 15, 2020');
     expect(formatDay(null)).toBe('');
   });
+});
+
+test('a filter day covers the whole day in the viewer\'s time zone', () => {
+  const inside = new Date(2026, 10, 21, 23, 59, 30).getTime();
+  expect(Date.parse(dayStart('2026-11-21'))).toBe(new Date(2026, 10, 21).getTime());
+  expect(Date.parse(dayEnd('2026-11-21'))).toBeGreaterThan(inside);
+  expect(Date.parse(dayEnd('2026-11-21'))).toBeLessThan(new Date(2026, 10, 22).getTime());
+  expect(dayStart('')).toBe('');
+});
+
+test('today is the viewer\'s day, also late in the evening and early in the morning', () => {
+  expect(localToday(new Date(2026, 5, 5, 23, 30))).toBe('2026-06-05');
+  expect(localToday(new Date(2026, 5, 5, 0, 30))).toBe('2026-06-05');
 });

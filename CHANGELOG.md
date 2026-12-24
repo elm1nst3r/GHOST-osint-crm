@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.5.1] - 2026-12-24
+
+### 🐛 Fixed
+
+- **Transaction dates no longer show a day early** in time zones west of UTC,
+  such as the Americas: in lists, ledgers, reports, custody chains and the
+  graph. The API now sends calendar days as `2026-06-15` instead of
+  `2026-06-15T00:00:00.000Z`.
+- **Travel dates show the day you typed**, whatever your time zone. Late
+  evening trips could show a day late, early morning ones a day early.
+- **The audit log's end date includes that day**, and both dates follow your
+  time zone, like the times in the list.
+- **The audit log's statistics work with a date filter.** They failed with an
+  error as soon as a date was set.
+- **An asset's holder without a date gets your today**, not UTC's, which is
+  already tomorrow on an American evening.
+- **Editing a record no longer moves its date back a day** when the backend
+  runs outside Docker on a machine east of UTC.
+
 ## [3.5.0] - 2026-12-24
 
 ### ✨ Added

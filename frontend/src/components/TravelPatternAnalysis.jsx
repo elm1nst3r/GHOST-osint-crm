@@ -12,7 +12,7 @@ import { travelHistoryAPI } from '../utils/api';
 import { TRAVEL_PURPOSES, TRANSPORTATION_MODES } from '../utils/constants';
 import { optionLabel, translateOptions } from '../utils/optionLabels';
 import { OSM_TILE_URL, OSM_ATTRIBUTION, OSM_TILE_REFERRER_POLICY } from '../utils/mapConstants';
-import { formatDate } from '../utils/format';
+import { formatDay } from '../utils/format';
 
 const TravelPatternAnalysis = ({ personId, personName }) => {
   const { t } = useTranslation();
@@ -161,7 +161,7 @@ const TravelPatternAnalysis = ({ personId, personName }) => {
     return t('travelPatternAnalysis.daysDuration', { count: days });
   };
 
-  const showDate = (date) => formatDate(date, { dateStyle: 'medium' }, t('personDetailModal.notAvailable'));
+  const showDate = (date) => formatDay(date) || t('personDetailModal.notAvailable');
 
   const loadTravelData = useEffectEvent(() => fetchTravelData());
   useEffect(() => {

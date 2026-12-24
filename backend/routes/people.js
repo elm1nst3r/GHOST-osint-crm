@@ -363,11 +363,7 @@ router.put('/:id', requireAuth, validateIdParam, validate(PersonUpdateSchema), a
     if (oldPerson.category !== category) changes.category = { oldValue: oldPerson.category, newValue: category };
     if (oldPerson.status !== status) changes.status = { oldValue: oldPerson.status, newValue: status };
     if (oldPerson.deceased !== newPerson.deceased) changes.deceased = { oldValue: oldPerson.deceased, newValue: newPerson.deceased };
-    // DATE columns arrive as Date objects at local midnight: compare the text.
-    const isoDay = (d) => (d ? d.toLocaleDateString('en-CA') : null); // YYYY-MM-DD
-    if (isoDay(oldPerson.date_of_death) !== isoDay(newPerson.date_of_death)) {
-      changes.date_of_death = { oldValue: isoDay(oldPerson.date_of_death), newValue: isoDay(newPerson.date_of_death) };
-    }
+    if (oldPerson.date_of_death !== newPerson.date_of_death) changes.date_of_death = { oldValue: oldPerson.date_of_death, newValue: newPerson.date_of_death };
     if (oldPerson.case_name !== personCase.case_name) changes.case_name = { oldValue: oldPerson.case_name, newValue: personCase.case_name };
     if (oldPerson.case_id !== personCase.case_id) changes.case_id = { oldValue: oldPerson.case_id, newValue: personCase.case_id };
     if (oldPerson.notes !== (notes || null)) changes.notes = { oldValue: oldPerson.notes, newValue: notes || null };

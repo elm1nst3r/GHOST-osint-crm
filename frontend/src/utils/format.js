@@ -67,8 +67,9 @@ export const ageFrom = (dateOfBirth, today = new Date()) => {
 
 const day = (value) => (value ? String(value).slice(0, 10) : null);
 
-/** A calendar day from the database ('' if none). The API sends DATE columns
- *  as midnight UTC, which formatDate would show as the day before west of UTC. */
+/** The day as written in the value ('' if none), whatever the viewer's time
+ *  zone: for calendar days, and for travel times, which are local to the
+ *  place and stored as if UTC. */
 export const formatDay = (value, options) => formatDate(day(value), options);
 
 /** Age now, or at death. null when the birth date is missing, and for someone
@@ -78,3 +79,11 @@ export const personAge = (person, today = new Date()) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(day(person.date_of_death) || '');
   return m ? ageFrom(person.date_of_birth, new Date(+m[1], +m[2] - 1, +m[3])) : null;
 };
+
+/** A day picked in a filter → the moments it starts and ends for the viewer. */
+export const dayStart = (value) => (value ? new Date(`${value}T00:00:00`).toISOString() : '');
+export const dayEnd = (value) => (value ? new Date(`${value}T23:59:59.999`).toISOString() : '');
+
+/** Today as "2026-06-15" on the viewer's calendar (toISOString gives UTC's). */
+export const localToday = (now = new Date()) =>
+  [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
