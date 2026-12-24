@@ -5,6 +5,8 @@ import { Building2, Search, Plus, Edit2, Trash2, Users, MapPin, Phone, Mail, Glo
 import { businessAPI } from '../utils/api';
 import { useData } from '../contexts/DataContext';
 import { useUI } from '../contexts/UIContext';
+import { entryId, matchesEntryId } from '../utils/entryId';
+import { isolateList } from '../utils/bidi';
 
 const BusinessList = () => {
   const { t } = useTranslation();
@@ -17,6 +19,8 @@ const BusinessList = () => {
   const filteredBusinesses = businesses.filter(business => {
     const matchesSearch = searchTerm === '' ||
       business.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (business.trade_names || []).some(name => name.toLowerCase().includes(searchTerm.toLowerCase())) ||
+      matchesEntryId('business', business.id, searchTerm) ||
       (business.owner_name && business.owner_name.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (business.city && business.city.toLowerCase().includes(searchTerm.toLowerCase()));
     
@@ -130,8 +134,12 @@ const BusinessList = () => {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-slate-100">{business.name}</h3>
-                  {business.type && (
-                    <p className="text-sm text-gray-500 dark:text-gray-400">{business.type}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <span className="font-mono text-xs">{entryId('business', business.id)}</span>
+                    {business.type && ` · ${business.type}`}
+                  </p>
+                  {business.trade_names?.length > 0 && (
+                    <p className="text-sm text-gray-500 dark:text-gray-400">{t('businessList.tradeNamesLabel', { names: isolateList(business.trade_names) })}</p>
                   )}
                 </div>
               </div>
@@ -177,6 +185,13 @@ const BusinessList = () => {
                 </div>
               )}
               
+              {business.no_owner && (
+                <div className="flex items-center text-sm">
+                  <User className="w-4 h-4 me-2 text-gray-400 dark:text-slate-500" />
+                  <span className="text-gray-600 dark:text-gray-400">{t('businessList.noOwner')}</span>
+                </div>
+              )}
+
               {business.city && (
                 <div className="flex items-center text-sm">
                   <MapPin className="w-4 h-4 me-2 text-gray-400 dark:text-slate-500" />

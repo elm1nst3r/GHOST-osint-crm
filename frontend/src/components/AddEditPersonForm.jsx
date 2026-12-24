@@ -16,7 +16,7 @@ import ConnectionsSection from './person-form/ConnectionsSection';
 import CustomFieldsSection from './person-form/CustomFieldsSection';
 
 const EMPTY_FORM = {
-  firstName: '', lastName: '', patronymic: '', aliases: [], dateOfBirth: '', category: '',
+  firstName: '', lastName: '', patronymic: '', aliases: [], dateOfBirth: '', deceased: false, dateOfDeath: '', category: '',
   status: '', crmStatus: '', caseName: '', profilePictureUrl: '', notes: '',
   osintData: [], attachments: [], connections: [], locations: [], custom_fields: {},
 };
@@ -96,6 +96,8 @@ const AddEditPersonForm = () => {
         patronymic: person.patronymic || '',
         aliases: person.aliases || [],
         dateOfBirth: person.date_of_birth ? person.date_of_birth.split('T')[0] : '',
+        deceased: !!person.deceased,
+        dateOfDeath: person.date_of_death ? person.date_of_death.split('T')[0] : '',
         category: person.category || '',
         status: person.status || '',
         crmStatus: person.crm_status || '',
@@ -149,6 +151,7 @@ const AddEditPersonForm = () => {
       osintData: osintRef.current?.withPending(formData.osintData) ?? formData.osintData,
       connections: connectionsRef.current?.withPending(formData.connections) ?? formData.connections,
       dateOfBirth: formData.dateOfBirth || null,
+      dateOfDeath: (formData.deceased && formData.dateOfDeath) || null,
     };
     try {
       if (person) await peopleAPI.update(person.id, data);
@@ -237,6 +240,16 @@ const AddEditPersonForm = () => {
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t('personForm.dateOfBirth')}</label>
               <input type="date" value={formData.dateOfBirth} onChange={e => set('dateOfBirth', e.target.value)} className={inputClass} />
+              <label className="mt-3 flex items-center gap-x-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                <input type="checkbox" checked={formData.deceased} onChange={e => set('deceased', e.target.checked)} className="rounded-sm border-gray-300 dark:border-slate-600" />
+                {t('deceased.badge')}
+              </label>
+              {formData.deceased && (
+                <div className="mt-3">
+                  <label htmlFor="person-date-of-death" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t('deceased.dateOfDeathOptional')}</label>
+                  <input id="person-date-of-death" type="date" min={formData.dateOfBirth || undefined} value={formData.dateOfDeath} onChange={e => set('dateOfDeath', e.target.value)} className={inputClass} />
+                </div>
+              )}
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t('personForm.category')}</label>

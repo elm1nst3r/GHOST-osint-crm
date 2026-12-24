@@ -14,7 +14,9 @@ import { useData } from '../contexts/DataContext';
 import { useUI } from '../contexts/UIContext';
 import { useProject } from '../contexts/ProjectContext';
 import { formatPersonName } from '../utils/personName';
-import { ageFrom } from '../utils/format';
+import DeceasedBadge from './DeceasedBadge';
+import { personAge } from '../utils/format';
+import { matchesEntryId } from '../utils/entryId';
 
 // From this many people on, the card list is virtualized (VirtualList)
 const VIRTUAL_THRESHOLD = 150;
@@ -34,6 +36,7 @@ const PeopleList = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterCategory, setFilterCategory] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
+  const [filterDeceased, setFilterDeceased] = useState(''); // '', 'yes' or 'no'
   const [filterLastModified, setFilterLastModified] = useState('');
   const [filterCase, setFilterCase] = useState('');
   const [cases, setCases] = useState([]);
@@ -55,8 +58,6 @@ const PeopleList = () => {
   const getFullName = (person) => {
     return formatPersonName(person);
   };
-
-  const getAge = ageFrom;
 
   const getTimeAgo = (date) => {
     const now = new Date();
@@ -95,15 +96,17 @@ const PeopleList = () => {
     const fullName = getFullName(person);
     const matchesSearch = searchTerm === '' || 
       fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      matchesEntryId('person', person.id, searchTerm) ||
       (person.aliases && person.aliases.some(alias => alias.toLowerCase().includes(searchTerm.toLowerCase()))) ||
       (person.case_name && person.case_name.toLowerCase().includes(searchTerm.toLowerCase()));
     
     const matchesCategory = filterCategory === '' || person.category === filterCategory;
     const matchesStatus = filterStatus === '' || person.status === filterStatus;
+    const matchesDeceased = filterDeceased === '' || !!person.deceased === (filterDeceased === 'yes');
     const matchesCase = filterCase === '' || person.case_name === filterCase;
     const matchesTimeFilter = isWithinTimeFilter(person, filterLastModified);
     
-    return matchesSearch && matchesCategory && matchesStatus && matchesCase && matchesTimeFilter;
+    return matchesSearch && matchesCategory && matchesStatus && matchesDeceased && matchesCase && matchesTimeFilter;
   });
 
   const handleDelete = async (id) => {
@@ -146,7 +149,8 @@ const PeopleList = () => {
               <div className="min-w-0">
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 wrap-break-word">
                   {getFullName(person)}
-                  {person.date_of_birth && <span className="text-slate-500 dark:text-slate-400 font-normal ms-2">({getAge(person.date_of_birth)})</span>}
+                  {personAge(person) !== null && <span className="text-slate-500 dark:text-slate-400 font-normal ms-2">({personAge(person)})</span>}
+                  <DeceasedBadge person={person} />
                 </h3>
                 {person.aliases?.length > 0 && <p className="text-sm text-slate-500 dark:text-slate-400">{t('peopleList.akaLabel', { aliases: isolateList(person.aliases) })}</p>}
               </div>
@@ -172,6 +176,14 @@ const PeopleList = () => {
     fetchCases();
   });
   useEffect(() => onActiveProjectIdChange(), [activeProjectId]);
+
+  // The table sorts, so it needs everyone, not just the first page. Each
+  // batch that arrives changes people.length and asks for the next; a failed
+  // request changes nothing and stops here.
+  const loadRest = useEffectEvent(() => { loadMorePeople(1000); });
+  useEffect(() => {
+    if (viewMode === 'table' && peopleMeta.hasMore) loadRest();
+  }, [viewMode, peopleMeta.hasMore, people.length]);
 
   return (
     <div className="p-6">
@@ -272,6 +284,16 @@ const PeopleList = () => {
             ))}
           </select>
           <select
+            aria-label={t('deceased.filterLabel')}
+            value={filterDeceased}
+            onChange={(e) => setFilterDeceased(e.target.value)}
+            className="input-base w-auto"
+          >
+            <option value="">{t('deceased.filterAll')}</option>
+            <option value="no">{t('deceased.filterNo')}</option>
+            <option value="yes">{t('deceased.badge')}</option>
+          </select>
+          <select
             value={filterLastModified}
             onChange={(e) => setFilterLastModified(e.target.value)}
             className="input-base w-auto"
@@ -325,11 +347,12 @@ const PeopleList = () => {
                 <div>
                   <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
                     {getFullName(person)}
-                    {person.date_of_birth && (
+                    {personAge(person) !== null && (
                       <span className="text-slate-500 dark:text-slate-400 font-normal ms-2">
-                        ({getAge(person.date_of_birth)})
+                        ({personAge(person)})
                       </span>
                     )}
+                    <DeceasedBadge person={person} />
                   </h3>
                   {person.aliases && person.aliases.length > 0 && (
                     <p className="text-sm text-slate-500 dark:text-slate-400">{t('peopleList.akaLabel', { aliases: isolateList(person.aliases) })}</p>

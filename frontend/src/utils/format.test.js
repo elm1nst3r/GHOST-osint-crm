@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest';
 import i18n from '../i18n';
-import { ageFrom, formatDate, formatDateTime, formatNumber } from './format';
+import { ageFrom, personAge, formatDay, formatDate, formatDateTime, formatNumber } from './format';
 
 const originalTz = process.env.TZ;
 beforeAll(() => { process.env.TZ = 'America/Los_Angeles'; }); // west of UTC
@@ -67,5 +67,23 @@ describe('ageFrom', () => {
   test('no date, or not a date', () => {
     expect(ageFrom(null)).toBeNull();
     expect(ageFrom('unknown')).toBeNull();
+  });
+});
+
+describe('personAge and formatDay (discussion #140)', () => {
+  const today = new Date('2026-12-24T12:00:00');
+  const born = { date_of_birth: '1950-06-15T00:00:00.000Z' };
+  test('stops at the date of death', () => {
+    expect(personAge({ ...born, deceased: false }, today)).toBe(76);
+    expect(personAge({ ...born, deceased: true, date_of_death: '2020-06-14T00:00:00.000Z' }, today)).toBe(69);
+    expect(personAge({ ...born, deceased: true, date_of_death: '2020-06-15' }, today)).toBe(70);
+  });
+  test('no age when the date of death or birth is unknown', () => {
+    expect(personAge({ ...born, deceased: true, date_of_death: null }, today)).toBeNull();
+    expect(personAge({ deceased: true, date_of_death: '2020-06-15' }, today)).toBeNull();
+  });
+  test('the date is not moved a day earlier west of UTC', () => {
+    expect(formatDay('2020-06-15T00:00:00.000Z')).toBe('Jun 15, 2020');
+    expect(formatDay(null)).toBe('');
   });
 });

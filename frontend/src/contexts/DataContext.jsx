@@ -93,14 +93,18 @@ export const DataProvider = ({ children }) => {
   }, [brandingKnown, appSettings.appName]);
 
   // Fetch people from a given offset. offset=0 replaces the list; offset>0 appends.
-  const fetchPeople = useCallback(async (offset = 0) => {
+  const fetchPeople = useCallback(async (offset = 0, limit = PAGE_SIZE) => {
     try {
-      const { data, meta } = await peopleAPI.getAll({ limit: PAGE_SIZE, offset, project_id: activeProjectId });
+      const { data, meta } = await peopleAPI.getAll({ limit, offset, project_id: activeProjectId });
       if (offset === 0) {
         setPeople(data);
         peopleLoadedRef.current = data.length;
       } else {
-        setPeople(prev => [...prev, ...data]);
+        // Someone added meanwhile shifts the pages: never list anyone twice.
+        setPeople(prev => {
+          const known = new Set(prev.map(p => p.id));
+          return [...prev, ...data.filter(p => !known.has(p.id))];
+        });
         peopleLoadedRef.current += data.length;
       }
       setPeopleMeta({ total: meta.total, hasMore: meta.hasMore });
@@ -109,8 +113,8 @@ export const DataProvider = ({ children }) => {
     }
   }, [activeProjectId]);
 
-  const loadMorePeople = useCallback(async () => {
-    await fetchPeople(peopleLoadedRef.current);
+  const loadMorePeople = useCallback(async (limit = PAGE_SIZE) => {
+    await fetchPeople(peopleLoadedRef.current, limit);
   }, [fetchPeople]);
 
   const fetchBusinesses = useCallback(async () => {

@@ -196,3 +196,25 @@ describe('scratchpad schemas', () => {
     expect(ScratchpadSettingsSchema.safeParse({ corner: 'middle' }).success).toBe(false);
   });
 });
+
+describe('business trade names and people bulk delete (discussion #140)', () => {
+  const { BusinessUpdateSchema, PeopleBulkDeleteSchema } = require('./schemas');
+
+  test('trade names are trimmed and deduplicated', () => {
+    const r = BusinessUpdateSchema.safeParse({ name: 'Acme', trade_names: [' Shop ', 'Shop', ''], no_owner: true });
+    expect(r.data).toMatchObject({ trade_names: ['Shop'], no_owner: true });
+  });
+
+  test('fields that are not sent stay undefined, so the route keeps what is stored', () => {
+    const r = BusinessUpdateSchema.safeParse({ name: 'Acme' });
+    expect(r.data.trade_names).toBeUndefined();
+    expect(r.data.no_owner).toBeUndefined();
+  });
+
+  test('bulk delete needs 1 to 500 ids', () => {
+    expect(PeopleBulkDeleteSchema.safeParse({ ids: [1, 2] }).success).toBe(true);
+    for (const ids of [[], ['1; DROP'], [0], Array(501).fill(1)]) {
+      expect(PeopleBulkDeleteSchema.safeParse({ ids }).success).toBe(false);
+    }
+  });
+});

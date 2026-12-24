@@ -347,6 +347,8 @@ const AdvancedSearch = ({ onSelectPerson, onClose }) => {
       last_name: person.last_name,
       aliases: person.aliases?.join(', ') || '',
       date_of_birth: person.date_of_birth || '',
+      deceased: person.deceased ? 'yes' : '',
+      date_of_death: person.date_of_death || '',
       category: person.category || '',
       status: person.status || '',
       crm_status: person.crm_status || '',

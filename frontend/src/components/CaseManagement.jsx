@@ -14,7 +14,8 @@ import { useData } from '../contexts/DataContext';
 import { useUI } from '../contexts/UIContext';
 import { useProject } from '../contexts/ProjectContext';
 import { formatPersonName } from '../utils/personName';
-import { formatDate, ageFrom } from '../utils/format';
+import DeceasedBadge from './DeceasedBadge';
+import { formatDate, personAge } from '../utils/format';
 
 const CaseManagement = () => {
   const { t } = useTranslation();
@@ -196,7 +197,6 @@ const CaseManagement = () => {
 
   const getFullName = (person) => formatPersonName(person);
 
-  const getAge = ageFrom;
 
   const getTimeAgo = (date) => {
     const now = new Date();
@@ -546,11 +546,12 @@ const CaseManagement = () => {
                           <div>
                             <p className="font-medium">
                               {getFullName(person)}
-                              {person.date_of_birth && (
+                              {personAge(person) !== null && (
                                 <span className="text-gray-500 dark:text-slate-400 ms-2">
-                                  ({getAge(person.date_of_birth)})
+                                  ({personAge(person)})
                                 </span>
                               )}
+                              <DeceasedBadge person={person} />
                             </p>
                             <p className="text-sm text-gray-600 dark:text-gray-400">
                               {optionLabel(t, 'person_category', person.category)} • {optionLabel(t, 'person_status', person.status)}

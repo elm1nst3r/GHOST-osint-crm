@@ -36,7 +36,7 @@ const shape = (...schemas) =>
 
 // route file → union of schema keys used by that route's POST/PUT handlers
 const ROUTE_SCHEMAS = {
-  'people.js': shape(S.PersonCreateSchema, S.PersonUpdateSchema, S.PersonOsintAppendSchema),
+  'people.js': shape(S.PersonCreateSchema, S.PersonUpdateSchema, S.PersonOsintAppendSchema, S.PeopleBulkDeleteSchema),
   'businesses.js': shape(S.BusinessCreateSchema, S.BusinessUpdateSchema),
   'tools.js': shape(S.ToolCreateSchema, S.ToolUpdateSchema, S.ToolBulkImportSchema, S.ToolCredentialSchema,
     S.ToolRunSchema, S.ToolExportSchema, S.ToolFileImportSchema),

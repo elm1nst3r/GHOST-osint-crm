@@ -7,6 +7,8 @@ import { useUI } from '../contexts/UIContext';
 import TransactionTable from './TransactionTable';
 import EntityLedger from './EntityLedger';
 import ReportGenerator from './ReportGenerator';
+import { entryId } from '../utils/entryId';
+import { isolateList } from '../utils/bidi';
 import { useModules } from '../contexts/ModulesContext';
 import { formatDate } from '../utils/transactionFormat';
 
@@ -44,7 +46,12 @@ const BusinessDetailModal = ({ business, onClose }) => {
               <div className="w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center"><Building2 className="w-6 h-6 text-indigo-600 dark:text-indigo-400" /></div>
               <div>
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white">{business.name}</h2>
-                {business.industry && <p className="text-sm text-gray-500 dark:text-gray-400">{business.industry}</p>}
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <span className="font-mono text-xs">{entryId('business', business.id)}</span>
+                  {business.industry && ` · ${business.industry}`}
+                </p>
+                {business.trade_names?.length > 0 && <p className="text-sm text-gray-500 dark:text-gray-400">{t('businessList.tradeNamesLabel', { names: isolateList(business.trade_names) })}</p>}
+                {business.no_owner && <p className="text-sm text-gray-500 dark:text-gray-400">{t('businessList.noOwner')}</p>}
               </div>
             </div>
             <div className="flex gap-x-2">

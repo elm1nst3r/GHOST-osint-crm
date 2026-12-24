@@ -1,13 +1,13 @@
 // File: frontend/src/components/PeopleTableView.jsx
 // Table view for people with inline editing, quick-add, and bulk operations
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useMemo } from 'react';
 import { connectionCount } from '../utils/connectionView';
 import { useTranslation } from 'react-i18next';
 import Papa from 'papaparse';
 import {
   Save, X, Edit2, Trash2, Eye, Plus, Upload, Download,
-  UserPlus, Link as LinkIcon, Check, AlertCircle
+  UserPlus, Link as LinkIcon, Check, AlertCircle, ArrowUp, ArrowDown, ArrowUpDown
 } from 'lucide-react';
 import { peopleAPI } from '../utils/api';
 import { PERSON_CATEGORIES, PERSON_STATUSES } from '../utils/constants';
@@ -16,6 +16,12 @@ import { useModelOptions } from '../utils/useModelOptions';
 import BulkRelationshipTool from './BulkRelationshipTool';
 import { formatPersonName } from '../utils/personName';
 import { useProject } from '../contexts/ProjectContext';
+import DeceasedBadge from './DeceasedBadge';
+import { entryId } from '../utils/entryId';
+import { formatDate } from '../utils/format';
+import { sortPeople, nextSort } from '../utils/sortPeople';
+
+const BULK_DELETE_MAX = 500; // the API's limit per request
 
 const PeopleTableView = ({
   people,
@@ -44,6 +50,8 @@ const PeopleTableView = ({
   const [bulkData, setBulkData] = useState('');
   const [selectedRows, setSelectedRows] = useState(new Set());
   const [showBulkRelationships, setShowBulkRelationships] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [sort, setSort] = useState(null); // { key, dir } or null: newest first, as loaded
   const fileInputRef = useRef(null);
 
   const getFullName = (person) => formatPersonName(person);
@@ -51,6 +59,16 @@ const PeopleTableView = ({
   // Connected people in either direction (#112), from the API's
   // connections + incoming_connections, not just the people on this page.
   const getRelationshipCount = (personId) => connectionCount(people.find(p => p.id === personId));
+
+  const sortedPeople = useMemo(() => sortPeople(people, sort, {
+    category: (p) => optionLabel(t, 'person_category', p.category),
+    status: (p) => optionLabel(t, 'person_status', p.status),
+  }), [people, sort, t]);
+
+  // Rows a filter hides don't count as selected: they must not be deleted
+  // unseen.
+  const selectedIds = people.filter(p => selectedRows.has(p.id)).map(p => p.id);
+  const allSelected = people.length > 0 && selectedIds.length === people.length;
 
   // Start editing a row
   const handleEdit = (person) => {
@@ -159,6 +177,23 @@ const PeopleTableView = ({
     }
   };
 
+  // Delete the selected people
+  const deleteSelected = async () => {
+    if (!window.confirm(t('peopleTableView.confirmDeleteSelected', { count: selectedIds.length }))) return;
+    setDeleting(true);
+    try {
+      for (let i = 0; i < selectedIds.length; i += BULK_DELETE_MAX) {
+        await peopleAPI.bulkDelete(selectedIds.slice(i, i + BULK_DELETE_MAX));
+      }
+      setSelectedRows(new Set());
+    } catch (error) {
+      console.error('Error deleting people:', error);
+      alert(t('peopleTableView.errorDeleteSelected', { message: error.message }));
+    }
+    setDeleting(false);
+    fetchPeople();
+  };
+
   // Toggle row selection
   const toggleRowSelection = (personId) => {
     const newSelection = new Set(selectedRows);
@@ -172,11 +207,7 @@ const PeopleTableView = ({
 
   // Select all rows
   const selectAll = () => {
-    if (selectedRows.size === people.length) {
-      setSelectedRows(new Set());
-    } else {
-      setSelectedRows(new Set(people.map(p => p.id)));
-    }
+    setSelectedRows(allSelected ? new Set() : new Set(people.map(p => p.id)));
   };
 
   // Handle CSV import
@@ -306,6 +337,27 @@ const PeopleTableView = ({
     return colors[category] || 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400';
   };
 
+  // A column heading that sorts: A→Z, Z→A, then back to newest first.
+  const renderSortHeader = (key, label) => {
+    const dir = sort?.key === key ? sort.dir : null;
+    const Icon = dir === 'asc' ? ArrowUp : dir === 'desc' ? ArrowDown : ArrowUpDown;
+    return (
+      <th
+        aria-sort={dir === 'asc' ? 'ascending' : dir === 'desc' ? 'descending' : 'none'}
+        className="px-4 py-3 text-start text-xs font-semibold text-gray-700 dark:text-slate-300"
+      >
+        <button
+          type="button"
+          onClick={() => setSort(nextSort(sort, key))}
+          className="flex items-center gap-x-1 uppercase tracking-wider hover:text-gray-900 dark:hover:text-white"
+        >
+          {label}
+          <Icon aria-hidden="true" className={`w-3 h-3 shrink-0 ${dir ? '' : 'opacity-40'}`} />
+        </button>
+      </th>
+    );
+  };
+
   return (
     <div className="space-y-4">
       {/* Toolbar */}
@@ -352,13 +404,22 @@ const PeopleTableView = ({
             />
           </div>
 
-          {selectedRows.size > 0 && (
+          {selectedIds.length > 0 && (
             <div className="flex items-center gap-x-2 bg-blue-50 px-4 py-2 rounded-lg">
               <Check className="w-4 h-4 text-blue-600" />
               <span className="text-sm font-medium text-blue-800">
-                {t('peopleTableView.selectedCount', { count: selectedRows.size })}
+                {t('peopleTableView.selectedCount', { count: selectedIds.length })}
               </span>
               <button
+                onClick={deleteSelected}
+                disabled={deleting}
+                className="px-2 py-1 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 disabled:opacity-50 flex items-center gap-x-1"
+              >
+                <Trash2 className="w-4 h-4" />
+                {t('peopleTableView.deleteSelected')}
+              </button>
+              <button
+                title={t('peopleTableView.clearSelection')}
                 onClick={() => setSelectedRows(new Set())}
                 className="text-blue-600 hover:text-blue-800"
               >
@@ -489,21 +550,24 @@ const PeopleTableView = ({
                 <th className="px-4 py-3 text-start">
                   <input
                     type="checkbox"
-                    checked={selectedRows.size === people.length && people.length > 0}
+                    checked={allSelected}
+                    aria-label={t('peopleTableView.selectAll')}
                     onChange={selectAll}
                     className="rounded-sm border-gray-300 dark:border-slate-600"
                   />
                 </th>
-                <th className="px-4 py-3 text-start text-xs font-semibold text-gray-700 dark:text-slate-300 uppercase tracking-wider">{t('peopleTableView.columnName')}</th>
-                <th className="px-4 py-3 text-start text-xs font-semibold text-gray-700 dark:text-slate-300 uppercase tracking-wider">{t('peopleTableView.columnCategory')}</th>
-                <th className="px-4 py-3 text-start text-xs font-semibold text-gray-700 dark:text-slate-300 uppercase tracking-wider">{t('peopleTableView.columnStatus')}</th>
-                <th className="px-4 py-3 text-start text-xs font-semibold text-gray-700 dark:text-slate-300 uppercase tracking-wider">{t('peopleTableView.columnCase')}</th>
-                <th className="px-4 py-3 text-start text-xs font-semibold text-gray-700 dark:text-slate-300 uppercase tracking-wider">{t('peopleTableView.columnConnections')}</th>
+                {renderSortHeader('id', t('peopleTableView.columnId'))}
+                {renderSortHeader('name', t('peopleTableView.columnName'))}
+                {renderSortHeader('category', t('peopleTableView.columnCategory'))}
+                {renderSortHeader('status', t('peopleTableView.columnStatus'))}
+                {renderSortHeader('case', t('peopleTableView.columnCase'))}
+                {renderSortHeader('connections', t('peopleTableView.columnConnections'))}
+                {renderSortHeader('created', t('peopleTableView.columnCreated'))}
                 <th className="px-4 py-3 text-end text-xs font-semibold text-gray-700 dark:text-slate-300 uppercase tracking-wider">{t('peopleTableView.columnActions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-slate-700">
-              {people.map((person, index) => (
+              {sortedPeople.map((person, index) => (
                 <tr
                   key={person.id}
                   className={`hover:bg-blue-50/30 dark:hover:bg-blue-900/20 transition-colors ${
@@ -515,9 +579,13 @@ const PeopleTableView = ({
                       type="checkbox"
                       checked={selectedRows.has(person.id)}
                       onChange={() => toggleRowSelection(person.id)}
+                      aria-label={t('peopleTableView.selectRow', { name: getFullName(person) })}
                       className="rounded-sm border-gray-300 dark:border-slate-600"
                     />
                   </td>
+
+                  {/* Entry ID */}
+                  <td className="px-4 py-3 whitespace-nowrap font-mono text-xs text-gray-600 dark:text-gray-400">{entryId('person', person.id)}</td>
 
                   {/* Name */}
                   <td className="px-4 py-3">
@@ -539,7 +607,7 @@ const PeopleTableView = ({
                         />
                       </div>
                     ) : (
-                      <div className="font-medium text-gray-900 dark:text-slate-100">{getFullName(person)}</div>
+                      <div className="font-medium text-gray-900 dark:text-slate-100">{getFullName(person)}<DeceasedBadge person={person} /></div>
                     )}
                   </td>
 
@@ -605,6 +673,9 @@ const PeopleTableView = ({
                       </span>
                     </div>
                   </td>
+
+                  {/* Created */}
+                  <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">{formatDate(person.created_at)}</td>
 
                   {/* Actions */}
                   <td className="px-4 py-3">

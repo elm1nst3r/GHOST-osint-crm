@@ -4,6 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { X, Plus, Trash2, Pencil, MapPin, Building2, User, Users, Phone, Mail, Globe } from 'lucide-react';
 import { businessAPI, peopleAPI } from '../utils/api';
 import { formatPersonName } from '../utils/personName';
+import { isolateList } from '../utils/bidi';
+import { findSameNamed, parseTradeNames } from '../utils/businessNames';
+import { entryId } from '../utils/entryId';
 import { useProject } from '../contexts/ProjectContext';
 
 const AddEditBusinessForm = ({ business, onSave, onCancel }) => {
@@ -27,6 +30,7 @@ const AddEditBusinessForm = ({ business, onSave, onCancel }) => {
     website: '',
     owner_person_id: null,
     owner_business_id: null,
+    no_owner: false,
     registration_number: '',
     registration_date: '',
     status: 'active',
@@ -34,6 +38,8 @@ const AddEditBusinessForm = ({ business, onSave, onCancel }) => {
     notes: ''
   });
   
+  // As typed; split into trade_names when saving.
+  const [tradeNames, setTradeNames] = useState('');
   const [newEmployee, setNewEmployee] = useState({ name: '', person_id: null, is_decision_maker: false, role: '', department: '', email: '', notes: '' });
   const [editingEmployee, setEditingEmployee] = useState(null);
   const [showEmployeeForm, setShowEmployeeForm] = useState(false);
@@ -65,12 +71,13 @@ const AddEditBusinessForm = ({ business, onSave, onCancel }) => {
       return;
     }
 
+    const payload = { ...formData, trade_names: parseTradeNames(tradeNames) };
     try {
       let savedBusiness;
       if (business) {
-        savedBusiness = await businessAPI.update(business.id, formData);
+        savedBusiness = await businessAPI.update(business.id, payload);
       } else {
-        savedBusiness = await businessAPI.create({ ...formData, project_id: activeProjectId });
+        savedBusiness = await businessAPI.create({ ...payload, project_id: activeProjectId });
       }
       onSave(savedBusiness);
     } catch (error) {
@@ -183,6 +190,7 @@ const AddEditBusinessForm = ({ business, onSave, onCancel }) => {
     fetchPeople();
     fetchBusinesses();
     if (business) {
+      setTradeNames((business.trade_names || []).join('; '));
       setFormData({
         name: business.name || '',
         type: business.type || '',
@@ -201,6 +209,7 @@ const AddEditBusinessForm = ({ business, onSave, onCancel }) => {
         website: business.website || '',
         owner_person_id: business.owner_person_id,
         owner_business_id: business.owner_business_id ?? null,
+        no_owner: !!business.no_owner,
         registration_number: business.registration_number || '',
         registration_date: business.registration_date ? business.registration_date.split('T')[0] : '',
         status: business.status || 'active',
@@ -210,6 +219,9 @@ const AddEditBusinessForm = ({ business, onSave, onCancel }) => {
     }
   });
   useEffect(() => onBusinessActiveProjectIdChange(), [business, activeProjectId]);
+
+  // The same company entered twice, under its legal name and its trade name.
+  const sameNamed = findSameNamed([formData.name, ...parseTradeNames(tradeNames)], businesses, business?.id);
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
@@ -240,6 +252,23 @@ const AddEditBusinessForm = ({ business, onSave, onCancel }) => {
                   className="w-full px-3 py-2 border rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                   required
                 />
+              </div>
+
+              <div className="col-span-2">
+                <label htmlFor="business-trade-names" className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">{t('businessForm.tradeNames')}</label>
+                <input
+                  id="business-trade-names"
+                  type="text"
+                  value={tradeNames}
+                  onChange={(e) => setTradeNames(e.target.value)}
+                  className="w-full px-3 py-2 border rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                />
+                <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">{t('businessForm.tradeNamesHint')}</p>
+                {sameNamed.length > 0 && (
+                  <p role="status" className="mt-2 px-3 py-2 text-sm rounded-md bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400">
+                    {t('businessForm.sameNamed', { names: isolateList(sameNamed.map(b => `${b.name} (${entryId('business', b.id)})`)) })}
+                  </p>
+                )}
               </div>
               
               <div>
@@ -273,11 +302,15 @@ const AddEditBusinessForm = ({ business, onSave, onCancel }) => {
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">{t('businessForm.owner')}</label>
                 <select
-                  value={formData.owner_person_id || ''}
-                  onChange={(e) => setFormData({ ...formData, owner_person_id: e.target.value ? parseInt(e.target.value) : null })}
+                  aria-label={t('businessForm.owner')}
+                  value={formData.no_owner ? 'none' : formData.owner_person_id || ''}
+                  onChange={(e) => setFormData(e.target.value === 'none'
+                    ? { ...formData, no_owner: true, owner_person_id: null, owner_business_id: null }
+                    : { ...formData, no_owner: false, owner_person_id: e.target.value ? parseInt(e.target.value) : null })}
                   className="w-full px-3 py-2 border rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="">{t('businessForm.noOwnerSelected')}</option>
+                  <option value="none">{t('businessForm.ownerNone')}</option>
                   {people.map(person => (
                     <option key={person.id} value={person.id}>
                       {person.first_name} {person.last_name}
@@ -290,7 +323,7 @@ const AddEditBusinessForm = ({ business, onSave, onCancel }) => {
                 <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">{t('businessForm.ownerBusiness')}</label>
                 <select
                   value={formData.owner_business_id || ''}
-                  onChange={(e) => setFormData({ ...formData, owner_business_id: e.target.value ? parseInt(e.target.value) : null })}
+                  onChange={(e) => setFormData({ ...formData, owner_business_id: e.target.value ? parseInt(e.target.value) : null, no_owner: formData.no_owner && !e.target.value })}
                   className="w-full px-3 py-2 border rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="">{t('businessForm.noOwnerBusinessSelected')}</option>
