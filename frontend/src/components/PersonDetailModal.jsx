@@ -2,6 +2,7 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { optionLabel } from '../utils/optionLabels';
+import { entryId } from '../utils/entryId';
 import { isolateList } from '../utils/bidi';
 import { User, Edit2, X, Database, Mail, Phone, Globe, MapPin, Hash, Link, Briefcase, Tag, Network, FileText, Trash2, Search } from 'lucide-react';
 const GraphView = lazy(() => import('./graph/GraphView'));
@@ -26,7 +27,8 @@ const findingsOf = (osint) => (Array.isArray(osint.sources) ? osint.sources : (o
 const SHOWN_SOURCES = 5;
 // Tabs that belong to a module an admin can switch off.
 const TAB_MODULE = { records: 'tools', transactions: 'transactions', ledger: 'transactions', assets: 'assets', files: 'files' };
-import { formatDate, ageFrom } from '../utils/format';
+import DeceasedBadge from './DeceasedBadge';
+import { personAge, formatDay } from '../utils/format';
 import ShowInGraphButton from './ShowInGraphButton';
 
 const PersonDetailModal = () => {
@@ -127,8 +129,6 @@ const PersonDetailModal = () => {
 
   const getFullName = (person) => formatPersonName(person);
 
-  const getAge = ageFrom;
-
   const getOsintIcon = (type) => {
     const icons = {
       'Social Media': <Database className="w-5 h-5" />,
@@ -174,12 +174,14 @@ const PersonDetailModal = () => {
               <div>
                 <h2 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-gray-100 wrap-break-word">
                   {getFullName(person)}
-                  {person.date_of_birth && (
+                  {personAge(person) !== null && (
                     <span className="text-gray-500 dark:text-slate-400 font-normal text-lg ms-2">
-                      ({getAge(person.date_of_birth)} years old)
+                      ({person.deceased ? t('deceased.diedAged', { age: personAge(person) }) : `${personAge(person)} years old`})
                     </span>
                   )}
+                  <DeceasedBadge person={person} />
                 </h2>
+                <p className="font-mono text-xs text-gray-500 dark:text-slate-400">{entryId('person', person.id)}</p>
                 {person.aliases && person.aliases.length > 0 && (
                   <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">{t('peopleList.akaLabel', { aliases: isolateList(person.aliases) })}</p>
                 )}
@@ -280,7 +282,13 @@ const PersonDetailModal = () => {
                         {person.date_of_birth && (
                           <div className="flex justify-between">
                             <span className="font-medium text-gray-600 dark:text-gray-400">{t('personDetailModal.dateOfBirthLabel')}</span>
-                            <span className="font-semibold text-gray-900 dark:text-gray-100">{formatDate(person.date_of_birth)}</span>
+                            <span className="font-semibold text-gray-900 dark:text-gray-100">{formatDay(person.date_of_birth)}</span>
+                          </div>
+                        )}
+                        {person.date_of_death && (
+                          <div className="flex justify-between">
+                            <span className="font-medium text-gray-600 dark:text-gray-400">{t('deceased.dateOfDeathLabel')}</span>
+                            <span className="font-semibold text-gray-900 dark:text-gray-100">{formatDay(person.date_of_death)}</span>
                           </div>
                         )}
                       </div>

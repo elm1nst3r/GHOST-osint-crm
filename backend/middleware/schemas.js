@@ -86,6 +86,8 @@ const personBaseFields = {
   patronymic: optStr(255),
   date_of_birth: dateString,
   dateOfBirth: dateString,
+  deceased: z.boolean().optional(),
+  dateOfDeath: dateString,
   category: optStr(1000),
   status: optStr(1000),
   crmStatus: optStr(1000),
@@ -174,6 +176,12 @@ const businessBaseFields = {
   // A business can be owned by another business, so ownership chains (holding
   // companies, shells) are representable rather than collapsing to one hop.
   owner_business_id: optId(),
+  // Known to have no owner, e.g. a government body (discussion #140).
+  no_owner: z.boolean().optional(),
+  // "Doing business as". No default: a client that doesn't send the field
+  // must not clear it (the route keeps the stored names).
+  trade_names: z.array(z.string().trim().max(255)).max(50)
+    .transform((names) => [...new Set(names.filter(Boolean))]).optional(),
   employees: optArray(employeeSchema),
   case_id: optId(),
 };
@@ -348,6 +356,11 @@ const SsoCreateSchema = z.object({ role: z.enum(['admin', 'user']).optional() })
 // Sections switched off for the whole instance (utils/modules.js).
 const SettingsModulesSchema = z.object({
   disabled: z.array(z.enum(require('../utils/modules').SWITCHABLE_MODULES)).max(20),
+});
+
+// Deleting the people selected in the table view (discussion #140).
+const PeopleBulkDeleteSchema = z.object({
+  ids: z.array(z.number().int().positive()).min(1).max(500),
 });
 
 // Appending OSINT data found by an integration to a person (issue #96).
@@ -842,6 +855,7 @@ module.exports = {
   IntegrationDraftMapSchema,
   SettingsToolsSchema,
   PersonOsintAppendSchema,
+  PeopleBulkDeleteSchema,
   ToolImportRowSchema,
   ToolCreateSchema,
   ToolUpdateSchema,

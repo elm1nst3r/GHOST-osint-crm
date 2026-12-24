@@ -255,6 +255,7 @@ const spec = {
       },
       PersonCreate: toSchema(S.PersonCreateSchema),
       PersonUpdate: toSchema(S.PersonUpdateSchema),
+      PeopleBulkDelete: toSchema(S.PeopleBulkDeleteSchema),
       BusinessCreate: toSchema(S.BusinessCreateSchema),
       BusinessUpdate: toSchema(S.BusinessUpdateSchema),
       ToolCreate: toSchema(S.ToolCreateSchema),
@@ -452,6 +453,14 @@ const spec = {
       projectScoped: true,
       listParams: [...paginationParams, caseParam],
     }),
+    '/people/bulk-delete': {
+      post: op('People', 'Delete many people in one request', {
+        mcp: false,
+        body: ref('PeopleBulkDelete'),
+        description: 'All or nothing: refused (403) if any of them is in a project the caller is not a member of. '
+          + 'Ids that no longer exist are ignored. Answers { deletedIds }.',
+      }),
+    },
     '/people/{id}/osint': {
       post: op('People', 'Add OSINT data entries to a person', {
         params: [idParam], body: ref('PersonOsintAppend'),

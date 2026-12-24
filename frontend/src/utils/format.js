@@ -64,3 +64,17 @@ export const ageFrom = (dateOfBirth, today = new Date()) => {
   if (today.getMonth() < birth.mo || (today.getMonth() === birth.mo && today.getDate() < birth.d)) age -= 1;
   return age;
 };
+
+const day = (value) => (value ? String(value).slice(0, 10) : null);
+
+/** A calendar day from the database ('' if none). The API sends DATE columns
+ *  as midnight UTC, which formatDate would show as the day before west of UTC. */
+export const formatDay = (value, options) => formatDate(day(value), options);
+
+/** Age now, or at death. null when the birth date is missing, and for someone
+ *  who died on an unknown date: today's age would be wrong. */
+export const personAge = (person, today = new Date()) => {
+  if (!person.deceased) return ageFrom(person.date_of_birth, today);
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(day(person.date_of_death) || '');
+  return m ? ageFrom(person.date_of_birth, new Date(+m[1], +m[2] - 1, +m[3])) : null;
+};

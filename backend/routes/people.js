@@ -3,10 +3,11 @@ const express = require('express');
 const { applyOutcome } = require('../utils/geocodeOutcome');
 const { mergeOsintFindings } = require('../utils/osintFindings');
 const router = express.Router();
+const { deathFields } = require('../utils/personDeath');
 const { pool } = require('../config/database');
 const { requireAuth } = require('../middleware/auth');
 const { validateIdParam } = require('../middleware/validation');
-const { validate, PersonCreateSchema, PersonUpdateSchema, PersonOsintAppendSchema } = require('../middleware/schemas');
+const { validate, PersonCreateSchema, PersonUpdateSchema, PersonOsintAppendSchema, PeopleBulkDeleteSchema } = require('../middleware/schemas');
 const logAudit = require('../utils/logAudit');
 const { apiLimiter } = require('../middleware/rateLimiters');
 const { syncPersonConnections, addReverseConnections } = require('./relationships');
@@ -92,7 +93,7 @@ router.get('/', requireAuth, async (req, res) => {
 // POST / — create person
 router.post('/', requireAuth, validate(PersonCreateSchema), async (req, res) => {
   const {
-    firstName, lastName, patronymic, aliases, dateOfBirth, category, status, crmStatus,
+    firstName, lastName, patronymic, aliases, dateOfBirth, deceased, dateOfDeath, category, status, crmStatus,
     caseName, case_id, project_id, profilePictureUrl, notes, osintData, attachments, connections,
     locations, custom_fields
   } = req.body;
@@ -157,11 +158,12 @@ router.post('/', requireAuth, validate(PersonCreateSchema), async (req, res) => 
   // connections is intentionally not written here (issue #83) -- it's now
   // backed by the relationships table, synced below once the person exists.
   const query = `
-    INSERT INTO people (first_name, last_name, patronymic, aliases, date_of_birth, category, status, crm_status, case_name, case_id, project_id, profile_picture_url, notes, osint_data, attachments, locations, custom_fields)
-    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
+    INSERT INTO people (first_name, last_name, patronymic, aliases, date_of_birth, category, status, crm_status, case_name, case_id, project_id, profile_picture_url, notes, osint_data, attachments, locations, custom_fields, deceased, date_of_death)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)
     RETURNING *, CONCAT_WS(' ', first_name, NULLIF(patronymic, ''), NULLIF(last_name, '')) as full_name;
   `;
 
+  const death = deathFields({ deceased, dateOfDeath });
   const values = [
     firstName,
     lastName || null,
@@ -179,7 +181,9 @@ router.post('/', requireAuth, validate(PersonCreateSchema), async (req, res) => 
     JSON.stringify(osintData || []),
     JSON.stringify(attachments || []),
     JSON.stringify(geocodedLocations),
-    JSON.stringify(custom_fields || {})
+    JSON.stringify(custom_fields || {}),
+    death.deceased,
+    death.date_of_death
   ];
 
   try {
@@ -228,7 +232,7 @@ router.get('/:id', requireAuth, validateIdParam, async (req, res) => {
 router.put('/:id', requireAuth, validateIdParam, validate(PersonUpdateSchema), async (req, res) => {
   const personId = req.params.id;
   const {
-    firstName, lastName, patronymic, aliases, dateOfBirth, category, status, crmStatus,
+    firstName, lastName, patronymic, aliases, dateOfBirth, deceased, dateOfDeath, category, status, crmStatus,
     caseName, case_id, profilePictureUrl, notes, osintData, attachments, connections,
     locations, custom_fields
   } = req.body;
@@ -257,6 +261,7 @@ router.put('/:id', requireAuth, validateIdParam, validate(PersonUpdateSchema), a
     // people from Case Management, the table's inline edit, the bulk tool):
     // keep the stored one then. An empty string still clears it.
     const newPatronymic = patronymic === undefined ? oldPerson.patronymic : (patronymic || null);
+    const death = deathFields({ deceased, dateOfDeath }, oldPerson);
 
     // Geocode any locations that don't have coordinates using improved service if available.
     // Always merge results back into the original array so already-geocoded entries
@@ -312,8 +317,9 @@ router.put('/:id', requireAuth, validateIdParam, validate(PersonUpdateSchema), a
       UPDATE people
       SET first_name = $1, last_name = $2, patronymic = $3, aliases = $4, date_of_birth = $5, category = $6,
           status = $7, crm_status = $8, case_name = $9, case_id = $10, profile_picture_url = $11, notes = $12,
-          osint_data = $13, attachments = $14, locations = $15, custom_fields = $16
-      WHERE id = $17
+          osint_data = $13, attachments = $14, locations = $15, custom_fields = $16,
+          deceased = $17, date_of_death = $18
+      WHERE id = $19
       RETURNING *, CONCAT_WS(' ', first_name, NULLIF(patronymic, ''), NULLIF(last_name, '')) as full_name;
     `;
 
@@ -334,6 +340,8 @@ router.put('/:id', requireAuth, validateIdParam, validate(PersonUpdateSchema), a
       JSON.stringify(attachments || []),
       JSON.stringify(geocodedLocations),
       JSON.stringify(custom_fields || {}),
+      death.deceased,
+      death.date_of_death,
       personId
     ];
 
@@ -354,6 +362,12 @@ router.put('/:id', requireAuth, validateIdParam, validate(PersonUpdateSchema), a
     if (oldPerson.patronymic !== newPatronymic) changes.patronymic = { oldValue: oldPerson.patronymic, newValue: newPatronymic };
     if (oldPerson.category !== category) changes.category = { oldValue: oldPerson.category, newValue: category };
     if (oldPerson.status !== status) changes.status = { oldValue: oldPerson.status, newValue: status };
+    if (oldPerson.deceased !== newPerson.deceased) changes.deceased = { oldValue: oldPerson.deceased, newValue: newPerson.deceased };
+    // DATE columns arrive as Date objects at local midnight: compare the text.
+    const isoDay = (d) => (d ? d.toLocaleDateString('en-CA') : null); // YYYY-MM-DD
+    if (isoDay(oldPerson.date_of_death) !== isoDay(newPerson.date_of_death)) {
+      changes.date_of_death = { oldValue: isoDay(oldPerson.date_of_death), newValue: isoDay(newPerson.date_of_death) };
+    }
     if (oldPerson.case_name !== personCase.case_name) changes.case_name = { oldValue: oldPerson.case_name, newValue: personCase.case_name };
     if (oldPerson.case_id !== personCase.case_id) changes.case_id = { oldValue: oldPerson.case_id, newValue: personCase.case_id };
     if (oldPerson.notes !== (notes || null)) changes.notes = { oldValue: oldPerson.notes, newValue: notes || null };
@@ -511,6 +525,38 @@ router.post('/:id/osint', requireAuth, validateIdParam, validate(PersonOsintAppe
   } catch (err) {
     console.error('Error adding OSINT data:', err.message);
     res.status(500).json({ error: 'Failed to add OSINT data' });
+  }
+});
+
+// POST /bulk-delete — delete several people at once (discussion #140). All or
+// nothing: one person the caller may not touch refuses the whole request. Ids
+// that no longer exist are ignored.
+router.post('/bulk-delete', requireAuth, validate(PeopleBulkDeleteSchema), async (req, res) => {
+  try {
+    const { ids } = req.body;
+    const { rows: found } = await pool.query('SELECT id, project_id FROM people WHERE id = ANY($1::int[])', [ids]);
+    for (const projectId of new Set(found.map((p) => p.project_id))) {
+      const accessErr = await requireProjectMember(req, projectId);
+      if (accessErr) return res.status(403).json({ error: accessErr });
+    }
+
+    const foundIds = found.map((p) => p.id);
+    const deleted = await inTransaction(async (client) => {
+      for (const id of foundIds) await removeEntityLinks(client, 'person', id);
+      const { rows } = await client.query('DELETE FROM people WHERE id = ANY($1::int[]) RETURNING *', [foundIds]);
+      return rows;
+    });
+
+    for (const person of deleted) {
+      await logAudit('person', person.id, 'delete', {
+        record: { oldValue: JSON.stringify(person), newValue: null }
+      }, req.session?.userId);
+    }
+
+    res.json({ deletedIds: deleted.map((p) => p.id) });
+  } catch (err) {
+    console.error('Error bulk deleting people:', err.message);
+    res.status(500).json({ error: 'Failed to delete people' });
   }
 });
 

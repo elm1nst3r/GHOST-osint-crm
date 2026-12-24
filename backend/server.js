@@ -599,14 +599,16 @@ app.post('/api/import', requireAdmin, async (req, res) => {
           const result = await client.query(
             `INSERT INTO people (first_name, last_name, patronymic, aliases, date_of_birth, category, status,
                                  crm_status, case_name, case_id, profile_picture_url, notes, osint_data,
-                                 attachments, connections, locations, custom_fields, project_id)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13::jsonb, $14::jsonb, $15::jsonb, $16::jsonb, $17::jsonb, $18)
+                                 attachments, connections, locations, custom_fields, project_id,
+                                 deceased, date_of_death)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13::jsonb, $14::jsonb, $15::jsonb, $16::jsonb, $17::jsonb, $18, $19, $20)
              RETURNING id`,
             [person.first_name, person.last_name, person.patronymic || null, person.aliases,
              person.date_of_birth, person.category, person.status, person.crm_status,
              personCase ? personCase.name : caseNameOf(person), personCase ? personCase.id : null,
              person.profile_picture_url, person.notes, osintDataJSON, attachmentsJSON,
-             connectionsJSON, locationsJSON, customFieldsJSON, importProjectId]
+             connectionsJSON, locationsJSON, customFieldsJSON, importProjectId,
+             person.deceased === true || !!person.date_of_death, person.date_of_death || null]
           );
           if (person.id && result.rows[0]) {
             personIdMapping[person.id] = result.rows[0].id;
@@ -685,14 +687,16 @@ app.post('/api/import', requireAdmin, async (req, res) => {
           const result = await client.query(
             `INSERT INTO businesses (name, type, industry, address, city, state, country, postal_code,
                                      latitude, longitude, phone, email, website, owner_person_id,
-                                     registration_number, registration_date, status, employees, notes, case_id, project_id)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18::jsonb, $19, $20, $21)
+                                     registration_number, registration_date, status, employees, notes, case_id, project_id,
+                                     trade_names, no_owner)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18::jsonb, $19, $20, $21, $22, $23)
              RETURNING id`,
             [business.name, business.type, business.industry, business.address, business.city,
              business.state, business.country, business.postal_code, business.latitude, business.longitude,
              business.phone, business.email, business.website, remappedOwnerId,
              business.registration_number, business.registration_date, business.status,
-             employeesJSON, business.notes, remapCase(business), importProjectId]
+             employeesJSON, business.notes, remapCase(business), importProjectId,
+             Array.isArray(business.trade_names) ? business.trade_names : [], business.no_owner === true]
           );
           const newId = result.rows[0].id;
           if (business.id) businessIdMapping[business.id] = newId;

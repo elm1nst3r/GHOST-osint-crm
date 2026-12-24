@@ -111,6 +111,12 @@ export const peopleAPI = {
   delete: (id) => fetchAPI(`/people/${id}`, {
     method: 'DELETE',
   }),
+
+  // Up to 500 ids per request; all of them or none are deleted.
+  bulkDelete: (ids) => fetchAPI('/people/bulk-delete', {
+    method: 'POST',
+    body: JSON.stringify({ ids }),
+  }),
 };
 
 // Businesses API

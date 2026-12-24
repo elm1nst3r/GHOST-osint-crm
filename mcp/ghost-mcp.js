@@ -158,10 +158,12 @@ async function findDuplicateBusinesses(args) {
   const res = await api('/businesses');
   if (!res.ok) return [];
   const list = await res.json();
-  const name = String(args.name || '').toLowerCase();
+  // Trade names (DBA) count too: a company is often known by either name.
+  const namesOf = (b) => [b.name, ...(b.trade_names || [])].filter(Boolean).map((s) => String(s).toLowerCase());
+  const names = new Set(namesOf(args));
   return (Array.isArray(list) ? list : [])
-    .filter((b) => (b.name || '').toLowerCase() === name)
-    .map((b) => ({ id: b.id, name: b.name }));
+    .filter((b) => namesOf(b).some((n) => names.has(n)))
+    .map((b) => ({ id: b.id, name: b.name, trade_names: b.trade_names }));
 }
 
 // A transaction is a likely duplicate when type, date, both parties and value

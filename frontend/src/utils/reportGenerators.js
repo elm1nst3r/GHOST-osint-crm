@@ -3,7 +3,7 @@ import { saveAs } from 'file-saver';
 import i18n from '../i18n';
 import { formatPersonName } from './personName';
 import { recordSections } from './recordNormalize';
-import { formatDate as formatLocalDate, formatDateTime as formatLocalDateTime, formatNumber } from './format';
+import { formatDate as formatLocalDate, formatDateTime as formatLocalDateTime, formatNumber, formatDay as formatLocalDay } from './format';
 
 // 12.5 → "12.5" / "12,5" in the report's language.
 const fixed = (value, digits) => formatNumber(value, { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -34,6 +34,9 @@ export const formatDate = (date) => {
   // "January 15, 2024" in it would be half-translated (issue #63).
   return formatLocalDate(date, { year: 'numeric', month: 'long', day: 'numeric' });
 };
+
+// A date of birth or death: a calendar day, '' if unknown.
+const formatDay = (value) => formatLocalDay(value, { year: 'numeric', month: 'long', day: 'numeric' });
 
 export const formatDateTime = (date) => {
   if (!date) return NA();
@@ -190,7 +193,8 @@ export const generateMarkdown = (data, options) => {
       md += `- **${t('colCategory')}:** ${p.category || NA()}\n`;
       md += `- **${t('colStatus')}:** ${p.status || NA()}\n`;
       md += `- **${t('colCase')}:** ${p.case_name || NA()}\n`;
-      if (p.date_of_birth) md += `- **${t('dateOfBirthLabel')}:** ${formatDate(p.date_of_birth)}\n`;
+      if (p.date_of_birth) md += `- **${t('dateOfBirthLabel')}:** ${formatDay(p.date_of_birth)}\n`;
+      if (p.deceased) md += `- **${t('deceasedLabel')}:** ${formatDay(p.date_of_death) || t('deceasedDateUnknown')}\n`;
       if (p.aliases?.length > 0) md += `- **${t('knownAliasesLabel')}:** ${p.aliases.join(', ')}\n`;
       md += `- **${t('colConnections')}:** ${p.connections?.length || 0}\n\n`;
       if (p.notes) md += `**${t('notesLabel')}:**\n> ${p.notes}\n\n`;
@@ -445,7 +449,8 @@ export const downloadWord = async (data, options) => {
       children.push(p(`${t('colCategory')}: ${person.category || NA()}`));
       children.push(p(`${t('colStatus')}: ${person.status || NA()}`));
       children.push(p(`${t('colCase')}: ${person.case_name || NA()}`));
-      if (person.date_of_birth) children.push(p(`${t('dateOfBirthLabel')}: ${formatDate(person.date_of_birth)}`));
+      if (person.date_of_birth) children.push(p(`${t('dateOfBirthLabel')}: ${formatDay(person.date_of_birth)}`));
+      if (person.deceased) children.push(p(`${t('deceasedLabel')}: ${formatDay(person.date_of_death) || t('deceasedDateUnknown')}`));
       if (person.aliases?.length > 0) children.push(p(`${t('knownAliasesLabel')}: ${person.aliases.join(', ')}`));
       children.push(p(`${t('colConnections')}: ${person.connections?.length || 0}`));
       if (person.notes) children.push(p(`${t('notesLabel')}: ${person.notes}`));

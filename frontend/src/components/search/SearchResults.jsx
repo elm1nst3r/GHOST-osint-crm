@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { isolateList } from '../../utils/bidi';
 import { optionLabel } from '../../utils/optionLabels';
 import { Search, Download, SortAsc, SortDesc, Network, Tag, Briefcase, MapPin, FileText, Database } from 'lucide-react';
-import { formatDate, ageFrom } from '../../utils/format';
+import DeceasedBadge from '../DeceasedBadge';
+import { formatDate, personAge } from '../../utils/format';
 
 const SearchResults = ({
   results, totalResults, loading,
@@ -120,11 +121,12 @@ const SearchResults = ({
                 <div>
                   <h4 className="font-semibold text-gray-900 dark:text-gray-100">
                     {getFullName(person)}
-                    {person.date_of_birth && (
+                    {personAge(person) !== null && (
                       <span className="text-gray-500 dark:text-slate-400 font-normal text-sm ms-2">
-                        ({ageFrom(person.date_of_birth)} years old)
+                        ({person.deceased ? t('deceased.diedAged', { age: personAge(person) }) : `${personAge(person)} years old`})
                       </span>
                     )}
+                    <DeceasedBadge person={person} />
                   </h4>
                   
                   {person.aliases && person.aliases.length > 0 && (

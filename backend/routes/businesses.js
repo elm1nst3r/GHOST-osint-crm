@@ -101,7 +101,8 @@ router.post('/', requireAuth, validate(BusinessCreateSchema), async (req, res) =
     const {
       name, type, industry, address, city, state, country, postal_code,
       latitude, longitude, phone, email, website, owner_person_id, owner_business_id,
-      registration_number, registration_date, status, employees, notes, case_id, project_id
+      registration_number, registration_date, status, employees, notes, case_id, project_id,
+      trade_names, no_owner
     } = req.body;
 
     const accessErr = await requireProjectMember(req, project_id);
@@ -134,8 +135,9 @@ router.post('/', requireAuth, validate(BusinessCreateSchema), async (req, res) =
       INSERT INTO businesses (
         name, type, industry, address, city, state, country, postal_code,
         latitude, longitude, phone, email, website, owner_person_id, owner_business_id,
-        registration_number, registration_date, status, employees, notes, case_id, project_id
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
+        registration_number, registration_date, status, employees, notes, case_id, project_id,
+        trade_names, no_owner
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24)
       RETURNING *
     `;
 
@@ -161,7 +163,10 @@ router.post('/', requireAuth, validate(BusinessCreateSchema), async (req, res) =
       JSON.stringify(employees || []),
       notes || null,
       case_id || null,
-      project_id
+      project_id,
+      trade_names || [],
+      // An owner that is given wins over "has no owner".
+      !!no_owner && !owner_person_id && !owner_business_id
     ];
 
     // The business and its relationships commit together, or not at all.
@@ -194,7 +199,8 @@ router.put('/:id', requireAuth, validateIdParam, validate(BusinessUpdateSchema),
     const {
       name, type, industry, address, city, state, country, postal_code,
       latitude, longitude, phone, email, website, owner_person_id, owner_business_id,
-      registration_number, registration_date, status, employees, notes, case_id
+      registration_number, registration_date, status, employees, notes, case_id,
+      trade_names, no_owner
     } = req.body;
 
     // A business owning itself would draw a self-loop in the entity network and
@@ -246,8 +252,9 @@ router.put('/:id', requireAuth, validateIdParam, validate(BusinessUpdateSchema),
           phone = $11, email = $12, website = $13, owner_person_id = $14,
           owner_business_id = $15,
           registration_number = $16, registration_date = $17, status = $18,
-          employees = $19, notes = $20, case_id = $21, updated_at = CURRENT_TIMESTAMP
-      WHERE id = $22
+          employees = $19, notes = $20, case_id = $21,
+          trade_names = $22, no_owner = $23, updated_at = CURRENT_TIMESTAMP
+      WHERE id = $24
       RETURNING *
     `;
 
@@ -257,7 +264,11 @@ router.put('/:id', requireAuth, validateIdParam, validate(BusinessUpdateSchema),
       phone || null, email || null, website || null, owner_person_id || null,
       owner_business_id || null,
       registration_number || null, registration_date || null, status || 'active',
-      JSON.stringify(employees || []), notes || null, case_id || null, businessId
+      JSON.stringify(employees || []), notes || null, case_id || null,
+      // Kept when the client doesn't send them (older MCP servers and scripts).
+      trade_names ?? oldBusiness.trade_names,
+      (no_owner ?? oldBusiness.no_owner) && !owner_person_id && !owner_business_id,
+      businessId
     ];
 
     // Update and relationship sync commit together (#112).
@@ -272,7 +283,8 @@ router.put('/:id', requireAuth, validateIdParam, validate(BusinessUpdateSchema),
     // Log audit changes
     const changes = {};
     Object.keys(req.body).forEach(key => {
-      if (oldBusiness[key] !== req.body[key]) {
+      // By content: a list is never === the one sent back.
+      if (JSON.stringify(oldBusiness[key]) !== JSON.stringify(req.body[key])) {
         changes[key] = { oldValue: oldBusiness[key], newValue: req.body[key] };
       }
     });

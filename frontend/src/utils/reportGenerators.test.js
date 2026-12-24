@@ -137,6 +137,19 @@ describe('generateMarkdown', () => {
     expect(generateMarkdown(BASE_DATA, BASE_OPTIONS)).toContain('## General Report');
   });
 
+  test('says when someone is deceased, with or without a date (discussion #140)', () => {
+    const report = (extra) => generateMarkdown({
+      ...BASE_DATA, people: [{ id: 1, first_name: 'Al', status: 'Being Investigated', connections: [], ...extra }],
+    }, BASE_OPTIONS);
+    expect(report({ deceased: true, date_of_death: '2020-02-03T00:00:00.000Z' })).toContain('**Deceased:** February 3, 2020');
+    expect(report({ deceased: true })).toContain('**Deceased:** Yes, date unknown');
+    expect(report({ deceased: false })).not.toContain('Deceased');
+    const tz = process.env.TZ;
+    process.env.TZ = 'America/Los_Angeles';
+    expect(report({ date_of_birth: '1950-06-15T00:00:00.000Z' })).toContain('June 15, 1950');
+    if (tz === undefined) delete process.env.TZ; else process.env.TZ = tz;
+  });
+
   test('includes summary statistics table', () => {
     expect(generateMarkdown(BASE_DATA, BASE_OPTIONS)).toContain('## SUMMARY STATISTICS');
   });

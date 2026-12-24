@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-12-24
+
+### ✨ Added
+
+Suggested by @anoduck in discussion #140:
+
+- **Trade names (DBA) for businesses.** Search finds a business by any of
+  them, and the form warns when the name is already in the project, under
+  either its own name or a trade name.
+- **Sort the people table** by clicking a column heading. The table now loads
+  everyone in the project instead of the first 100.
+- **ID and Created columns** in the people table.
+- **Readable entry IDs**: PER-0042 for people, BUS-0007 for businesses. They
+  show in the table, on business cards and in the detail dialogs, and the
+  search box on the People and Businesses pages accepts them. Existing
+  records keep their number.
+- **Delete several people at once** from the people table.
+- **"None" as a business owner**, for government bodies and others that have
+  no owner, as opposed to an owner you haven't entered yet.
+- **Deceased, with a date of death if known**, as its own field on a person,
+  so someone who died can still be under investigation. Shown as a badge next
+  to the name and in reports, with a filter on the People page. The age stops
+  at the date of death.
+
+### 🐛 Fixed
+
+- **The date of birth no longer shows a day early** in time zones west of UTC,
+  such as the Americas, in a person's details and in reports. The stored date
+  was always right.
+
 ## [3.4.4] - 2026-12-22
 
 ### 🐛 Fixed
