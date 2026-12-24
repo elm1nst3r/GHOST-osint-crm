@@ -4,7 +4,7 @@
 ![Status](https://img.shields.io/badge/status-actively%20maintained-brightgreen?style=flat-square)
 ![Feedback](https://img.shields.io/badge/feedback-highly%20welcome-4A90D9?style=flat-square)
 ![Feature Requests](https://img.shields.io/badge/feature%20requests-welcome-4A90D9?style=flat-square)
-![Version](https://img.shields.io/badge/version-3.5.0-informational?style=flat-square)
+![Version](https://img.shields.io/badge/version-3.5.1-informational?style=flat-square)
 ![Stack](https://img.shields.io/badge/stack-Node.js%20%7C%20React%20%7C%20PostgreSQL-555?style=flat-square)
 ![License](https://img.shields.io/badge/license-BSL%201.1%20(source--available)-E08A4A?style=flat-square)
 
@@ -300,7 +300,7 @@ instead (see [Quick Start](#-quick-start-docker)). A leftover
 **Pin a specific version** by setting `GHOST_VERSION` in `.env`:
 
 ```bash
-GHOST_VERSION=3.5.0
+GHOST_VERSION=3.5.1
 ```
 
 Without it, the containers track the latest release.
@@ -709,6 +709,10 @@ Feedback, inputs, and suggestions are highly welcome! Please open an issue or re
 
 ## 📋 Recent Changes
 
+### Version 3.5.1 (December 2026)
+- 🐛 **Dates no longer shift by a day** with your time zone: transactions, travel, ledgers and reports
+- 🐛 **Audit log filter** — the end date includes that day, and the statistics work with a date set
+
 ### Version 3.5.0 (December 2026)
 - 📋 **A better people table** — sort by any column, ID and creation date columns, delete several people at once (#140)
 - 🏢 **Trade names (DBA)** — found by search, with a warning when a business is already in the project; "None" as an owner (#140)
@@ -812,5 +816,5 @@ See [CHANGELOG.md](CHANGELOG.md) for complete details.
 
 Built with ❤️ for the OSINT community.
 
-**Version:** 3.5.0
+**Version:** 3.5.1
 **Last Updated:** December 24, 2026
