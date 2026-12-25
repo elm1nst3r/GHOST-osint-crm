@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Search, RotateCcw, ChevronUp, ChevronDown, X, ChevronRight } from 'lucide-react';
-import { formatDate } from '../../utils/format';
+import { formatDate, localToday } from '../../utils/format';
 import { ui } from './graphUi';
 import { EDGE_LAYERS, typesInLayer } from '../../utils/edgeLayers';
 import { NODE_TYPES, EMPTY_FILTERS, nodeLabel } from '../../utils/graphElements';
@@ -377,7 +377,7 @@ const fromDay = (n) => new Date(n * DAY).toISOString().slice(0, 10);
 
 export function AsOfBar({ span, date, onDate, onClose }) {
   const { t } = useTranslation();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localToday();
   const min = toDay(span?.min || today);
   const max = Math.max(toDay(today), min);
   const value = date ? toDay(date) : max;

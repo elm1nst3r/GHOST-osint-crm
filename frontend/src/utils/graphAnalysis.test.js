@@ -147,6 +147,19 @@ describe('as of a date', () => {
     expect(dateSpan(imported)).toEqual({ min: '2025-09-22', max: '2026-11-06' });
   });
 
+  test("created_at counts on the viewer's day, transaction dates as written", () => {
+    const tz = process.env.TZ;
+    process.env.TZ = 'America/Los_Angeles';
+    try {
+      const late = {
+        nodes: [node('p:1', { created_at: '2026-06-06T06:05:00.000Z' }), node('p:2', { created_at: '2026-06-06T06:05:00.000Z' })],
+        edges: [edge('r', 'p:1', 'p:2', { created_at: '2026-06-06T06:05:00.000Z' })],
+      };
+      expect(dateSpan(late)).toEqual({ min: '2026-06-05', max: '2026-06-05' });
+      expect(ids(atDate(late, '2026-06-05').edges)).toEqual(['r']);
+    } finally { if (tz === undefined) delete process.env.TZ; else process.env.TZ = tz; }
+  });
+
   test('the span of dates', () => {
     expect(dateSpan(g)).toEqual({ min: '2025-01-01', max: '2025-09-01' });
     expect(dateSpan({ nodes: [], edges: [] })).toBeNull();

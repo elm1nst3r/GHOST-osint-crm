@@ -18,7 +18,7 @@ import { formatPersonName } from '../utils/personName';
 import { useProject } from '../contexts/ProjectContext';
 import DeceasedBadge from './DeceasedBadge';
 import { entryId } from '../utils/entryId';
-import { formatDate } from '../utils/format';
+import { formatDate, localToday } from '../utils/format';
 import { sortPeople, nextSort } from '../utils/sortPeople';
 
 const BULK_DELETE_MAX = 500; // the API's limit per request
@@ -311,7 +311,7 @@ const PeopleTableView = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `people-export-${new Date().toISOString().split('T')[0]}.csv`;
+    link.download = `people-export-${localToday()}.csv`;
     link.click();
   };
 
