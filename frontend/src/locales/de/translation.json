@@ -89,6 +89,16 @@
         "ethereum": "Ethereum",
         "solana": "Solana",
         "tron": "Tron",
+        "bnb": "BNB Smart Chain",
+        "polygon": "Polygon",
+        "litecoin": "Litecoin",
+        "bitcoin_cash": "Bitcoin Cash",
+        "dogecoin": "Dogecoin",
+        "monero": "Monero",
+        "zcash": "Zcash",
+        "xrp": "XRP Ledger",
+        "ton": "TON",
+        "nano": "Nano",
         "other": "Other"
       },
       "crypto_wallet_tag": {
@@ -1060,6 +1070,9 @@
     "errorSaveAsset": "Failed to save asset"
   },
   "cryptoWalletForm": {
+    "looksLike": "This looks like an address on {{network}}.",
+    "looksLikeAny": "This kind of address is used on {{networks}}. Pick the one you mean.",
+    "useNetwork": "Use {{network}}",
     "editTitle": "Edit Crypto Wallet",
     "addTitle": "Add Crypto Wallet",
     "addressRequired": "Address *",
@@ -2947,6 +2960,43 @@
       "service_error": "the geocoding provider returned an error",
       "empty": "there is no address to look up",
       "unknown": "not found"
+    }
+  },
+  "linkDetails": {
+    "title": "Evidence, confidence and dates",
+    "status": "Status",
+    "notSet": "Not set",
+    "confidence": "Confidence (0–100)",
+    "from": "From",
+    "to": "Until",
+    "dateHint": "Dates can be a year, a month or a day: 1998, 1998-06 or 1998-06-15.",
+    "evidence": "Evidence",
+    "evidenceCount_one": "{{count}} piece of evidence",
+    "evidenceCount_other": "{{count}} pieces of evidence",
+    "evidenceNumber": "Evidence {{number}}",
+    "addEvidence": "Add evidence",
+    "removeEvidence": "Remove this evidence",
+    "source": "Source, e.g. a register or court file",
+    "url": "Web address",
+    "evidenceDate": "Date",
+    "says": "What it says",
+    "contradicts": "Speaks against",
+    "contradictsLabel": "This speaks against the link",
+    "sure": "{{value}}% sure",
+    "since": "since {{from}}",
+    "until": "until {{to}}",
+    "fromTo": "{{from}} to {{to}}",
+    "verifications": {
+      "unverified": "Unverified",
+      "confirmed": "Confirmed",
+      "disputed": "Disputed",
+      "refuted": "Refuted"
+    },
+    "errors": {
+      "confidence": "Confidence is a whole number from 0 to 100.",
+      "date": "Write dates as 1998, 1998-06 or 1998-06-15.",
+      "url": "Web addresses start with http:// or https://.",
+      "source": "Say where this evidence comes from."
     }
   },
   "graph": {
