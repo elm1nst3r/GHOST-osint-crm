@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **More wallet networks:** Nano, Monero, Litecoin, Dogecoin, Bitcoin Cash,
+  XRP Ledger, BNB Smart Chain, Polygon, Zcash and TON, next to Bitcoin,
+  Ethereum, Solana and Tron. Suggested by @dhyabi2 (#141), who asked for Nano.
+- **The wallet form recognises the network from the address** and fills it in,
+  or tells you when the one you picked doesn't fit.
+
 ## [3.5.1] - 2026-12-24
 
 ### 🐛 Fixed

@@ -12,6 +12,7 @@ import { useProject } from '../contexts/ProjectContext';
 import { useModelOptions } from '../utils/useModelOptions';
 import { CRYPTO_WALLET_NETWORKS, CRYPTO_WALLET_TAGS } from '../utils/constants';
 import { optionLabel } from '../utils/optionLabels';
+import { networksForAddress } from '../utils/walletNetwork';
 
 const inputClass = 'w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-hidden focus:border-blue-500 dark:bg-gray-700 dark:text-white';
 const labelClass = 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1';
@@ -44,6 +45,23 @@ const AddEditCryptoWalletForm = ({ wallet, onClose }) => {
   }, [activeProjectId]);
 
   const update = (k, v) => setForm(prev => ({ ...prev, [k]: v }));
+
+  // The network is filled in when the address can only be one of them, until
+  // the user picks one: from then on it's only a hint.
+  const [pickedNetwork, setPickedNetwork] = useState(Boolean(wallet?.network));
+  const known = (address) => networksForAddress(address).filter(v => networkOptions.some(o => o.value === v));
+  const changeAddress = (address) => {
+    const candidates = known(address);
+    setForm(prev => ({
+      ...prev,
+      address,
+      ...(pickedNetwork ? {} : { network: candidates.length === 1 ? candidates[0] : '' }),
+    }));
+  };
+  const pickNetwork = (network) => { setPickedNetwork(Boolean(network)); update('network', network); };
+  const candidates = known(form.address);
+  const networkName = (value) => optionLabel(t, 'crypto_wallet_network', value, networkOptions.find(o => o.value === value)?.label || value);
+  const mismatch = candidates.length > 0 && !candidates.includes(form.network);
 
   const toggleTag = (value) => {
     setForm(prev => ({
@@ -92,12 +110,24 @@ const AddEditCryptoWalletForm = ({ wallet, onClose }) => {
         <form onSubmit={handleSubmit} className="p-5 overflow-y-auto space-y-4">
           {error && <div className="p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 text-sm">{error}</div>}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="col-span-2"><label className={labelClass}>{t('cryptoWalletForm.addressRequired')}</label><input className={`${inputClass} font-mono`} value={form.address} onChange={e => update('address', e.target.value)} /></div>
+            <div className="col-span-2"><label className={labelClass}>{t('cryptoWalletForm.addressRequired')}</label><input className={`${inputClass} font-mono`} value={form.address} onChange={e => changeAddress(e.target.value)} aria-label={t('cryptoWalletForm.addressRequired')} /></div>
             <div><label className={labelClass}>{t('cryptoWalletForm.network')}</label>
-              <select className={inputClass} value={form.network} onChange={e => update('network', e.target.value)}>
+              <select className={inputClass} value={form.network} onChange={e => pickNetwork(e.target.value)} aria-label={t('cryptoWalletForm.network')}>
                 <option value="">{t('common.selectPlaceholder')}</option>
                 {networkOptions.map(o => <option key={o.value} value={o.value}>{optionLabel(t, 'crypto_wallet_network', o.value, o.label)}</option>)}
               </select>
+              {mismatch && (
+                <p className="mt-1 text-xs text-gray-600 dark:text-gray-300" role="status">
+                  {candidates.length === 1
+                    ? t('cryptoWalletForm.looksLike', { network: networkName(candidates[0]) })
+                    : t('cryptoWalletForm.looksLikeAny', { networks: candidates.map(networkName).join(', ') })}
+                  {candidates.length === 1 && (
+                    <button type="button" onClick={() => pickNetwork(candidates[0])} className="ms-1 text-accent-ink hover:underline">
+                      {t('cryptoWalletForm.useNetwork', { network: networkName(candidates[0]) })}
+                    </button>
+                  )}
+                </p>
+              )}
             </div>
             <div><label className={labelClass}>{t('cryptoWalletForm.status')}</label>
               <select className={inputClass} value={form.status} onChange={e => update('status', e.target.value)}>

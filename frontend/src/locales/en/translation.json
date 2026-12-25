@@ -89,6 +89,16 @@
         "ethereum": "Ethereum",
         "solana": "Solana",
         "tron": "Tron",
+        "bnb": "BNB Smart Chain",
+        "polygon": "Polygon",
+        "litecoin": "Litecoin",
+        "bitcoin_cash": "Bitcoin Cash",
+        "dogecoin": "Dogecoin",
+        "monero": "Monero",
+        "zcash": "Zcash",
+        "xrp": "XRP Ledger",
+        "ton": "TON",
+        "nano": "Nano",
         "other": "Other"
       },
       "crypto_wallet_tag": {
@@ -1060,6 +1070,9 @@
     "errorSaveAsset": "Failed to save asset"
   },
   "cryptoWalletForm": {
+    "looksLike": "This looks like an address on {{network}}.",
+    "looksLikeAny": "This kind of address is used on {{networks}}. Pick the one you mean.",
+    "useNetwork": "Use {{network}}",
     "editTitle": "Edit Crypto Wallet",
     "addTitle": "Add Crypto Wallet",
     "addressRequired": "Address *",

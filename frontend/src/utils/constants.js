@@ -25,6 +25,16 @@ export const PERSON_CATEGORIES = [
     { value: 'ethereum', label: 'Ethereum' },
     { value: 'solana', label: 'Solana' },
     { value: 'tron', label: 'Tron' },
+    { value: 'bnb', label: 'BNB Smart Chain' },
+    { value: 'polygon', label: 'Polygon' },
+    { value: 'litecoin', label: 'Litecoin' },
+    { value: 'bitcoin_cash', label: 'Bitcoin Cash' },
+    { value: 'dogecoin', label: 'Dogecoin' },
+    { value: 'monero', label: 'Monero' },
+    { value: 'zcash', label: 'Zcash' },
+    { value: 'xrp', label: 'XRP Ledger' },
+    { value: 'ton', label: 'TON' },
+    { value: 'nano', label: 'Nano' },
     { value: 'other', label: 'Other' },
   ];
 
