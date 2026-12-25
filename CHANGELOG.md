@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-12-25
+
 ### ✨ Added
 
 - **Links can carry their evidence.** A connection can say how sure you are,
@@ -16,7 +18,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   person form or in the graph.
 - **A documented [import format](docs/import-format.md)**, with an example
   file, for scripts and converters. Exports are now format 1.6, which adds the
-  link evidence; older files import as before.
+  link evidence; older files import as before. Prompted by @anoduck's
+  osint-json project (#140).
+- **More wallet networks:** Nano, Monero, Litecoin, Dogecoin, Bitcoin Cash,
+  XRP Ledger, BNB Smart Chain, Polygon, Zcash and TON, next to Bitcoin,
+  Ethereum, Solana and Tron. Suggested by @dhyabi2 (#141), who asked for Nano.
+- **The wallet form recognises the network from the address** and fills it in,
+  or tells you when the one you picked doesn't fit.
 
 ### 🔄 Changed
 

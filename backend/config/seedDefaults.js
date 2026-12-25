@@ -109,7 +109,18 @@ const defaultOptions = [
   { model_type: 'crypto_wallet_network', option_value: 'ethereum', option_label: 'Ethereum', display_order: 2 },
   { model_type: 'crypto_wallet_network', option_value: 'solana',   option_label: 'Solana',   display_order: 3 },
   { model_type: 'crypto_wallet_network', option_value: 'tron',     option_label: 'Tron',     display_order: 4 },
-  { model_type: 'crypto_wallet_network', option_value: 'other',    option_label: 'Other',    display_order: 5 },
+  { model_type: 'crypto_wallet_network', option_value: 'bnb', option_label: 'BNB Smart Chain', display_order: 5 },
+  { model_type: 'crypto_wallet_network', option_value: 'polygon', option_label: 'Polygon', display_order: 6 },
+  { model_type: 'crypto_wallet_network', option_value: 'litecoin', option_label: 'Litecoin', display_order: 7 },
+  { model_type: 'crypto_wallet_network', option_value: 'bitcoin_cash', option_label: 'Bitcoin Cash', display_order: 8 },
+  { model_type: 'crypto_wallet_network', option_value: 'dogecoin', option_label: 'Dogecoin', display_order: 9 },
+  { model_type: 'crypto_wallet_network', option_value: 'monero', option_label: 'Monero', display_order: 10 },
+  { model_type: 'crypto_wallet_network', option_value: 'zcash', option_label: 'Zcash', display_order: 11 },
+  { model_type: 'crypto_wallet_network', option_value: 'xrp', option_label: 'XRP Ledger', display_order: 12 },
+  { model_type: 'crypto_wallet_network', option_value: 'ton', option_label: 'TON', display_order: 13 },
+  { model_type: 'crypto_wallet_network', option_value: 'nano', option_label: 'Nano', display_order: 14 },
+  // Last, with room for networks added later (migration 20261225000002).
+  { model_type: 'crypto_wallet_network', option_value: 'other',    option_label: 'Other',    display_order: 99 },
 
   // Crypto wallet tags (issue #82) -- suggestions, not a fixed vocabulary;
   // tags is text[] so an investigator can add their own alongside these.
