@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.6.1] - 2026-12-25
+
 ### 🔄 Changed
 
 - **Russian covers 2,839 of 2,964 texts**, up from 2,451. Thanks to our

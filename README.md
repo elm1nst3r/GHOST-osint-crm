@@ -4,7 +4,7 @@
 ![Status](https://img.shields.io/badge/status-actively%20maintained-brightgreen?style=flat-square)
 ![Feedback](https://img.shields.io/badge/feedback-highly%20welcome-4A90D9?style=flat-square)
 ![Feature Requests](https://img.shields.io/badge/feature%20requests-welcome-4A90D9?style=flat-square)
-![Version](https://img.shields.io/badge/version-3.6.0-informational?style=flat-square)
+![Version](https://img.shields.io/badge/version-3.6.1-informational?style=flat-square)
 ![Stack](https://img.shields.io/badge/stack-Node.js%20%7C%20React%20%7C%20PostgreSQL-555?style=flat-square)
 ![License](https://img.shields.io/badge/license-BSL%201.1%20(source--available)-E08A4A?style=flat-square)
 
@@ -303,7 +303,7 @@ instead (see [Quick Start](#-quick-start-docker)). A leftover
 **Pin a specific version** by setting `GHOST_VERSION` in `.env`:
 
 ```bash
-GHOST_VERSION=3.6.0
+GHOST_VERSION=3.6.1
 ```
 
 Without it, the containers track the latest release.
@@ -715,6 +715,10 @@ Feedback, inputs, and suggestions are highly welcome! Please open an issue or re
 
 ## 📋 Recent Changes
 
+### Version 3.6.1 (December 2026)
+- 🌍 **Translation update** — Russian now covers 2,839 of 2,964 texts; thanks to our Crowdin translators
+- 🔧 Dependency updates
+
 ### Version 3.6.0 (December 2026)
 - 🧾 **Links carry their evidence** — confidence, status, from/until dates, and the sources for and against a link
 - 📥 **A documented import format** — bring in data from scripts and other tools, with an [example file](docs/import-example.json) (#140)
@@ -828,5 +832,5 @@ See [CHANGELOG.md](CHANGELOG.md) for complete details.
 
 Built with ❤️ for the OSINT community.
 
-**Version:** 3.6.0
+**Version:** 3.6.1
 **Last Updated:** December 25, 2026
