@@ -5,7 +5,7 @@ such a file yourself, from a script, a converter or another tool, and import it
 into a project. [`import-example.json`](import-example.json) is a small complete
 example.
 
-This page describes **format 1.6** (GHOST releases after 3.5.1). Format 1.5 files
+This page describes **format 1.6** (GHOST 3.6.0 and later). Format 1.5 files
 import the same way; they just can't carry the link details marked *1.6*.
 
 ## What you can rely on

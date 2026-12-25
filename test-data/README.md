@@ -38,8 +38,9 @@ exists in another project, the imported case gets the project's name added
 (`The One Ring (Middle-earth)`), so nothing is mixed into the other project.
 To remove the data again, delete the project.
 
-Not covered by the import format yet: crypto wallets, files, and
-person-to-business relationships other than owners and employees.
+The data set has no crypto wallets, files or link evidence. The import format
+covers wallets and evidence too: see
+[docs/import-format.md](../docs/import-format.md).
 
 ## Changing it
 

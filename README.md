@@ -4,7 +4,7 @@
 ![Status](https://img.shields.io/badge/status-actively%20maintained-brightgreen?style=flat-square)
 ![Feedback](https://img.shields.io/badge/feedback-highly%20welcome-4A90D9?style=flat-square)
 ![Feature Requests](https://img.shields.io/badge/feature%20requests-welcome-4A90D9?style=flat-square)
-![Version](https://img.shields.io/badge/version-3.5.1-informational?style=flat-square)
+![Version](https://img.shields.io/badge/version-3.6.0-informational?style=flat-square)
 ![Stack](https://img.shields.io/badge/stack-Node.js%20%7C%20React%20%7C%20PostgreSQL-555?style=flat-square)
 ![License](https://img.shields.io/badge/license-BSL%201.1%20(source--available)-E08A4A?style=flat-square)
 
@@ -57,6 +57,7 @@ If this project is ever shelved, this section will be updated and the repository
 - **One graph of the project** (Cytoscape.js): people, businesses, wallets, assets, properties, wireless networks and identifiers (emails, phones, usernames, domains, IPs), linked by relationships, ownership, employment, holdings, money and shared identifiers
 - **Work from the graph**: details beside it, right-click actions, edit links in place, create entities where you click, multiple selection, undo
 - **Analysis**: find, shortest path, focus, size by connections / PageRank / betweenness, folded leaves, cases as boxes, connected groups, statistics, the graph as of a date
+- **Evidence on every link**: how sure you are, whether it's confirmed, disputed or refuted, from when to when it held, and the sources for and against it
 - **Your view**: saved layouts per user, remembered filters, a full-page workspace with keyboard shortcuts (`?`), "Show in graph" from any record
 - **Export**: PNG, GraphML (Gephi, yEd, Cytoscape Desktop), JSON
 
@@ -154,6 +155,7 @@ administrator can change their own membership. Full details in
 
 ### 🪙 Crypto Wallet Tracking
 - **Wallet entities**: address, network/chain, label, and free-form tags (suspicious, exchange, mixer, scam…)
+- **14 networks**, recognised from the address: Bitcoin, Ethereum, Solana, Tron, BNB Smart Chain, Polygon, Litecoin, Bitcoin Cash, Dogecoin, Monero, Zcash, XRP Ledger, TON and Nano; add your own in the Data Model
 - **Manual transaction log**: wallet-to-wallet transfers with hash, amount, and timestamp — entered by hand, no live chain API calls
 - **Relationships**: wallet↔wallet, wallet↔person, and wallet↔business links, visible in the same relationship graph as everything else
 - **External reference field**: link out to GraphSense, a block explorer, or any other specialized analysis tool — GHOST tracks the citation and the connections, not the on-chain analysis itself
@@ -288,7 +290,8 @@ schema step. Your data lives in Docker volumes and is not touched.
 not in the database. Back up both. The JSON export (Settings → Import /
 Export, one project or all) is for moving investigations between projects or
 instances: it carries the records and the links between them, but not users,
-project members or the files' contents.
+project members or the files' contents. The file format is
+[documented](docs/import-format.md).
 
 **Coming from 2.17.0–2.18.x with your own PostgreSQL server?** Those
 versions skipped the bundled database when `COMPOSE_PROFILES` was cleared;
@@ -300,7 +303,7 @@ instead (see [Quick Start](#-quick-start-docker)). A leftover
 **Pin a specific version** by setting `GHOST_VERSION` in `.env`:
 
 ```bash
-GHOST_VERSION=3.5.1
+GHOST_VERSION=3.6.0
 ```
 
 Without it, the containers track the latest release.
@@ -477,6 +480,7 @@ To bring in data from your own scripts or another tool, write a file in the [imp
 3. Click an entity or a link for details, right-click for actions
 4. Find (`/`), shortest path, focus and statistics; `?` lists the shortcuts
 5. Draw a connection in connect mode, or right-click → "Connect to…"
+6. Click a link → "Edit link" to record its evidence, confidence and dates (also on the person form)
 
 ## ⚡ Performance Notes
 
@@ -711,6 +715,12 @@ Feedback, inputs, and suggestions are highly welcome! Please open an issue or re
 
 ## 📋 Recent Changes
 
+### Version 3.6.0 (December 2026)
+- 🧾 **Links carry their evidence** — confidence, status, from/until dates, and the sources for and against a link
+- 📥 **A documented import format** — bring in data from scripts and other tools, with an [example file](docs/import-example.json) (#140)
+- 🪙 **More wallet networks, recognised from the address** — Nano, Monero, Litecoin and seven more (#141)
+- 🐛 The last dates that followed UTC now follow your time zone
+
 ### Version 3.5.1 (December 2026)
 - 🐛 **Dates no longer shift by a day** with your time zone: transactions, travel, ledgers and reports
 - 🐛 **Audit log filter** — the end date includes that day, and the statistics work with a date set
@@ -818,5 +828,5 @@ See [CHANGELOG.md](CHANGELOG.md) for complete details.
 
 Built with ❤️ for the OSINT community.
 
-**Version:** 3.5.1
-**Last Updated:** December 24, 2026
+**Version:** 3.6.0
+**Last Updated:** December 25, 2026

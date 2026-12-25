@@ -34,6 +34,10 @@ List tools for project-scoped records (people, businesses, cases, assets, crypto
 
 `ghost_create_people` and `ghost_create_businesses` check for existing records with the same name (or alias) before creating, and refuse with a list of matches if any are found. `ghost_create_transactions` does the same for transactions that match an existing one on type, date, both parties and value — useful when re-running document imports (e.g. Form 700 batches). The LLM can retry with `ignorePossibleDuplicates: true` when it has verified the record is genuinely new. This guards against the common failure mode where an LLM inserts without searching first.
 
+### Evidence on links
+
+`ghost_create_relationships` and `ghost_update_relationships`, and the `connections` of a person, accept `confidence` (0–100), `verification` (`unverified`, `confirmed`, `disputed`, `refuted`), `valid_from` / `valid_to` (`1998`, `1998-06` or `1998-06-15`) and `evidence` (a list of `source`, `url`, `date`, `note`, `contradicts`). Needs GHOST 3.6.0. Details that aren't sent stay as they are.
+
 ### Session handling & respawn cache
 
 The server logs in with the configured credentials, holds the session cookie, and transparently re-authenticates if the session expires mid-conversation.
