@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🔄 Changed
+
+- **Russian covers 2,839 of 2,964 texts**, up from 2,451. Thanks to our
+  Crowdin translators.
+- Dependency updates for the backend and frontend. The build tool
+  `cross-spawn` goes to 7.1.2 for three security advisories on Windows; it
+  isn't part of the app itself.
+
 ## [3.6.0] - 2026-12-25
 
 ### ✨ Added
