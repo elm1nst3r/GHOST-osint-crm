@@ -25,6 +25,7 @@ export const PERSON_CATEGORIES = [
     { value: 'ethereum', label: 'Ethereum' },
     { value: 'solana', label: 'Solana' },
     { value: 'tron', label: 'Tron' },
+    { value: 'nano', label: 'Nano' },
     { value: 'other', label: 'Other' },
   ];
 

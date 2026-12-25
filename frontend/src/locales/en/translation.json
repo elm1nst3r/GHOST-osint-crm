@@ -89,6 +89,7 @@
         "ethereum": "Ethereum",
         "solana": "Solana",
         "tron": "Tron",
+        "nano": "Nano",
         "other": "Other"
       },
       "crypto_wallet_tag": {

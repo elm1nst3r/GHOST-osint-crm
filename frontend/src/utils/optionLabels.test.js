@@ -1,6 +1,7 @@
 import i18n from 'i18next';
 import en from '../locales/en/translation.json';
 import { optionKeySegment, optionLabel, translateOptions } from './optionLabels';
+import { CRYPTO_WALLET_NETWORKS } from './constants';
 
 // A tiny stand-in locale so the tests don't depend on how complete ru/ is.
 const xx = {
@@ -96,5 +97,21 @@ describe('translateOptions', () => {
 
   it('defaults to an empty list', () => {
     expect(translateOptions(t, 'person_category')).toEqual([]);
+  });
+});
+
+describe('crypto wallet networks', () => {
+  it('has an English catalog label for every shipped network', () => {
+    const catalog = en.dataModel.optionLabels.crypto_wallet_network;
+    for (const { value, label } of CRYPTO_WALLET_NETWORKS) {
+      expect(catalog[optionKeySegment(value)]).toBe(label);
+    }
+  });
+
+  it('lists Nano before the Other catch-all', () => {
+    const values = CRYPTO_WALLET_NETWORKS.map((n) => n.value);
+    expect(values).toContain('nano');
+    expect(values.indexOf('nano')).toBeLessThan(values.indexOf('other'));
+    expect(optionLabel(t, 'crypto_wallet_network', 'nano', 'Nano')).toBe('Nano');
   });
 });

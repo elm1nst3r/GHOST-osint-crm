@@ -109,7 +109,8 @@ const defaultOptions = [
   { model_type: 'crypto_wallet_network', option_value: 'ethereum', option_label: 'Ethereum', display_order: 2 },
   { model_type: 'crypto_wallet_network', option_value: 'solana',   option_label: 'Solana',   display_order: 3 },
   { model_type: 'crypto_wallet_network', option_value: 'tron',     option_label: 'Tron',     display_order: 4 },
-  { model_type: 'crypto_wallet_network', option_value: 'other',    option_label: 'Other',    display_order: 5 },
+  { model_type: 'crypto_wallet_network', option_value: 'nano',     option_label: 'Nano',     display_order: 5 },
+  { model_type: 'crypto_wallet_network', option_value: 'other',    option_label: 'Other',    display_order: 6 },
 
   // Crypto wallet tags (issue #82) -- suggestions, not a fixed vocabulary;
   // tags is text[] so an investigator can add their own alongside these.
