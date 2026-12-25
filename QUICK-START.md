@@ -109,8 +109,9 @@ permission table.
 
 ### Export / import data
 Settings → Import / Export (admin only) — investigation data as one JSON file.
-An import lands in the project you choose. The export does not include crypto
-wallets, relationship rows, projects or users, so it is not a substitute for a
+An import lands in the project you choose. To write such a file yourself, see
+the [import format](docs/import-format.md). The export does not include users,
+project members or the contents of uploaded files, so it is not a substitute for a
 database backup (`docker exec osint-crm-db pg_dump -U postgres osint_crm_db > backup.sql`).
 
 ### View audit logs

@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Links can carry their evidence.** A connection can say how sure you are,
+  whether it's confirmed, disputed or refuted, from when to when it held, and
+  what it's based on: source, web address, date and quote, also when it speaks
+  against the link. Dates can be just a year or a month. Fill it in on the
+  person form or in the graph.
+- **A documented [import format](docs/import-format.md)**, with an example
+  file, for scripts and converters. Exports are now format 1.6, which adds the
+  link evidence; older files import as before.
+
+### 🔄 Changed
+
+- **Saving a person or business keeps its links** instead of deleting and
+  re-creating them, so they keep their id, their creation date and their
+  evidence.
+
+### 🐛 Fixed
+
+- **The remaining dates that came from UTC follow your time zone:** the scan
+  time of a new wireless network (it was off by your whole UTC offset), the
+  date added of a location added on the map, the graph's date slider, and the
+  dates in export file names and the recovery codes file.
+
 ## [3.5.1] - 2026-12-24
 
 ### 🐛 Fixed

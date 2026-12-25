@@ -9,6 +9,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { X, Download, Loader2, ShieldCheck, AlertTriangle } from 'lucide-react';
 import { toolsAPI, saveBlob } from '../../utils/api';
+import { localToday } from '../../utils/format';
 
 const ExportToolsModal = ({ onClose }) => {
   const { t } = useTranslation();
@@ -30,7 +31,7 @@ const ExportToolsModal = ({ onClose }) => {
         include_config: includeConfig,
         ...(includeConfig && passphrase ? { passphrase } : {}),
       });
-      const date = new Date().toISOString().slice(0, 10);
+      const date = localToday();
       const name = `ghost-tools-${includeConfig ? 'with-config-' : ''}${date}.json`;
       saveBlob(new Blob([JSON.stringify(res.file, null, 2)], { type: 'application/json' }), name);
       setDone({ tools: res.file.tools.length, keysIncluded: res.keys_included, keysOmitted: res.keys_omitted });

@@ -3,6 +3,7 @@ import { useState, useEffect, useEffectEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X, Wifi, MapPin, Lock, Plus } from 'lucide-react';
 import { wirelessNetworksAPI, peopleAPI, businessesAPI } from '../utils/api';
+import { localNow } from '../utils/format';
 import { useProject } from '../contexts/ProjectContext';
 
 const AddNetworkForm = ({ onClose, onSuccess }) => {
@@ -27,7 +28,7 @@ const AddNetworkForm = ({ onClose, onSuccess }) => {
     associated_business_ids: [],
     area_name: '',
     notes: '',
-    scan_date: new Date().toISOString().slice(0, 16)
+    scan_date: localNow()
   });
 
   const fetchPeopleAndBusinesses = async () => {

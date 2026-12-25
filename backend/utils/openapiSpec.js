@@ -1297,8 +1297,8 @@ const spec = {
       get: op('System', 'Export investigation data as one JSON file', {
         admin: true, mcp: false,
         description:
-          'Format 1.5. The whole instance, or one project with project_id. Covers people, businesses, crypto ' +
-          'wallets, relationships (every link between people, businesses and wallets), properties, assets, ' +
+          'Format 1.6. The whole instance, or one project with project_id. Covers people, businesses, crypto ' +
+          'wallets, relationships (every link between people, businesses and wallets, with its evidence), properties, assets, ' +
           'transactions (with wallet links), wireless networks, saved records, todos, cases, travel history, ' +
           'custom fields, model options, the projects\' names and settings, and (whole instance only) tools. ' +
           'Not included: users and project memberships, uploaded files\' contents, scratchpad notes, API keys ' +
@@ -1311,7 +1311,7 @@ const spec = {
       post: op('System', 'Import a file produced by GET /export', {
         admin: true, mcp: false,
         description:
-          'Records are created in the project named by project_id, with ids and the links between them ' +
+          'The format is documented in docs/import-format.md in the repository. Records are created in the project named by project_id, with ids and the links between them ' +
           'remapped. A link whose other end is not in the file is reported and skipped. By default the import ' +
           'is best-effort: a failed record is skipped and reported (HTTP 207 with `errors`), the rest is kept. ' +
           '`imported` counts what was created.',

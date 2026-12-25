@@ -4,6 +4,7 @@
 // on { nodes, edges } in API form (see graphElements.js), so it's unit-tested
 // without a canvas. Links count in both directions throughout.
 import { nodeLabel } from './graphElements';
+import { localToday } from './format';
 
 // id → [{ other, edge }], edges whose ends are both in the graph, edge order.
 function adjacency(graph) {
@@ -269,6 +270,8 @@ export function collapseLeaves(graph, { keep = new Set(), unfolded = new Set() }
 // ── As of a date ──
 
 const day = (value) => (value ? String(value).slice(0, 10) : null);
+// The viewer's calendar day of a moment (created_at); a bare date stays as is.
+const localDay = (value) => (String(value ?? '').length > 10 ? localToday(new Date(value)) : day(value));
 
 // When a link appeared: a relationship when it was entered, money from its
 // first transaction, a holding from the transaction that handed it over;
@@ -277,7 +280,7 @@ const EVENT_KINDS = ['transaction', 'holder'];
 const eventDate = (e) => (e.kind === 'transaction' ? day(e.first_at) : e.kind === 'holder' ? day(e.last_at) : null);
 function edgeSince(e, nodeSince) {
   if (EVENT_KINDS.includes(e.kind)) return eventDate(e);
-  if (e.created_at) return day(e.created_at);
+  if (e.created_at) return localDay(e.created_at);
   const a = nodeSince.get(e.source); const b = nodeSince.get(e.target);
   return a && b ? (a > b ? a : b) : (a || b);
 }
@@ -285,7 +288,7 @@ function edgeSince(e, nodeSince) {
 // Since when an entity counts: the day it was entered, or earlier when money
 // or a holding shows it was there before (data entered or imported later).
 function nodeSinceMap(graph) {
-  const since = new Map(graph.nodes.map((n) => [n.id, day(n.created_at)]));
+  const since = new Map(graph.nodes.map((n) => [n.id, localDay(n.created_at)]));
   for (const e of graph.edges) {
     const at = eventDate(e);
     if (!at) continue;

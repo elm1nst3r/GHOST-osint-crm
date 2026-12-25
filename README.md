@@ -439,6 +439,8 @@ GHOST-osint-crm/
 ### Trying it out with test data
 [`test-data/middle-earth.json`](test-data/) is a ready-made investigation themed on *The Lord of the Rings*: 22 people with relationships, locations on the map, travel, businesses, properties, assets, transactions, wireless networks and saved records. Create an empty project, then import the file under **Settings → Import / Export**.
 
+To bring in data from your own scripts or another tool, write a file in the [import format](docs/import-format.md).
+
 ### Starting a New Investigation
 1. **Select or create a project** — the top-bar project selector; a fresh install or a newly-added user is prompted for this before anything else is usable. Working as a team? An admin adds an **owner** from the project's member list, and the owner brings in managers and investigators (see [Roles & Permissions](#-roles--permissions))
 2. **Create a case** in the Cases section (optional — a lighter grouping inside the project, for different angles on the same investigation)

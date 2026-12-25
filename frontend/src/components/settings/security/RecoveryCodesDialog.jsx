@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LifeBuoy, Copy, Download, Check } from 'lucide-react';
+import { localToday } from '../../../utils/format';
 import Dialog, { buttonClass } from './Dialog';
 
 const RecoveryCodesDialog = ({ codes, username, onDone }) => {
@@ -22,7 +23,7 @@ const RecoveryCodesDialog = ({ codes, username, onDone }) => {
   };
 
   const download = () => {
-    const header = t('security.recovery.fileHeader', { username, date: new Date().toISOString().slice(0, 10) });
+    const header = t('security.recovery.fileHeader', { username, date: localToday() });
     const blob = new Blob([`${header}\n\n${text}\n`], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

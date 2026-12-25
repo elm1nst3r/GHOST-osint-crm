@@ -87,3 +87,7 @@ export const dayEnd = (value) => (value ? new Date(`${value}T23:59:59.999`).toIS
 /** Today as "2026-06-15" on the viewer's calendar (toISOString gives UTC's). */
 export const localToday = (now = new Date()) =>
   [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+
+/** Now as "2026-06-15T14:30" on the viewer's clock, for datetime-local inputs. */
+export const localNow = (now = new Date()) =>
+  `${localToday(now)}T${[now.getHours(), now.getMinutes()].map((n) => String(n).padStart(2, '0')).join(':')}`;

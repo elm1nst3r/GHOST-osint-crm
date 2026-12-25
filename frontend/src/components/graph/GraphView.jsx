@@ -49,7 +49,7 @@ import { ui } from './graphUi';
 import { formatPersonName } from '../../utils/personName';
 import { useModelOptions } from '../../utils/useModelOptions';
 import { optionLabel } from '../../utils/optionLabels';
-import { formatDate } from '../../utils/format';
+import { formatDate, localToday } from '../../utils/format';
 import {
   NODE_TYPES, includeFor, filterGraph, toElements,
   filterOptions, activeFilterCount, countByType, mergeGraphs, LARGE_GRAPH,
@@ -409,7 +409,7 @@ export default function GraphView({ focus = null, variant = 'full', title = null
     unfold: (id) => setUnfolded((u) => [...u, id]),
   };
   const exportAs = (format) => {
-    const stamp = new Date().toISOString().slice(0, 10);
+    const stamp = localToday();
     if (format === 'png') {
       const uri = canvasRef.current?.png();
       if (!uri) return;

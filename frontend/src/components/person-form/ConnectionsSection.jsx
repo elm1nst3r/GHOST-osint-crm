@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Trash2, Globe2, Pencil, CornerUpLeft } from 'lucide-react';
 import { peopleAPI } from '../../utils/api';
 import { reverseConnectionType } from '../../utils/connectionTypes';
+import { hasLinkDetails, linkDraft, linkDraftProblem, linkPayload } from '../../utils/linkDetails';
+import { LinkDetails, LinkDetailFields } from '../links/LinkDetails';
 
 const nameOf = (p) => [p.first_name, p.patronymic, p.last_name].filter(Boolean).join(' ');
 
@@ -17,7 +19,7 @@ const ConnectionsSection = ({
 }) => {
   const { t } = useTranslation();
   const defaultType = connectionTypes[0]?.value || 'associate';
-  const emptyDraft = () => ({ person_id: '', type: defaultType, note: '', two_way: false });
+  const emptyDraft = () => ({ person_id: '', type: defaultType, note: '', two_way: false, details: linkDraft({}) });
   const [draft, setDraft] = useState(emptyDraft);
   // Index of the connection being edited in the form above the list (#109).
   const [editing, setEditing] = useState(null);
@@ -72,7 +74,7 @@ const ConnectionsSection = ({
   const entryFromDraft = () => {
     const personId = parseInt(draft.person_id, 10);
     if (!personId) return null;
-    const entry = { person_id: personId, type: draft.type, note: draft.note };
+    const entry = { person_id: personId, type: draft.type, note: draft.note, ...linkPayload(draft.details) };
     // Two-way: the server also adds the connection back on the other person.
     if (draft.two_way && !linksBack(personId)) entry.two_way = true;
     return entry;
@@ -90,7 +92,7 @@ const ConnectionsSection = ({
 
   const submit = () => {
     const entry = entryFromDraft();
-    if (!entry) return;
+    if (!entry || linkDraftProblem(draft.details)) return;
     onChange(applyDraft(connections, entry));
     // Picked person isn't necessarily in `people` (active project's list) --
     // cache it immediately so it renders correctly below without waiting on
@@ -108,7 +110,7 @@ const ConnectionsSection = ({
   const startEdit = (i) => {
     const conn = connections[i];
     setEditing(i);
-    setDraft({ person_id: String(conn.person_id ?? ''), type: conn.type || defaultType, note: conn.note || '', two_way: Boolean(conn.two_way) });
+    setDraft({ person_id: String(conn.person_id ?? ''), type: conn.type || defaultType, note: conn.note || '', two_way: Boolean(conn.two_way), details: linkDraft(conn) });
     focusForm();
   };
 
@@ -116,7 +118,7 @@ const ConnectionsSection = ({
   // with the type read from this side (employer ↔ employee).
   const linkBack = (c) => {
     setEditing(null);
-    setDraft({ person_id: String(c.person_id), type: reverseConnectionType(c.type), note: '', two_way: false });
+    setDraft({ person_id: String(c.person_id), type: reverseConnectionType(c.type), note: '', two_way: false, details: linkDraft({}) });
     focusForm();
   };
 
@@ -204,6 +206,12 @@ const ConnectionsSection = ({
             placeholder={t('personForm.connections.notesPlaceholder')}
             className={`w-full ${inputClass}`}
           />
+          <LinkDetailFields
+            key={editing ?? 'new'}
+            draft={draft.details}
+            onChange={(details) => setDraft((d) => ({ ...d, details }))}
+            open={editing !== null && hasLinkDetails(connections[editing])}
+          />
           {draftPerson && (
             <label className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
               <input
@@ -253,6 +261,7 @@ const ConnectionsSection = ({
                   </span>
                 )}
                 {conn.note && <p className="text-sm text-gray-600 dark:text-gray-400">{conn.note}</p>}
+                <LinkDetails link={conn} compact />
               </div>
               <div className="flex items-center gap-x-3 shrink-0">
                 <button type="button" onClick={() => startEdit(i)} title={t('common.edit')} aria-label={t('common.edit')} className="text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400">
@@ -282,6 +291,7 @@ const ConnectionsSection = ({
                     <span className="text-sm text-gray-600 dark:text-gray-400 ms-2">({typeLabel(c.type)})</span>
                     {badge('gray', t('personForm.connections.badgeIncoming'))}
                     {c.note && <p className="text-sm text-gray-600 dark:text-gray-400">{c.note}</p>}
+                    <LinkDetails link={c} compact />
                   </div>
                   <button
                     type="button"

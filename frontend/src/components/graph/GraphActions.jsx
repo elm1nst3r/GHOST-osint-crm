@@ -14,6 +14,8 @@ import { nodeLabel, linksOf, edgeEditable, edgeManagedBy } from '../../utils/gra
 import { relationshipsAPI, transactionsAPI } from '../../utils/api';
 import { formatDate, formatNumber } from '../../utils/format';
 import { optionLabel } from '../../utils/optionLabels';
+import { hasLinkDetails, linkDraft, linkDraftProblem, linkPayload } from '../../utils/linkDetails';
+import { LinkDetails, LinkDetailFields } from '../links/LinkDetails';
 import { useUI } from '../../contexts/UIContext';
 import { canOpen, canEdit, CREATABLE } from './useOpenEntity';
 
@@ -161,6 +163,7 @@ function EdgeDetails({ edge: e, graph, edgeLabel, formatName, actions, close }) 
         <button type="button" className="hover:underline" onClick={() => actions.selectNode(e.target)}><bdi>{name(e.target)}</bdi></button>
       </div>
       {e.note && !editing && <p className="mt-2 text-sm text-slate-600 dark:text-slate-400" dir="auto">{e.note}</p>}
+      {!editing && <LinkDetails link={e} />}
       {e.matched_by_name && <p className="mt-2 text-sm text-amber-700 dark:text-amber-300">{t('graph.matchedByName')}</p>}
 
       {editing ? (
@@ -204,12 +207,13 @@ function EdgeEditForm({ edge, connectionTypes, onCancel, onSaved }) {
   const { t } = useTranslation();
   const [type, setType] = useState(edge.type);
   const [note, setNote] = useState(edge.note || '');
+  const [details, setDetails] = useState(() => linkDraft(edge));
   const [error, setError] = useState(null);
   const [saving, startSaving] = useTransition();
   const options = connectionTypes.some((o) => o.value === edge.type) ? connectionTypes : [{ value: edge.type, label: edge.type }, ...connectionTypes];
   const save = () => startSaving(async () => {
     setError(null);
-    const failed = await relationshipsAPI.update(edge.relationship_id, { relationship_type: type, note: note.trim() || null })
+    const failed = await relationshipsAPI.update(edge.relationship_id, { relationship_type: type, note: note.trim() || null, ...linkPayload(details) })
       .then(() => null, (err) => err.message);
     if (failed) setError(failed); else onSaved();
   });
@@ -221,9 +225,10 @@ function EdgeEditForm({ edge, connectionTypes, onCancel, onSaved }) {
       </select>
       <label className="block text-xs font-medium text-slate-600 dark:text-slate-400" htmlFor="graph-edge-note">{t('graph.note')}</label>
       <input id="graph-edge-note" value={note} onChange={(e) => setNote(e.target.value)} className="input-base py-1.5" dir="auto" />
+      <LinkDetailFields draft={details} onChange={setDetails} open={hasLinkDetails(edge)} />
       {error && <p className="text-sm text-red-600 dark:text-red-400" role="alert">{error}</p>}
       <div className="flex gap-2">
-        <button type="button" onClick={save} disabled={saving} className={`${smallButton} btn-primary`}>{t('common.save')}</button>
+        <button type="button" onClick={save} disabled={saving || Boolean(linkDraftProblem(details))} className={`${smallButton} btn-primary`}>{t('common.save')}</button>
         <button type="button" onClick={onCancel} className={`${smallButton} btn-ghost`}>{t('common.cancel')}</button>
       </div>
     </div>

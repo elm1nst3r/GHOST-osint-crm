@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { localToday } from '../../utils/format';
 
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
@@ -69,7 +70,7 @@ const AddLocationModal = ({ allPeople, onSuccess, onClose }) => {
           longitude: geoResult.result.lng,
           type: 'other',
           current: true,
-          date_added: new Date().toISOString().split('T')[0],
+          date_added: localToday(),
           geocode_confidence: geoResult.result.confidence,
           geocode_provider: geoResult.result.provider || 'nominatim',
           geocoded_at: new Date().toISOString(),

@@ -143,7 +143,8 @@ async function buildProjectGraph(db, projectId, { visible = null, include = [], 
        SELECT 'person'::text AS t, id FROM people WHERE project_id = $1
        UNION ALL SELECT 'business', id FROM businesses WHERE project_id = $1
        UNION ALL SELECT 'crypto_wallet', id FROM crypto_wallets WHERE project_id = $1)
-     SELECT r.id, r.project_id, r.source_type, r.source_id, r.target_type, r.target_id, r.relationship_type, r.note, r.created_at
+     SELECT r.id, r.project_id, r.source_type, r.source_id, r.target_type, r.target_id, r.relationship_type, r.note, r.created_at,
+            r.confidence, r.verification, r.valid_from, r.valid_to, r.evidence
      FROM relationships r
      WHERE r.project_id = $1
         OR (r.source_type, r.source_id) IN (SELECT t, id FROM ents)
@@ -155,6 +156,7 @@ async function buildProjectGraph(db, projectId, { visible = null, include = [], 
       id: `relationship:${r.id}`, kind: 'relationship', relationship_id: r.id,
       source: ref(r.source_type, r.source_id), target: ref(r.target_type, r.target_id),
       type: r.relationship_type, note: r.note, created_at: r.created_at,
+      confidence: r.confidence, verification: r.verification, valid_from: r.valid_from, valid_to: r.valid_to, evidence: r.evidence,
     });
   }
 

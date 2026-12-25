@@ -406,7 +406,7 @@ app.get('/api/export', requireAdmin, async (req, res) => {
     ]);
 
     const exportData = {
-      version: '1.5',
+      version: '1.6',
       exportDate: new Date().toISOString(),
       scope: projectId ? 'project' : 'all',
       data: {
@@ -880,11 +880,13 @@ app.post('/api/import', requireAdmin, async (req, res) => {
       }
     }
 
-    // The relationships table (export 1.5): every link between people,
+    // The relationships table (export 1.5, details since 1.6): every link between people,
     // businesses and wallets, onto the new ids. A link whose other end isn't
     // in the file (a record in another project) can't be rebuilt.
     if (fileRelationships) {
       const { remapRelationship, relationshipKey } = require('./utils/importRemap');
+      const { detailValues } = require('./utils/linkDetails');
+      const { LinkDetailsSchema } = require('./middleware/schemas');
       const maps = { person: personIdMapping, business: businessIdMapping, crypto_wallet: walletIdMapping };
       const seen = new Set();
       for (const rel of fileRelationships) {
@@ -894,12 +896,20 @@ app.post('/api/import', requireAdmin, async (req, res) => {
         const key = relationshipKey(r, rel.relationship_type, rel.note);
         if (seen.has(key)) continue;
         seen.add(key);
-        await tryInsert(label, () => client.query(
-          `INSERT INTO relationships (project_id, case_id, source_type, source_id, target_type, target_id, relationship_type, note)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-          [importProjectId, remapCase(rel), r.source_type, r.source_id, r.target_type, r.target_id,
-           rel.relationship_type, rel.note ?? null]
-        ).then(() => count('relationships')));
+        await tryInsert(label, async () => {
+          const details = LinkDetailsSchema.safeParse(rel);
+          if (!details.success) {
+            throw new Error(details.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; '));
+          }
+          await client.query(
+            `INSERT INTO relationships (project_id, case_id, source_type, source_id, target_type, target_id, relationship_type, note,
+                                        confidence, verification, valid_from, valid_to, evidence)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13::jsonb)`,
+            [importProjectId, remapCase(rel), r.source_type, r.source_id, r.target_type, r.target_id,
+             rel.relationship_type, rel.note ?? null, ...detailValues(details.data)]
+          );
+          count('relationships');
+        });
       }
     }
 

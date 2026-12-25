@@ -1,0 +1,132 @@
+# Import format
+
+GHOST exports and imports investigation data as one JSON file. You can write
+such a file yourself, from a script, a converter or another tool, and import it
+into a project. [`import-example.json`](import-example.json) is a small complete
+example.
+
+This page describes **format 1.6** (GHOST releases after 3.5.1). Format 1.5 files
+import the same way; they just can't carry the link details marked *1.6*.
+
+## What you can rely on
+
+- New versions only add optional fields. A file that follows this page keeps
+  importing in later 1.x formats.
+- Fields GHOST doesn't know are ignored without a warning, so check your
+  spelling.
+
+## Importing
+
+- **In the app:** Settings → Import / Export (admins only). Pick the project.
+- **By API:** `POST /api/import?project_id=<id>` with the file as the JSON body
+  and an admin's API token (`Authorization: Bearer …`). The limit is 10 MB.
+
+Every record gets a **new id**. The ids in your file only tie its records
+together, so start at 1 if you like. This also means that **importing a file
+twice creates everything twice**: GHOST doesn't look for duplicates.
+
+A record that fails is skipped and the rest is imported. The answer is then
+HTTP 207, with the skipped records under `errors`. Add `&strict=1` to import
+everything or nothing: try new files that way, in an empty project.
+
+## The file
+
+```json
+{ "version": "1.6", "data": { "people": [], "businesses": [], "relationships": [] } }
+```
+
+`version` and `data` are required. Every list in `data` is optional:
+`cases`, `people`, `businesses`, `cryptoWallets`, `relationships`, `properties`,
+`assets`, `transactions`, `wirelessNetworks`, `travelHistory`, `todos`,
+`osintRecords`, `customFields`, `modelOptions`, `tools`. The first five are
+described below; for the others, export a project that has them and follow that.
+
+Dates are `YYYY-MM-DD` unless noted. A person's or business's dates must be full
+dates: leave the field out and put "born 1979" in the notes if that's all you know.
+
+### `cases`
+
+| Field | |
+| --- | --- |
+| `case_name` | Required. A case of this name in the project is reused. |
+| `description`, `status` | Text |
+
+Other records join a case with `case_name`.
+
+### `people`
+
+| Field | |
+| --- | --- |
+| `id` | Number, needed for links to this person |
+| `first_name` | Required |
+| `last_name`, `patronymic` | Text |
+| `aliases` | List of text |
+| `date_of_birth`, `date_of_death` | Full dates |
+| `deceased` | `true` when dead; implied by `date_of_death` |
+| `category`, `status`, `crm_status` | Values from Settings → Data Model |
+| `case_name`, `notes`, `profile_picture_url` | Text |
+| `osint_data` | List of `{ "type", "value", "notes" }`, e.g. type `email`, `phone`, `username` |
+| `locations` | List of `{ "type", "label", "address", "city", "state", "country", "postal_code", "latitude", "longitude", "notes" }` |
+| `custom_fields` | Object, one entry per custom field name |
+
+### `businesses`
+
+| Field | |
+| --- | --- |
+| `id` | Number, needed for links to this business |
+| `name` | Required |
+| `trade_names` | List of text |
+| `type`, `industry`, `status` | Text |
+| `registration_number`, `registration_date` | Text, full date |
+| `address`, `city`, `state`, `country`, `postal_code`, `latitude`, `longitude` | |
+| `phone`, `email`, `website`, `notes`, `case_name` | Text |
+| `owner_person_id`, `owner_business_id` | Id of the owner in this file |
+| `no_owner` | `true` for bodies nobody owns, such as authorities |
+| `employees` | List of `{ "name", "role", "person_id", "is_decision_maker" }` |
+
+### `cryptoWallets`
+
+| Field | |
+| --- | --- |
+| `id` | Number, needed for links to this wallet |
+| `address` | Required |
+| `network` | e.g. `bitcoin`, `ethereum` (Settings → Data Model) |
+| `label`, `notes`, `external_reference_url`, `case_name` | Text |
+| `tags` | List of text |
+
+### `relationships`
+
+The links between people, businesses and wallets.
+
+| Field | |
+| --- | --- |
+| `source_type`, `target_type` | Required: `person`, `business` or `crypto_wallet` |
+| `source_id`, `target_id` | Required: ids from this file |
+| `relationship_type` | Required. GHOST ships `family`, `friend`, `associate`, `employer`, `employee`, `board_member`, `enemy`, `suspect`, `witness`, `victim` and `other`; others work too, and an admin can add them under Settings → Data Model. |
+| `note` | Text |
+| `case_name` | Text |
+| `confidence` | *1.6.* Whole number from 0 to 100 |
+| `verification` | *1.6.* `unverified`, `confirmed`, `disputed` or `refuted` |
+| `valid_from`, `valid_to` | *1.6.* `1998`, `1998-06` or `1998-06-15` |
+| `evidence` | *1.6.* List, see below |
+
+`relationship_type` says what the **target** is to the source: `employer` from
+Ada to a person means that person is Ada's employer.
+
+A link is stored once, on its source, and shows on both sides. Add a second one
+the other way round only if you want it marked as two-way.
+
+If your file has a `relationships` list, even an empty one, GHOST takes links
+only from there. A business's owner and employees then need their link in the
+list as well: from the business to the person, with the type `owner`, `employee`
+or, for decision makers, `board_member`.
+
+Each entry in `evidence`:
+
+| Field | |
+| --- | --- |
+| `source` | Required. Where it comes from, up to 500 characters |
+| `url` | `http://` or `https://` |
+| `date` | Full or partial date |
+| `note` | What it says, such as a quote, up to 5,000 characters |
+| `contradicts` | `true` when it speaks against the link |

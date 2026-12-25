@@ -1,0 +1,93 @@
+{
+  "version": "1.6",
+  "data": {
+    "cases": [
+      { "case_name": "Harbour warehouse", "description": "Who controls the warehouse?", "status": "active" }
+    ],
+    "people": [
+      {
+        "id": 1,
+        "first_name": "Ada",
+        "last_name": "Example",
+        "aliases": ["A. Example"],
+        "date_of_birth": "1979-04-02",
+        "category": "Person of Interest",
+        "status": "Open",
+        "case_name": "Harbour warehouse",
+        "osint_data": [
+          { "type": "email", "value": "ada@example.org", "notes": "Company website" },
+          { "type": "phone", "value": "+44 20 7946 0000" }
+        ],
+        "locations": [
+          { "type": "primary_residence", "address": "1 Example Street", "city": "London", "country": "United Kingdom", "latitude": 51.5072, "longitude": -0.1276 }
+        ]
+      },
+      {
+        "id": 2,
+        "first_name": "Ben",
+        "last_name": "Sample",
+        "deceased": true,
+        "date_of_death": "2021-11-30"
+      }
+    ],
+    "businesses": [
+      {
+        "id": 1,
+        "name": "Example Shipping Ltd",
+        "trade_names": ["ExShip"],
+        "registration_number": "01234567",
+        "status": "active",
+        "case_name": "Harbour warehouse"
+      }
+    ],
+    "cryptoWallets": [
+      { "id": 1, "address": "0x000000000000000000000000000000000000dEaD", "network": "ethereum", "label": "Payments" }
+    ],
+    "relationships": [
+      {
+        "source_type": "person",
+        "source_id": 1,
+        "target_type": "person",
+        "target_id": 2,
+        "relationship_type": "family",
+        "note": "Ex-husband",
+        "confidence": 90,
+        "verification": "confirmed",
+        "valid_from": "1998",
+        "valid_to": "2011-03",
+        "evidence": [
+          {
+            "source": "County court, divorce decree",
+            "url": "https://example.org/case/123",
+            "date": "2011-03-14",
+            "note": "Names both people and the date of the marriage."
+          },
+          {
+            "source": "Interview with a neighbour",
+            "note": "Says they were never married.",
+            "contradicts": true
+          }
+        ]
+      },
+      {
+        "source_type": "person",
+        "source_id": 1,
+        "target_type": "crypto_wallet",
+        "target_id": 1,
+        "relationship_type": "associate",
+        "note": "Uses this wallet",
+        "confidence": 40,
+        "verification": "unverified"
+      },
+      {
+        "source_type": "person",
+        "source_id": 2,
+        "target_type": "business",
+        "target_id": 1,
+        "relationship_type": "associate",
+        "note": "Former director",
+        "valid_to": "2019"
+      }
+    ]
+  }
+}
