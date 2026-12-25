@@ -12,6 +12,7 @@ import TransactionTable from './TransactionTable';
 import EntityLedger from './EntityLedger';
 import { transactionsAPI, assetsAPI, toolsAPI, osintRecordsAPI, peopleAPI } from '../utils/api';
 import { connectedPeople, connectionSummary } from '../utils/connectionView';
+import { LinkDetails } from './links/LinkDetails';
 import { useData } from '../contexts/DataContext';
 import { useUI } from '../contexts/UIContext';
 import { useProject } from '../contexts/ProjectContext';
@@ -363,7 +364,8 @@ const PersonDetailModal = () => {
                             </div>
                             <ul className="mt-3 space-y-1.5 text-sm">
                               {linked.map(c => (
-                                <li key={c.person_id} className="flex items-center justify-between gap-2">
+                                <li key={c.person_id}>
+                                  <div className="flex items-center justify-between gap-2">
                                   <button type="button" onClick={() => openPerson(c.person_id)} className="min-w-0 truncate text-start text-gray-900 dark:text-gray-100 hover:underline">
                                     <bdi>{nameFor(c)}</bdi>
                                   </button>
@@ -375,6 +377,8 @@ const PersonDetailModal = () => {
                                       {t(`personDetailModal.direction.${c.direction}`)}
                                     </span>
                                   </span>
+                                  </div>
+                                  {(c.outgoing.length ? c.outgoing : c.incoming).map((link, i) => <LinkDetails key={i} link={link} />)}
                                 </li>
                               ))}
                             </ul>

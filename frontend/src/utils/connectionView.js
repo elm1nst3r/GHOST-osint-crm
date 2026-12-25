@@ -9,7 +9,11 @@
 // larger of "made" and "received" (A → B plus B → A counted once, but A → B
 // plus C → A counted once too) and only saw people loaded in the browser.
 
+import { pickLinkDetails } from './linkDetails';
+
 const nameOf = (p) => [p.first_name, p.patronymic, p.last_name].filter(Boolean).join(' ');
+
+const row = (c) => ({ type: c.type, note: c.note || '', ...pickLinkDetails(c) });
 
 export function connectedPeople(person) {
   const byId = new Map();
@@ -19,12 +23,12 @@ export function connectedPeople(person) {
   };
   for (const c of person?.connections || []) {
     if (c?.person_id == null || c.person_id === person.id) continue;
-    entry(c.person_id).outgoing.push({ type: c.type, note: c.note || '' });
+    entry(c.person_id).outgoing.push(row(c));
   }
   for (const c of person?.incoming_connections || []) {
     if (c?.person_id == null || c.person_id === person.id) continue;
     const e = entry(c.person_id);
-    e.incoming.push({ type: c.type, note: c.note || '' });
+    e.incoming.push(row(c));
     e.name = nameOf(c) || null;
     e.project_id = c.project_id ?? null;
   }

@@ -36,7 +36,7 @@ describe('two-way connections (#112)', () => {
     const db = fakeDb({ people });
     const added = await addReverseConnections(1, [{ person_id: 2, type: 'employer', note: 'pays her', two_way: true }], allow, db);
     expect(added).toEqual([{ person_id: 2, type: 'employee', note: 'pays her' }]);
-    expect(inserts(db)[0].params).toEqual([10, 5, 2, 1, 'employee', 'pays her']); // their project and case
+    expect(inserts(db)[0].params).toEqual([10, 5, 'person', 2, 'person', 1, 'employee', 'pays her', null, null, null, null, '[]']); // their project and case
   });
 
   test('only when asked, and never over a connection they already have', async () => {

@@ -65,6 +65,37 @@ const dateString = z
 const optArray = (item) =>
   z.union([z.array(item), z.null().transform(() => [])]).default([]);
 
+// ── Links ─────────────────────────────────────────────────────────────────────
+// What a link can say beyond its type and note (utils/linkDetails.js). Shared
+// by the relationships routes, a person's connections and the import.
+
+const partialDate = z
+  .union([
+    z.string().regex(/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/, 'Use YYYY, YYYY-MM or YYYY-MM-DD'),
+    z.literal('').transform(() => null),
+    z.null(),
+  ])
+  .optional()
+  .describe('YYYY, YYYY-MM or YYYY-MM-DD: as precise as it is known');
+
+const evidenceSchema = z.object({
+  source: z.string().trim().min(1, 'source is required').max(500).describe('Where it comes from: a register, a court file, a website, a person'),
+  url: z.union([z.string().max(2000).regex(/^https?:\/\//i, 'Must start with http:// or https://'), z.literal('').transform(() => null), z.null()]).optional(),
+  date: partialDate,
+  note: optStr(5000).describe('What it says, e.g. a quote'),
+  contradicts: z.boolean().optional().describe('true: this speaks against the link'),
+});
+
+const linkDetailFields = {
+  confidence: optNum(z.number().int().min(0).max(100)).describe('How sure the link is, 0 to 100'),
+  verification: z.union([z.enum(['unverified', 'confirmed', 'disputed', 'refuted']), z.literal('').transform(() => null), z.null()]).optional(),
+  valid_from: partialDate,
+  valid_to: partialDate,
+  evidence: z.union([z.array(evidenceSchema).max(100), z.null().transform(() => [])]).optional(),
+};
+
+const LinkDetailsSchema = z.object(linkDetailFields);
+
 // ── People ────────────────────────────────────────────────────────────────────
 // NOTE: people.js uses camelCase body keys (firstName, lastName, etc.)
 
@@ -105,7 +136,7 @@ const personBaseFields = {
   // (a null person_id used to crash the Entity Network view, issue #56), so
   // they are dropped rather than rejected — rejecting would make a person
   // with one bad legacy entry uneditable.
-  connections: optArray(z.record(z.string(), z.any())).transform((arr) =>
+  connections: optArray(z.looseObject(linkDetailFields)).transform((arr) =>
     arr.filter((c) => c && c.person_id != null)
   ),
   osintData: optArray(z.record(z.string(), z.any())),
@@ -473,6 +504,7 @@ const relationshipBaseFields = {
   case_id: optId(),
   relationship_type: z.string().min(1, 'relationship_type is required').max(100),
   note: optStr(2000),
+  ...linkDetailFields,
 };
 
 const RelationshipCreateSchema = z.object({
@@ -865,6 +897,7 @@ module.exports = {
   ProjectUpdateSchema,
   ProjectMemberCreateSchema,
   ProjectMemberUpdateSchema,
+  LinkDetailsSchema,
   RelationshipCreateSchema,
   RelationshipUpdateSchema,
   TodoCreateSchema,

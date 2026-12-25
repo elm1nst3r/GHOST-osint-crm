@@ -13,6 +13,8 @@ import { EDGE_LAYERS, typesInLayer } from '../../utils/edgeLayers';
 import { NODE_TYPES, EMPTY_FILTERS, nodeLabel } from '../../utils/graphElements';
 import { relationshipsAPI } from '../../utils/api';
 import { optionLabel } from '../../utils/optionLabels';
+import { linkDraft, linkDraftProblem, linkPayload } from '../../utils/linkDetails';
+import { LinkDetailFields } from '../links/LinkDetails';
 
 const Dot = ({ color, square = false }) => (
   <span className={`inline-block w-2.5 h-2.5 shrink-0 ${square ? 'rounded-sm' : 'rounded-full'}`} style={{ background: color }} />
@@ -202,6 +204,7 @@ export function ConnectDialog({ source, target, formatName, connectionTypes, onC
   const { t } = useTranslation();
   const [type, setType] = useState(connectionTypes[0]?.value || 'associate');
   const [note, setNote] = useState('');
+  const [details, setDetails] = useState(() => linkDraft({}));
   const [error, setError] = useState(null);
   const [saving, startSaving] = useTransition();
 
@@ -213,13 +216,14 @@ export function ConnectDialog({ source, target, formatName, connectionTypes, onC
       target_type: target.type, target_id: target.entity_id,
       relationship_type: type,
       note: note.trim() || null,
+      ...linkPayload(details),
     }).then(() => null, (err) => err.message);
     if (result) setError(result); else onSaved();
   });
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="graph-connect-title">
-      <div className="glass-card w-full max-w-md p-5">
+      <div className="glass-card w-full max-w-md p-5 max-h-[90vh] overflow-y-auto">
         <h2 id="graph-connect-title" className="text-lg font-semibold text-slate-900 dark:text-slate-100">{t('graph.connectTitle')}</h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           <bdi>{nodeLabel(source, formatName)}</bdi> → <bdi>{nodeLabel(target, formatName)}</bdi>
@@ -230,10 +234,11 @@ export function ConnectDialog({ source, target, formatName, connectionTypes, onC
         </select>
         <label className="block mt-3 text-sm font-medium text-slate-700 dark:text-slate-300" htmlFor="graph-connect-note">{t('graph.note')}</label>
         <input id="graph-connect-note" value={note} onChange={(e) => setNote(e.target.value)} className="input-base mt-1" dir="auto" />
+        <div className="mt-3"><LinkDetailFields draft={details} onChange={setDetails} /></div>
         {error && <p className="mt-3 text-sm text-red-600 dark:text-red-400" role="alert">{error}</p>}
         <div className="mt-5 flex justify-end gap-2">
           <button type="button" onClick={onClose} className="btn btn-ghost">{t('common.cancel')}</button>
-          <button type="button" onClick={save} disabled={saving} className="btn btn-primary">{t('graph.connectSave')}</button>
+          <button type="button" onClick={save} disabled={saving || Boolean(linkDraftProblem(details))} className="btn btn-primary">{t('graph.connectSave')}</button>
         </div>
       </div>
     </div>

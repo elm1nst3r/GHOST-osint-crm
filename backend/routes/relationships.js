@@ -13,6 +13,7 @@ const { validate, RelationshipCreateSchema, RelationshipUpdateSchema } = require
 const { apiLimiter } = require('../middleware/rateLimiters');
 const { applyProjectScope, requireProjectMember } = require('../utils/projectAccess');
 const { reverseConnectionType } = require('../utils/connectionTypes');
+const { DETAIL_COLUMNS, detailValues, sentDetails, toColumn, matchLinks } = require('../utils/linkDetails');
 
 const ENTITY_TABLE = { person: 'people', business: 'businesses', crypto_wallet: 'crypto_wallets' };
 
@@ -52,6 +53,36 @@ async function checkLinkTarget(type, id, projectId, db = pool, canSee = null, st
   await assertLinkAllowed(projectId, projectId, targetProjectId, db);
 }
 
+// One new relationships row, with whatever details came along.
+function insertLink(db, { projectId, caseId, sourceType, sourceId, link }) {
+  return db.query(
+    `INSERT INTO relationships (project_id, case_id, source_type, source_id, target_type, target_id, relationship_type, note,
+                                confidence, verification, valid_from, valid_to, evidence)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13::jsonb) RETURNING *`,
+    [projectId, caseId || null, sourceType, sourceId, link.target_type, link.target_id, link.relationship_type,
+      link.note || null, ...detailValues(link)]
+  );
+}
+
+// Makes the stored rows match a form's list. Links that stay are updated in
+// place: the forms know people and types, not rows, and deleting and
+// re-adding everything on each save would lose a link's evidence whenever a
+// client doesn't send it back, and its id and creation date every time.
+async function convergeLinks(db, { projectId, caseId, sourceType, sourceId, stored, desired }) {
+  const { matched, added, removed } = matchLinks(stored, desired);
+  if (removed.length) await db.query('DELETE FROM relationships WHERE id = ANY($1)', [removed.map((r) => r.id)]);
+  for (const [row, link] of matched) {
+    const values = { project_id: projectId, case_id: caseId || null, relationship_type: link.relationship_type, note: link.note || null, ...sentDetails(link) };
+    const columns = Object.keys(values);
+    await db.query(
+      `UPDATE relationships SET ${columns.map((c, i) => `${c} = $${i + 2}`).join(', ')}
+       WHERE id = $1 AND (${columns.map((c, i) => `${c} IS DISTINCT FROM $${i + 2}`).join(' OR ')})`,
+      [row.id, ...columns.map((c) => toColumn(c, values[c]))]
+    );
+  }
+  for (const link of added) await insertLink(db, { projectId, caseId, sourceType, sourceId, link });
+}
+
 async function storedTargets(db, sourceType, sourceId, targetType, types = null) {
   const { rows } = await db.query(
     `SELECT target_id FROM relationships WHERE source_type = $1 AND source_id = $2 AND target_type = $3
@@ -62,18 +93,18 @@ async function storedTargets(db, sourceType, sourceId, targetType, types = null)
 
 // Converges a person's person->person relationship rows to match an incoming
 // `connections` array (issue #83's replacement for the old person.connections
-// JSONB write path). Full replace rather than a field-by-field diff: simpler,
-// and GET always recomputes `connections` from these rows anyway, so there's
-// no externally-visible identity to preserve across an edit.
+// JSONB write path).
 // `db` is the caller's transaction client, so the person's own update and
 // this replace commit or roll back together.
 async function syncPersonConnections(personId, projectId, caseId, connections, db = pool, canSee = null) {
   const desired = (Array.isArray(connections) ? connections : [])
     .filter((c) => c && c.person_id != null)
     .map((c) => ({
+      target_type: 'person',
       target_id: parseInt(c.person_id, 10),
       relationship_type: c.type || 'other',
       note: c.note || null,
+      ...sentDetails(c),
     }));
 
   // Cross-project check per target, same rule as POST /relationships -- this
@@ -85,18 +116,12 @@ async function syncPersonConnections(personId, projectId, caseId, connections, d
     await checkLinkTarget('person', c.target_id, projectId, db, canSee, stored);
   }
 
-  await db.query(
-    `DELETE FROM relationships WHERE source_type = 'person' AND source_id = $1 AND target_type = 'person'`,
+  const { rows } = await db.query(
+    `SELECT id, target_type, target_id, relationship_type, note FROM relationships
+     WHERE source_type = 'person' AND source_id = $1 AND target_type = 'person' ORDER BY id`,
     [personId]
   );
-
-  for (const c of desired) {
-    await db.query(
-      `INSERT INTO relationships (project_id, case_id, source_type, source_id, target_type, target_id, relationship_type, note)
-       VALUES ($1, $2, 'person', $3, 'person', $4, $5, $6)`,
-      [projectId, caseId || null, personId, c.target_id, c.relationship_type, c.note]
-    );
-  }
+  await convergeLinks(db, { projectId, caseId, sourceType: 'person', sourceId: personId, stored: rows, desired });
 }
 
 // Two-way connections (#112): ticking "two-way" on A's connection to B also
@@ -134,11 +159,10 @@ async function addReverseConnections(personId, connections, canEdit, db = pool) 
     const myProjectId = await fetchEntityProject('person', me, db);
     await assertLinkAllowed(other.project_id, other.project_id, myProjectId, db);
     const type = reverseConnectionType(c.type);
-    await db.query(
-      `INSERT INTO relationships (project_id, case_id, source_type, source_id, target_type, target_id, relationship_type, note)
-       VALUES ($1, $2, 'person', $3, 'person', $4, $5, $6)`,
-      [other.project_id, other.case_id || null, otherId, me, type, c.note || null]
-    );
+    await insertLink(db, {
+      projectId: other.project_id, caseId: other.case_id, sourceType: 'person', sourceId: otherId,
+      link: { target_type: 'person', target_id: me, relationship_type: type, note: c.note, ...sentDetails(c) },
+    });
     added.push({ person_id: otherId, type, note: c.note || null });
   }
   return added;
@@ -183,20 +207,13 @@ async function syncBusinessRelationships(businessId, projectId, caseId, { ownerP
   // Scoped to the relationship_types this function manages, not every row
   // sourced from this business -- a relationship created directly through
   // POST /relationships (any other type) must survive a businesses.js edit.
-  await db.query(
-    `DELETE FROM relationships
+  const { rows } = await db.query(
+    `SELECT id, target_type, target_id, relationship_type, note FROM relationships
      WHERE source_type = 'business' AND source_id = $1
-       AND target_type = 'person' AND relationship_type IN ('owner', 'employee', 'board_member')`,
+       AND target_type = 'person' AND relationship_type IN ('owner', 'employee', 'board_member') ORDER BY id`,
     [businessId]
   );
-
-  for (const d of desired) {
-    await db.query(
-      `INSERT INTO relationships (project_id, case_id, source_type, source_id, target_type, target_id, relationship_type, note)
-       VALUES ($1, $2, 'business', $3, $4, $5, $6, $7)`,
-      [projectId, caseId || null, businessId, d.target_type, d.target_id, d.relationship_type, d.note]
-    );
-  }
+  await convergeLinks(db, { projectId, caseId, sourceType: 'business', sourceId: businessId, stored: rows, desired });
 }
 
 // Keeps the business->business ownership edge (source = the OWNING
@@ -274,11 +291,10 @@ router.post('/', requireAuth, validate(RelationshipCreateSchema), async (req, re
     await checkLinkTarget(source_type, source_id, project_id, pool, canSee);
     await checkLinkTarget(target_type, target_id, project_id, pool, canSee);
 
-    const result = await pool.query(
-      `INSERT INTO relationships (project_id, case_id, source_type, source_id, target_type, target_id, relationship_type, note)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *`,
-      [project_id, case_id || null, source_type, source_id, target_type, target_id, relationship_type, note || null]
-    );
+    const result = await insertLink(pool, {
+      projectId: project_id, caseId: case_id, sourceType: source_type, sourceId: source_id,
+      link: { target_type, target_id, relationship_type, note, ...sentDetails(req.body) },
+    });
     res.status(201).json(result.rows[0]);
   } catch (err) {
     if (err.statusCode) return res.status(err.statusCode).json({ error: err.message });
@@ -292,6 +308,7 @@ router.post('/', requireAuth, validate(RelationshipCreateSchema), async (req, re
 router.put('/:id', requireAuth, validateIdParam, validate(RelationshipUpdateSchema), async (req, res) => {
   const { case_id, relationship_type, note } = req.body;
   const sent = (key) => Object.prototype.hasOwnProperty.call(req.body, key);
+  const details = DETAIL_COLUMNS.filter((c) => sent(c) && req.body[c] !== undefined);
 
   try {
     const existing = await pool.query('SELECT project_id FROM relationships WHERE id = $1', [req.params.id]);
@@ -303,9 +320,10 @@ router.put('/:id', requireAuth, validateIdParam, validate(RelationshipUpdateSche
       `UPDATE relationships SET
          case_id = CASE WHEN $1 THEN $2::int ELSE case_id END,
          relationship_type = $3,
-         note = CASE WHEN $4 THEN $5 ELSE note END
+         note = CASE WHEN $4 THEN $5 ELSE note END${details.map((c, i) => `,\n         ${c} = $${i + 7}`).join('')}
        WHERE id = $6 RETURNING *`,
-      [sent('case_id'), case_id || null, relationship_type, sent('note'), note || null, req.params.id]
+      [sent('case_id'), case_id || null, relationship_type, sent('note'), note || null, req.params.id,
+        ...details.map((c) => toColumn(c, req.body[c]))]
     );
     if (result.rows.length === 0) return res.status(404).json({ error: 'Relationship not found' });
     res.json(result.rows[0]);
