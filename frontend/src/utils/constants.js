@@ -75,6 +75,10 @@ export const PERSON_CATEGORIES = [
   export let CONNECTION_TYPES = [
     { value: 'associate', label: 'Associate' },
     { value: 'family', label: 'Family' },
+    { value: 'parent', label: 'Parent' },
+    { value: 'child', label: 'Child' },
+    { value: 'spouse', label: 'Spouse' },
+    { value: 'sibling', label: 'Sibling' },
     { value: 'friend', label: 'Friend' },
     { value: 'enemy', label: 'Enemy' },
     { value: 'employer', label: 'Employer' },

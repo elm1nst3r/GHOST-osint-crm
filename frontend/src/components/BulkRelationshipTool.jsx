@@ -7,7 +7,7 @@ import { X, Link as LinkIcon, Upload, AlertCircle, Check, HelpCircle } from 'luc
 import { peopleAPI } from '../utils/api';
 
 const RELATIONSHIP_TYPES = [
-  'family', 'friend', 'enemy', 'associate', 'employer',
+  'family', 'parent', 'child', 'spouse', 'sibling', 'friend', 'enemy', 'associate', 'employer',
   'suspect', 'witness', 'victim', 'other'
 ];
 
@@ -359,7 +359,7 @@ const BulkRelationshipTool = ({ onClose, people, onComplete }) => {
                     className="col-span-2 px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm capitalize"
                   >
                     {RELATIONSHIP_TYPES.map(type => (
-                      <option key={type} value={type}>{t(`relationshipDiagram.edgeStyles.${type}`)}</option>
+                      <option key={type} value={type}>{t(`dataModel.optionLabels.connection_type.${type}`)}</option>
                     ))}
                   </select>
 

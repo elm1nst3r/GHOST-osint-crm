@@ -1388,20 +1388,7 @@
     "saveConnection": "Save Connection",
     "confirmDeleteConnection": "Delete connection between {{source}} and {{target}}?\nType: {{type}}\nNote: {{note}}",
     "noneNote": "None",
-    "ownershipManagedElsewhere": "Ownership links are managed on the business record (Businesses → Edit → Owner).",
-    "edgeStyles": {
-      "family": "Family",
-      "friend": "Friend",
-      "enemy": "Enemy",
-      "associate": "Associate",
-      "employer": "Employer",
-      "employee": "Employee",
-      "suspect": "Suspect Connection",
-      "witness": "Witness",
-      "victim": "Victim",
-      "owner": "Owner",
-      "other": "Other"
-    }
+    "ownershipManagedElsewhere": "Ownership links are managed on the business record (Businesses → Edit → Owner)."
   },
   "obsidianGraph": {
     "zoomIn": "Zoom In",

@@ -15,8 +15,8 @@
         "status": "Open",
         "case_name": "Harbour warehouse",
         "osint_data": [
-          { "type": "email", "value": "ada@example.org", "notes": "Company website" },
-          { "type": "phone", "value": "+44 20 7946 0000" }
+          { "type": "Email", "value": "ada@example.org", "notes": "Company website" },
+          { "type": "Phone", "value": "+44 20 7946 0000" }
         ],
         "locations": [
           { "type": "primary_residence", "address": "1 Example Street", "city": "London", "country": "United Kingdom", "latitude": 51.5072, "longitude": -0.1276 }
@@ -49,7 +49,7 @@
         "source_id": 1,
         "target_type": "person",
         "target_id": 2,
-        "relationship_type": "family",
+        "relationship_type": "spouse",
         "note": "Ex-husband",
         "confidence": 90,
         "verification": "confirmed",

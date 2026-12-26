@@ -36,5 +36,7 @@ describe('connections from both sides (#112)', () => {
     expect(linksBack(anna, 3)).toBe(false);
     expect(reverseConnectionType('employer')).toBe('employee');
     expect(reverseConnectionType('friend')).toBe('friend');
+    expect(reverseConnectionType('parent')).toBe('child');
+    expect(reverseConnectionType('sibling')).toBe('sibling');
   });
 });

@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Family connection types:** parent, child, spouse and sibling, next to the
+  general "Family". On a two-way link, parent and child match up. Asked for by
+  @anoduck (#140).
+- **An import by API answers with the new ids** (`ids`), so a converter can
+  find and update its records afterwards.
+
+### 🐛 Fixed
+
+- **The import guide** had the direction of the `owner` link between two
+  businesses the wrong way round, and the OSINT types in lower case.
+
 ## [3.6.1] - 2026-12-25
 
 ### 🔄 Changed

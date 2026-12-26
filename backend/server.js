@@ -699,8 +699,6 @@ app.post('/api/import', requireAdmin, async (req, res) => {
              Array.isArray(business.trade_names) ? business.trade_names : [], business.no_owner === true]
           );
           const newId = result.rows[0].id;
-          if (business.id) businessIdMapping[business.id] = newId;
-          count('businesses');
           // Older files have no relationships table: rebuild the owner and
           // employee links from the business's own fields (they were never
           // created on import before).
@@ -708,6 +706,9 @@ app.post('/api/import', requireAdmin, async (req, res) => {
             await syncBusinessRelationships(newId, importProjectId, remapCase(business),
               { ownerPersonId: remappedOwnerId, employees }, client);
           }
+          // Last: a failed link undoes the whole business.
+          if (business.id) businessIdMapping[business.id] = newId;
+          count('businesses');
         });
       }
     }
@@ -883,6 +884,7 @@ app.post('/api/import', requireAdmin, async (req, res) => {
     // The relationships table (export 1.5, details since 1.6): every link between people,
     // businesses and wallets, onto the new ids. A link whose other end isn't
     // in the file (a record in another project) can't be rebuilt.
+    const relationshipIdMapping = {};
     if (fileRelationships) {
       const { remapRelationship, relationshipKey } = require('./utils/importRemap');
       const { detailValues } = require('./utils/linkDetails');
@@ -901,13 +903,14 @@ app.post('/api/import', requireAdmin, async (req, res) => {
           if (!details.success) {
             throw new Error(details.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; '));
           }
-          await client.query(
+          const { rows } = await client.query(
             `INSERT INTO relationships (project_id, case_id, source_type, source_id, target_type, target_id, relationship_type, note,
                                         confidence, verification, valid_from, valid_to, evidence)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13::jsonb)`,
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13::jsonb) RETURNING id`,
             [importProjectId, remapCase(rel), r.source_type, r.source_id, r.target_type, r.target_id,
              rel.relationship_type, rel.note ?? null, ...detailValues(details.data)]
           );
+          if (rel.id != null) relationshipIdMapping[rel.id] = rows[0].id;
           count('relationships');
         });
       }
@@ -943,16 +946,28 @@ app.post('/api/import', requireAdmin, async (req, res) => {
       }
     }
 
+    // The new id of every record that had one in the file, so a converter can
+    // update its records afterwards.
+    const caseIdMapping = {};
+    for (const c of importData.data.cases || []) {
+      if (c.id != null && importedCases[c.case_name]) caseIdMapping[c.id] = importedCases[c.case_name].id;
+    }
+    const ids = {
+      cases: caseIdMapping, people: personIdMapping, businesses: businessIdMapping, properties: propertyIdMapping,
+      assets: assetIdMapping, cryptoWallets: walletIdMapping, relationships: relationshipIdMapping,
+    };
+
     if (importErrors.length > 0) {
       // 207 Multi-Status: transaction committed but some records were skipped (issue #37)
       return res.status(207).json({
         partial: true,
         message: 'Data imported with some errors',
         imported,
+        ids,
         errors: importErrors
       });
     }
-    res.json({ partial: false, message: 'Data imported successfully', imported });
+    res.json({ partial: false, message: 'Data imported successfully', imported, ids });
   } catch (err) {
     await client.query('ROLLBACK');
     console.error('Error importing data:', err);

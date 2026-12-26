@@ -1546,20 +1546,7 @@
     "noEntries": "موردی وجود ندارد."
   },
   "relationshipDiagram": {
-    "unknown": "ناشناخته",
-    "edgeStyles": {
-      "family": "خانواده",
-      "friend": "دوست",
-      "enemy": "دشمن",
-      "associate": "همکار",
-      "employer": "کارفرما",
-      "employee": "کارمند",
-      "suspect": "ارتباط مظنون",
-      "witness": "شاهد",
-      "victim": "قربانی",
-      "owner": "مالک",
-      "other": "سایر"
-    }
+    "unknown": "ناشناخته"
   },
   "relationshipManager": {
     "filters": "فیلترها"

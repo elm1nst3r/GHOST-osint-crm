@@ -41,6 +41,12 @@ const defaultOptions = [
 
   // Connection Types
   { model_type: 'connection_type', option_value: 'family', option_label: 'Family', display_order: 1 },
+  // Same position as Family on purpose: ties sort by id, so these follow it on
+  // existing databases too, whose stored order the seed can't change.
+  { model_type: 'connection_type', option_value: 'parent', option_label: 'Parent', display_order: 1 },
+  { model_type: 'connection_type', option_value: 'child', option_label: 'Child', display_order: 1 },
+  { model_type: 'connection_type', option_value: 'spouse', option_label: 'Spouse', display_order: 1 },
+  { model_type: 'connection_type', option_value: 'sibling', option_label: 'Sibling', display_order: 1 },
   { model_type: 'connection_type', option_value: 'friend', option_label: 'Friend', display_order: 2 },
   { model_type: 'connection_type', option_value: 'enemy', option_label: 'Enemy', display_order: 3 },
   { model_type: 'connection_type', option_value: 'associate', option_label: 'Associate', display_order: 4 },
