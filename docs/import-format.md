@@ -29,6 +29,17 @@ A record that fails is skipped and the rest is imported. The answer is then
 HTTP 207, with the skipped records under `errors`. Add `&strict=1` to import
 everything or nothing: try new files that way, in an empty project.
 
+The answer also has the new ids under `ids`, by section, for every record that
+had an `id` in the file *(GHOST 3.7.0 and later)*:
+
+```json
+{ "ids": { "people": { "1": 57, "2": 58 }, "businesses": { "1": 12 }, "relationships": {} } }
+```
+
+The sections are `cases`, `people`, `businesses`, `properties`, `assets`,
+`cryptoWallets` and `relationships`. With the new id you can update a record
+through the API, for example `PUT /api/people/57`.
+
 ## The file
 
 ```json
@@ -65,7 +76,7 @@ Other records join a case with `case_name`.
 | `deceased` | `true` when dead; implied by `date_of_death` |
 | `category`, `status`, `crm_status` | Values from Settings → Data Model |
 | `case_name`, `notes`, `profile_picture_url` | Text |
-| `osint_data` | List of `{ "type", "value", "notes" }`, e.g. type `email`, `phone`, `username` |
+| `osint_data` | List of `{ "type", "value", "notes" }`. The built-in types are `Email`, `Phone`, `Social Media`, `Website`, `Username`, `IP Address`, `Vehicle`, `Financial`, `Document ID` and `Other`; other text works too. |
 | `locations` | List of `{ "type", "label", "address", "city", "state", "country", "postal_code", "latitude", "longitude", "notes" }` |
 | `custom_fields` | Object, one entry per custom field name |
 
@@ -102,7 +113,7 @@ The links between people, businesses and wallets.
 | --- | --- |
 | `source_type`, `target_type` | Required: `person`, `business` or `crypto_wallet` |
 | `source_id`, `target_id` | Required: ids from this file |
-| `relationship_type` | Required. GHOST ships `family`, `friend`, `associate`, `employer`, `employee`, `board_member`, `enemy`, `suspect`, `witness`, `victim` and `other`; others work too, and an admin can add them under Settings → Data Model. |
+| `relationship_type` | Required. GHOST ships `family`, `parent`, `child`, `spouse`, `sibling`, `friend`, `associate`, `employer`, `employee`, `board_member`, `enemy`, `suspect`, `witness`, `victim` and `other`; others work too, and an admin can add them under Settings → Data Model. |
 | `note` | Text |
 | `case_name` | Text |
 | `confidence` | *1.6.* Whole number from 0 to 100 |
@@ -111,15 +122,25 @@ The links between people, businesses and wallets.
 | `evidence` | *1.6.* List, see below |
 
 `relationship_type` says what the **target** is to the source: `employer` from
-Ada to a person means that person is Ada's employer.
+Ada to a person means that person is Ada's employer, and `parent` that they are
+Ada's parent. `parent`, `child`, `spouse` and `sibling` are built in since GHOST
+3.7.0.
+
+**One exception:** when a business owns another business, the `owner` link goes
+from the owner to the business it owns. When a person owns a business, it goes
+from the business to the person, as usual.
 
 A link is stored once, on its source, and shows on both sides. Add a second one
-the other way round only if you want it marked as two-way.
+the other way round only if you want it marked as two-way. The two are then
+separate links, each with its own note, dates and evidence.
 
 If your file has a `relationships` list, even an empty one, GHOST takes links
 only from there. A business's owner and employees then need their link in the
 list as well: from the business to the person, with the type `owner`, `employee`
-or, for decision makers, `board_member`.
+or, for decision makers, `board_member`. A business owned by another business
+needs the `owner` link described above.
+
+`owner` isn't in the `modelOptions` list, because GHOST creates it itself.
 
 Each entry in `evidence`:
 
@@ -130,3 +151,14 @@ Each entry in `evidence`:
 | `date` | Full or partial date |
 | `note` | What it says, such as a quote, up to 5,000 characters |
 | `contradicts` | `true` when it speaks against the link |
+
+### `modelOptions`
+
+The choices from Settings → Data Model. An export always has all of them;
+deactivated ones have `is_active: false`. Recognise an option by `model_type`
+and `option_value`: the ids differ between installations and have gaps that mean
+nothing.
+
+Options in an imported file change the label, position and `is_active` of the
+same options for the **whole installation**, not just the project. Leave the
+list out unless you want that.

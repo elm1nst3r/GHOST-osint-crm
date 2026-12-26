@@ -1314,7 +1314,7 @@ const spec = {
           'The format is documented in docs/import-format.md in the repository. Records are created in the project named by project_id, with ids and the links between them ' +
           'remapped. A link whose other end is not in the file is reported and skipped. By default the import ' +
           'is best-effort: a failed record is skipped and reported (HTTP 207 with `errors`), the rest is kept. ' +
-          '`imported` counts what was created.',
+          '`imported` counts what was created; `ids` maps the ids in the file to the new ones, per section.',
         params: [
           { ...queryParam('project_id', 'Project the imported records land in', { type: 'integer' }), required: true },
           queryParam('strict', 'Set to 1 to roll the whole import back if any record fails', { type: 'string', enum: ['1'] }),

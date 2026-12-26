@@ -73,6 +73,10 @@
       },
       "connection_type": {
         "associate": "Associate",
+        "parent": "Parent",
+        "child": "Child",
+        "spouse": "Spouse",
+        "sibling": "Sibling",
         "employee": "Employee",
         "employer": "Employer",
         "enemy": "Enemy",
@@ -1546,20 +1550,7 @@
     "noEntries": "No entries."
   },
   "relationshipDiagram": {
-    "unknown": "Unknown",
-    "edgeStyles": {
-      "family": "Family",
-      "friend": "Friend",
-      "enemy": "Enemy",
-      "associate": "Associate",
-      "employer": "Employer",
-      "employee": "Employee",
-      "suspect": "Suspect Connection",
-      "witness": "Witness",
-      "victim": "Victim",
-      "owner": "Owner",
-      "other": "Other"
-    }
+    "unknown": "Unknown"
   },
   "relationshipManager": {
     "filters": "Filters"

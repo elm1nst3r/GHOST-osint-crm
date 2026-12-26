@@ -52,7 +52,7 @@ const LAYER_LINE = {
 };
 
 // Types whose direction means something get an arrow.
-const DIRECTED = ['owner', 'owns_business', 'owns_property', 'board_member', 'employee', 'employer', 'holds', 'transaction'];
+const DIRECTED = ['owner', 'owns_business', 'owns_property', 'board_member', 'employee', 'employer', 'parent', 'child', 'holds', 'transaction'];
 
 // `transitions: false` for big graphs: Cytoscape animates a style transition
 // element by element, which on thousands of elements takes seconds.

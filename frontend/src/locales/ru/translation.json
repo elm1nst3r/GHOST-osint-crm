@@ -1546,20 +1546,7 @@
     "noEntries": "Нет записей."
   },
   "relationshipDiagram": {
-    "unknown": "Неизвестно",
-    "edgeStyles": {
-      "family": "Семья",
-      "friend": "Друг",
-      "enemy": "Враг",
-      "associate": "Коллега",
-      "employer": "Начальник",
-      "employee": "Сотрудник",
-      "suspect": "Связь с подозреваемым",
-      "witness": "Свидетель",
-      "victim": "Жертва",
-      "owner": "Владелец",
-      "other": "Другое"
-    }
+    "unknown": "Неизвестно"
   },
   "relationshipManager": {
     "filters": "Фильтры"

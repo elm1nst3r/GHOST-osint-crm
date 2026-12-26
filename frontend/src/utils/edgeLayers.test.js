@@ -20,7 +20,7 @@ describe('layerForType', () => {
 
   test('maps the remaining known types', () => {
     expect(layerForType('transaction')).toBe('financial');
-    expect(layerForType('family')).toBe('social');
+    for (const t of ['family', 'parent', 'child', 'spouse', 'sibling']) expect(layerForType(t)).toBe('social');
     expect(layerForType('suspect')).toBe('investigative');
   });
 
