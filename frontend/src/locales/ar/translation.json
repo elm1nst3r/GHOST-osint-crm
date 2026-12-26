@@ -73,6 +73,10 @@
       },
       "connection_type": {
         "associate": "Associate",
+        "parent": "Parent",
+        "child": "Child",
+        "spouse": "Spouse",
+        "sibling": "Sibling",
         "employee": "Employee",
         "employer": "Employer",
         "enemy": "Enemy",
