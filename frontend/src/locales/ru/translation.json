@@ -73,6 +73,10 @@
       },
       "connection_type": {
         "associate": "Коллега",
+        "parent": "Parent",
+        "child": "Child",
+        "spouse": "Spouse",
+        "sibling": "Sibling",
         "employee": "Сотрудник",
         "employer": "Начальник",
         "enemy": "Враг",
