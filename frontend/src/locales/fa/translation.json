@@ -73,6 +73,10 @@
       },
       "connection_type": {
         "associate": "همکار",
+        "parent": "Parent",
+        "child": "Child",
+        "spouse": "Spouse",
+        "sibling": "Sibling",
         "employee": "کارمند",
         "employer": "کارفرما",
         "enemy": "دشمن",
