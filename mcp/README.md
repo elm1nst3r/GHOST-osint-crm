@@ -28,7 +28,9 @@ A few endpoints are documented in the spec but deliberately produce no tool: ins
 
 ### Project scoping
 
-List tools for project-scoped records (people, businesses, cases, assets, crypto wallets, transactions, properties, todos, wireless networks, locations, search) accept `project_id`. A non-admin account sees only the projects it is a member of; asking for another project returns 403.
+List tools for project-scoped records (people, businesses, cases, online accounts, assets, crypto wallets, transactions, properties, todos, wireless networks, locations, search) accept `project_id`. A non-admin account sees only the projects it is a member of; asking for another project returns 403.
+
+Leaked credentials are left out on purpose: there are no tools for them, and the API refuses them to API tokens.
 
 ### Duplicate protection
 

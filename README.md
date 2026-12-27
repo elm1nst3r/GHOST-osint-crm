@@ -4,7 +4,7 @@
 ![Status](https://img.shields.io/badge/status-actively%20maintained-brightgreen?style=flat-square)
 ![Feedback](https://img.shields.io/badge/feedback-highly%20welcome-4A90D9?style=flat-square)
 ![Feature Requests](https://img.shields.io/badge/feature%20requests-welcome-4A90D9?style=flat-square)
-![Version](https://img.shields.io/badge/version-3.7.0-informational?style=flat-square)
+![Version](https://img.shields.io/badge/version-3.8.0-informational?style=flat-square)
 ![Stack](https://img.shields.io/badge/stack-Node.js%20%7C%20React%20%7C%20PostgreSQL-555?style=flat-square)
 ![License](https://img.shields.io/badge/license-BSL%201.1%20(source--available)-E08A4A?style=flat-square)
 
@@ -194,7 +194,7 @@ administrator can change their own membership. Full details in
 - **Configurable taxonomies**: Transaction types, item categories, asset categories/statuses, and property types are editable in Settings → Data Model
 
 ### 🤖 API, OpenAPI & MCP Server
-- **OpenAPI 3.1 spec**: `GET /api/openapi.json` (authenticated) serves a machine-readable description of the full API — 78 paths, request schemas, auth flow, pagination, rate limits. Tests run in CI fail when a route, its query parameters or its admin requirement drift from the spec
+- **OpenAPI 3.1 spec**: `GET /api/openapi.json` (authenticated) serves a machine-readable description of the full API — 140 paths, request schemas, auth flow, pagination, rate limits. Tests run in CI fail when a route, its query parameters or its admin requirement drift from the spec
 - **Interactive API reference**: `/api/docs` on your own instance (signed-in users) — Swagger UI over the same spec, with "Try it out" running under your own account's permissions. Disable with `API_DOCS_ENABLED=false`
 - **Public API catalogue**: the latest release's spec, read-only, at [elm1nst3r.github.io/GHOST-osint-crm](https://elm1nst3r.github.io/GHOST-osint-crm/) — each endpoint shows the MCP tool it becomes
 - **Single source of truth**: The spec is generated at startup from the same Zod schemas that validate requests — documentation can't drift from behaviour
@@ -318,7 +318,7 @@ instead (see [Quick Start](#-quick-start-docker)). A leftover
 **Pin a specific version** by setting `GHOST_VERSION` in `.env`:
 
 ```bash
-GHOST_VERSION=3.7.0
+GHOST_VERSION=3.8.0
 ```
 
 Without it, the containers track the latest release.
@@ -518,6 +518,7 @@ To bring in data from your own scripts or another tool, write a file in the [imp
 
 **Required in all environments:**
 - ⚠️ **SESSION_SECRET** — mandatory, minimum 32 characters. App exits at startup if missing.
+- 🔑 **SECRETS_KEY** — optional; encrypts stored API keys and authenticator secrets (`SESSION_SECRET` when unset). Required, 32+ characters, for leaked credentials. Keep a copy apart from the database backup: without it, stored leaked passwords can't be read
   ```bash
   openssl rand -base64 32
   ```
@@ -730,6 +731,12 @@ Feedback, inputs, and suggestions are highly welcome! Please open an issue or re
 
 ## 📋 Recent Changes
 
+### Version 3.8.0 (December 2026)
+- 👤 **Online accounts** — social media and other profiles as records of their own; paste a profile link and the platform and username are filled in (#140)
+- 🧩 **Username patterns** — how someone picks usernames, and suggestions of who may belong together, with the reasons
+- 🔑 **Leaked credentials** — off by default; passwords are encrypted, shown only to owners, managers and admins, and each time is logged
+- 👪 Partner, guardian and ward connection types; import format 1.7
+
 ### Version 3.7.0 (December 2026)
 - 👪 **Family connection types** — parent, child, spouse and sibling; parent and child match up on two-way links (#140)
 - 📥 **An import by API returns the new ids**, so scripts can update their records afterwards (#140)
@@ -852,5 +859,5 @@ See [CHANGELOG.md](CHANGELOG.md) for complete details.
 
 Built with ❤️ for the OSINT community.
 
-**Version:** 3.7.0
-**Last Updated:** December 26, 2026
+**Version:** 3.8.0
+**Last Updated:** December 27, 2026
