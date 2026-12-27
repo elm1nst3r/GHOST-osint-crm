@@ -19,7 +19,8 @@
       "relationships": "Доска связей",
       "map": "Позиционирование",
       "wireless": "Беспроводные сети",
-      "settings": "Настройки"
+      "settings": "Настройки",
+      "accounts": "Online Accounts"
     },
     "openNavigation": "Открыть навигацию",
     "closeNavigation": "Закрыть навигацию",
@@ -35,6 +36,7 @@
     "expandSidebar": "Развернуть меню"
   },
   "common": {
+    "amountInvalid": "Enter the value as a number like 1250 or 0.005, without thousands separators.",
     "loading": "Загрузка...",
     "loadingEllipsis": "Загрузка…",
     "loadMoreRemaining": "Загрузить больше ({{count}} осталось)",
@@ -73,6 +75,13 @@
       },
       "connection_type": {
         "associate": "Коллега",
+        "parent": "Parent",
+        "child": "Child",
+        "spouse": "Spouse",
+        "sibling": "Sibling",
+        "partner": "Partner",
+        "guardian": "Guardian",
+        "ward": "Ward",
         "employee": "Сотрудник",
         "employer": "Начальник",
         "enemy": "Враг",
@@ -1529,7 +1538,9 @@
     "twoFormatsRest": " Markdown (.md) включает богатые таблицы и форматирование. Word (.docx) максимизирует совместимость с офисными продуктами.",
     "savedRecordsCount_one": "Сохранено записей ({{count}})",
     "savedRecordsCount_other": "Сохранено записей ({{count}})",
-    "savedRecordsLoading": "Сохраненные записи"
+    "savedRecordsLoading": "Сохраненные записи",
+    "accountsCount_one": "Online accounts ({{count}})",
+    "accountsCount_other": "Online accounts ({{count}})"
   },
   "ledgerReportPanel": {
     "title": "Финансовые данные",
@@ -1593,7 +1604,8 @@
     "noVenueActivity": "Нет записей о местах сделки",
     "loadingVenueActivity": "Загрузка сделок активности",
     "noTransactions": "Нет транзакций, связанных с этой организацией.",
-    "tab_graph": "граф"
+    "tab_graph": "граф",
+    "tab_accounts": "Accounts"
   },
   "propertyDetailModal": {
     "tab_details": "подробнее",
@@ -1988,7 +2000,8 @@
       "both": "Двусторонний",
       "outgoing": "Исходящий",
       "incoming": "Входящий"
-    }
+    },
+    "tab_accounts": "Accounts"
   },
   "report": {
     "investigationReport": "ОТЧЁТ О РАССЛЕДОВАНИИ",
@@ -2130,7 +2143,19 @@
     "foundTimes_other": "найдено {{count}} раз(а)",
     "colFound": "Найдено",
     "recordN": "Запись {{n}}",
-    "colField": "Поле"
+    "colField": "Поле",
+    "onlineAccounts": "Online accounts",
+    "accountOwnerUnknown": "Unknown",
+    "colPlatform": "Platform",
+    "colUsername": "Username",
+    "colLink": "Link",
+    "colOwner": "Owner",
+    "leakedCredentials": "Leaked credentials",
+    "colLogin": "Login",
+    "colService": "Service",
+    "colPassword": "Password",
+    "colLeak": "Leak",
+    "colFoundIn": "Found"
   },
   "updateBanner": {
     "available": "Доступна версия {{version}}.",
@@ -2229,7 +2254,9 @@
       "files": "Файлы",
       "wireless_networks": "Беспроводные сети",
       "travel_history": "Записи о поездках",
-      "todos": "Задачи"
+      "todos": "Задачи",
+      "online_accounts": "Online accounts",
+      "leaked_credentials": "Leaked credentials"
     }
   },
   "files": {
@@ -2353,8 +2380,10 @@
       "case": "Дела",
       "todo": "Задачи",
       "file": "Файлы",
-      "wireless_network": "Беспроводные сети"
-    }
+      "wireless_network": "Беспроводные сети",
+      "online_account": "Online accounts"
+    },
+    "newAccount": "New online account"
   },
   "sessionWait": {
     "limitedTitle": "Слишком много запросов",
@@ -2582,7 +2611,9 @@
     "recordsOmitted_other": "{{count}} записей оказались слишком большими для сохранения; их значения отображены.",
     "recordsSaved": "Записи по {{name}}: {{added}} добавлено, {{updated}} обновлено, {{unchanged}} без изменений.",
     "recordsRejected_one": "{{count}} запись не может быть сохранена.",
-    "recordsRejected_other": "{{count}} записи не могут быть сохранены."
+    "recordsRejected_other": "{{count}} записи не могут быть сохранены.",
+    "asAccounts_one": "Save {{count}} profile as an online account",
+    "asAccounts_other": "Save {{count}} profiles as online accounts"
   },
   "builder": {
     "title": "Создать интеграцию",
@@ -3021,7 +3052,8 @@
       "asset": "Вещи",
       "property": "Недвижимость",
       "wireless_network": "Беспроводные сети",
-      "identifier": "Идентификаторы"
+      "identifier": "Идентификаторы",
+      "online_account": "Online accounts"
     },
     "identifierModeLabel": "Какие идентификаторы",
     "identifiersShared": "Только общие",
@@ -3032,7 +3064,8 @@
       "username": "Логин",
       "domain": "Домен",
       "url": "Веб адрес",
-      "ip": "IP-адрес"
+      "ip": "IP-адрес",
+      "account": "Online account"
     },
     "layersLabel": "Виды ссылок",
     "layers": {
@@ -3041,7 +3074,7 @@
       "financial": "Деньги",
       "social": "Общение",
       "investigative": "Следственный",
-      "digital": "Идентификаторы и сети",
+      "digital": "Accounts, identifiers and networks",
       "other": "Прочие"
     },
     "soloLayerShort": "только",
@@ -3056,7 +3089,8 @@
       "holds": "Зацепки",
       "transaction": "Транзакции",
       "uses_network": "Использует сеть",
-      "identifier": "Имеет идентификатор"
+      "identifier": "Имеет идентификатор",
+      "has_account": "Has account"
     },
     "search": "Поиск",
     "searchPlaceholder": "Имя или псевдоним",
@@ -3130,7 +3164,8 @@
     "newHere": {
       "person": "Новая личность здесь",
       "business": "Новая организация здесь",
-      "crypto_wallet": "Новый кошелек здесь"
+      "crypto_wallet": "Новый кошелек здесь",
+      "online_account": "New online account here"
     },
     "find": "Найти в графе",
     "findTitle": "Поиск в графе (нажмите /). Для перехода к следующему нажмите Enter",
@@ -3289,5 +3324,253 @@
     "showRecord": "Показать всю запись",
     "hideRecord": "Скрыть запись",
     "loadMore": "Показать еще ({{shown}} из {{total}})"
+  },
+  "onlineAccounts": {
+    "title": "Online accounts",
+    "subtitle": "Social media and other profiles, with or without a known owner. GHOST never contacts the platforms.",
+    "add": "Add account",
+    "addTitle": "Add online account",
+    "editTitle": "Edit online account",
+    "editNamed": "Edit {{name}}",
+    "deleteNamed": "Delete {{name}}",
+    "searchPlaceholder": "Username, name, link or owner",
+    "platform": "Platform",
+    "allPlatforms": "All platforms",
+    "status": "Status",
+    "allStatuses": "Any status",
+    "owner": "Owner",
+    "anyOwner": "Any owner",
+    "ownerUnknown": "Unknown owner",
+    "ownerPerson": "Person",
+    "ownerBusiness": "Business",
+    "ownerFilter": {
+      "person": "Owned by a person",
+      "business": "Owned by a business",
+      "unknown": "Owner unknown"
+    },
+    "statuses": {
+      "active": "Active",
+      "private": "Private",
+      "suspended": "Suspended",
+      "deleted": "Deleted",
+      "unknown": "Unknown"
+    },
+    "count_one": "{{count}} account",
+    "count_other": "{{count}} accounts",
+    "empty": "No accounts yet. Paste a profile link to add the first one.",
+    "noMatches": "No account matches these filters.",
+    "noneHere": "No online accounts yet.",
+    "urlHint": "Paste a link to the profile and the platform and username are filled in. For a site GHOST doesn't know, the platform is its domain.",
+    "fields": {
+      "url": "Profile link",
+      "platform": "Platform",
+      "username": "Username",
+      "display_name": "Display name",
+      "platform_user_id": "Account ID",
+      "linked_email": "Linked email",
+      "linked_phone": "Linked phone",
+      "created_on": "Created",
+      "first_seen": "First seen",
+      "last_seen": "Last seen",
+      "last_checked": "Last checked"
+    },
+    "keepOld": "Keep {{name}} as an earlier username",
+    "previousUsernames": "Earlier usernames",
+    "evidenceTitle": "How sure, and where it was found",
+    "case": "Case",
+    "notes": "Notes",
+    "sameAccount": "This account is already stored. Owner: {{owner}}. Save it again if it belongs to both.",
+    "saveAnyway": "Save anyway",
+    "savedAtOnce": "Changes to accounts are saved straight away.",
+    "saveFirst": "Save first, then add accounts.",
+    "openProfileTitle": "Opens the profile in a new tab. The platform may record the visit.",
+    "confirmDelete": "Delete the account {{name}}?",
+    "errorDelete": "The account could not be deleted: {{message}}",
+    "errorLoad": "The accounts could not be loaded: {{message}}",
+    "errors": {
+      "platform": "Name the platform, or paste a link to the profile.",
+      "account": "Give a username, an account ID or a link.",
+      "url": "The link must be a web address.",
+      "date": "Write dates as 1998, 1998-06 or 1998-06-15.",
+      "owner": "Choose the owner, or set it to unknown.",
+      "details": "Check the evidence section.",
+      "project": "Choose a project first."
+    },
+    "move": {
+      "found_one": "{{count}} OSINT entry names a profile on a known platform.",
+      "found_other": "{{count}} OSINT entries name a profile on a known platform.",
+      "review": "Review and move",
+      "fromOsint_one": "Move {{count}} from OSINT data",
+      "fromOsint_other": "Move {{count}} from OSINT data",
+      "title": "Move to online accounts",
+      "explain": "Each ticked entry leaves the person's OSINT data and becomes an account, with its note and where it was found.",
+      "confirm_one": "Move {{count}} entry",
+      "confirm_other": "Move {{count}} entries",
+      "error": "The entries could not be moved: {{message}}"
+    }
+  },
+  "usernames": {
+    "title": "Username patterns",
+    "usedOn_one": "Uses <b>{{stem}}</b> on {{platforms}}",
+    "usedOn_other": "Uses <b>{{stem}}</b> on {{count}} platforms: {{platforms}}",
+    "usedIn": "Uses <b>{{stem}}</b>",
+    "earlier": "earlier",
+    "email": "email",
+    "meaning": {
+      "fullName": "their full name",
+      "initialLast": "initial and last name",
+      "firstInitial": "first name and initial",
+      "alias": "a known alias",
+      "firstName": "their first name",
+      "lastName": "their last name"
+    },
+    "habit": {
+      "separator": "puts {{value}} between or around words",
+      "number": "adds {{value}}",
+      "numberBirthYear": "adds {{value}} (birth year)",
+      "numberBirthDate": "adds {{value}} (date of birth)",
+      "digitsAsLetters": "writes letters as digits",
+      "otherOrder": "turns the words around"
+    },
+    "try": "Usernames to try",
+    "tryHint": "Variations worth looking for. GHOST doesn't check them. Opening a link shows the platform your IP address, and your account if you're signed in there.",
+    "tryName": "Username to try",
+    "openOn": "Open {{username}} on {{platform}}",
+    "addFound": "Add as account",
+    "nothingToOpen": "No platform left to open: the accounts there are already stored, or don't allow this username.",
+    "suggestionsCount_one": "{{count}} suggestion",
+    "suggestionsCount_other": "{{count}} suggestions",
+    "suggestionsTitle": "Who may belong together",
+    "suggestionsHint": "Based on usernames, names and contact details in this project. A suggestion is a lead, not a finding: check it before you accept it.",
+    "none": "No suggestions left.",
+    "noneDismissed": "Nothing is dismissed.",
+    "more": "Showing the {{shown}} strongest of {{total}}.",
+    "showDismissed": "Dismissed ({{count}})",
+    "showOpen": "Back to suggestions",
+    "restore": "Bring back",
+    "dismiss": "Dismiss",
+    "setOwner": "Set as owner",
+    "link": "Link",
+    "linkType": "How they are linked",
+    "error": "That didn't work: {{message}}",
+    "strength": {
+      "strong": "Strong",
+      "medium": "Medium",
+      "weak": "Weak"
+    },
+    "reason": {
+      "sameUsername": "Same username: {{a}} and {{b}}",
+      "sameStem": "{{a}} and {{b}} are both based on “{{stem}}”",
+      "otherOrder": "{{a}} and {{b}} use the same words in another order",
+      "sameNumber": "Same number: {{value}}",
+      "birthYear": "{{value}} is the birth year",
+      "birthDate": "{{value}} is the date of birth",
+      "fullName": "{{value}} is the full name",
+      "initialLast": "{{value}} is an initial and the last name",
+      "alias": "{{value}} is a known alias",
+      "displayName": "The profile shows the name {{value}}",
+      "sameContact": "Same contact details: {{value}}",
+      "common": "“{{value}}” is a common name, so it counts for little",
+      "samePassword": "Same uncommon password: {{a}} and {{b}}"
+    }
+  },
+  "leaks": {
+    "title": "Leaked credentials",
+    "view": "What to show",
+    "viewAccounts": "Accounts",
+    "add": "Add leaked login",
+    "addTitle": "Add leaked login",
+    "editTitle": "Edit leaked login",
+    "count_one": "{{count}} leaked login",
+    "count_other": "{{count}} leaked logins",
+    "empty": "No leaked logins yet.",
+    "noMatches": "No leaked login matches these filters.",
+    "searchPlaceholder": "Login, service, leak or owner",
+    "anyKind": "Password, hash or none",
+    "reuse": "Password reuse",
+    "anyReuse": "Reused or not",
+    "onlyReused": "Used on several logins",
+    "kinds": {
+      "password": "Password",
+      "hash": "Hash",
+      "none": "Exposed, password unknown"
+    },
+    "kindOptions": {
+      "password": "The password",
+      "hash": "A hash of the password",
+      "none": "Only that it was exposed"
+    },
+    "samePassword": "Same password on {{count}} logins",
+    "sameHash": "Same hash on {{count}} logins",
+    "common": "Common password",
+    "service": "Service",
+    "leak": "Leak",
+    "found": "Found",
+    "show": "Show",
+    "hide": "Hide",
+    "showNamed": "Show the password of {{name}}",
+    "hideNamed": "Hide the password of {{name}}",
+    "whoMayShow": "Project owners, managers and admins can show it.",
+    "keepSecret": "Leave empty to keep it",
+    "notesHint": "Notes are not encrypted and everyone in the project can read them: don't put a password here.",
+    "fields": {
+      "login": "Login (email, username or phone)",
+      "service": "Website or service it's for",
+      "kind": "What is known",
+      "hash_type": "Type of hash",
+      "leak_name": "Leak it comes from",
+      "leak_date": "Date of the leak",
+      "found_in": "Where you found it",
+      "found_on": "Found on",
+      "account": "Online account",
+      "verification": "Verification"
+    },
+    "errors": {
+      "login": "Give a login, or choose who it belongs to.",
+      "password": "Enter the password, or choose \"Only that it was exposed\".",
+      "hash": "Enter the hash, or choose \"Only that it was exposed\".",
+      "date": "Write dates as 1998, 1998-06 or 1998-06-15.",
+      "owner": "Choose the owner, or set it to unknown."
+    },
+    "confirmDelete": "Delete the leaked login {{name}}, with its password?",
+    "errorDelete": "It could not be deleted: {{message}}",
+    "errorLoad": "The leaked logins could not be loaded: {{message}}",
+    "record": {
+      "intro": "Move the password out of this record, from",
+      "move": "Move to leaked credentials",
+      "offer": "This is a password: move it to leaked credentials",
+      "instead": "Add it to the OSINT data instead",
+      "moved": "Moved. The record now has a note in its place.",
+      "remaining_one": "Moved, but the same text is in {{count}} other place in this record. Look for it and remove it there too, or delete the record.",
+      "remaining_other": "Moved, but the same text is in {{count}} other places in this record. Look for it and remove it there too, or delete the record."
+    },
+    "export": {
+      "include": "Include leaked credentials, with their passwords",
+      "passphrase": "Passphrase",
+      "passphraseHint": "At least 8 characters. They are encrypted with it, and you need it again to import them. It can't be recovered.",
+      "notIncluded": "Leaked credentials are left out too, unless you include them above."
+    },
+    "import": {
+      "found_one": "The file has {{count}} leaked login, encrypted.",
+      "found_other": "The file has {{count}} leaked logins, encrypted.",
+      "off": "Leaked credentials are switched off here, so they are skipped.",
+      "passphrase": "Passphrase of the file",
+      "passphraseHint": "Leave empty to skip them."
+    },
+    "report": {
+      "secrets_one": "Show the password ({{count}})",
+      "secrets_other": "Show the passwords ({{count}})",
+      "secretsHint": "The report will hold them as plain text, and the audit log records that you showed them.",
+      "tooMany": "More than {{max}} passwords can't go into one report. Choose a person or case."
+    },
+    "settings": {
+      "description": "Keep logins known from data leaks: for which service, from which leak, and the password or its hash. Passwords are stored encrypted. Everyone in a project sees that a login has leaked and whether its password is reused; only project owners, managers and admins can show the password, and the audit log records each time. API tokens and the MCP server never get them. GHOST never tries a password anywhere.",
+      "law": "In some countries having or using leaked credentials is restricted or illegal, also for research. Check that you may keep them before you switch this on.",
+      "enable": "Allow leaked credentials",
+      "key_missing": "First set <code>SECRETS_KEY</code> on the server: passwords are encrypted with it. Keep a copy somewhere safe. If the key is lost or changed, stored passwords can't be read any more. API keys and two-step sign-ins you already have keep working.",
+      "key_short": "The <code>SECRETS_KEY</code> on the server is too short: use at least 32 characters. Changing it makes API keys and two-step sign-ins stored with the old key unreadable, so those have to be set up again.",
+      "stored_one": "{{count}} leaked login is stored. It stays there, encrypted, until you switch this on again or delete its project.",
+      "stored_other": "{{count}} leaked logins are stored. They stay there, encrypted, until you switch this on again or delete their project."
+    }
   }
 }
