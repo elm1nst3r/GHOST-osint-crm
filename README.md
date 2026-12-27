@@ -4,7 +4,7 @@
 ![Status](https://img.shields.io/badge/status-actively%20maintained-brightgreen?style=flat-square)
 ![Feedback](https://img.shields.io/badge/feedback-highly%20welcome-4A90D9?style=flat-square)
 ![Feature Requests](https://img.shields.io/badge/feature%20requests-welcome-4A90D9?style=flat-square)
-![Version](https://img.shields.io/badge/version-3.8.0-informational?style=flat-square)
+![Version](https://img.shields.io/badge/version-3.8.1-informational?style=flat-square)
 ![Stack](https://img.shields.io/badge/stack-Node.js%20%7C%20React%20%7C%20PostgreSQL-555?style=flat-square)
 ![License](https://img.shields.io/badge/license-BSL%201.1%20(source--available)-E08A4A?style=flat-square)
 
@@ -318,7 +318,7 @@ instead (see [Quick Start](#-quick-start-docker)). A leftover
 **Pin a specific version** by setting `GHOST_VERSION` in `.env`:
 
 ```bash
-GHOST_VERSION=3.8.0
+GHOST_VERSION=3.8.1
 ```
 
 Without it, the containers track the latest release.
@@ -731,6 +731,10 @@ Feedback, inputs, and suggestions are highly welcome! Please open an issue or re
 
 ## 📋 Recent Changes
 
+### Version 3.8.1 (December 2026)
+- 🎨 **Platform symbols** — online accounts show the symbol of X, Instagram, TikTok and 15 other platforms, in the lists, the search and the graph
+- 🧙 The Middle-earth test data covers online accounts, link evidence, family types and leaked credentials
+
 ### Version 3.8.0 (December 2026)
 - 👤 **Online accounts** — social media and other profiles as records of their own; paste a profile link and the platform and username are filled in (#140)
 - 🧩 **Username patterns** — how someone picks usernames, and suggestions of who may belong together, with the reasons
@@ -859,5 +863,5 @@ See [CHANGELOG.md](CHANGELOG.md) for complete details.
 
 Built with ❤️ for the OSINT community.
 
-**Version:** 3.8.0
+**Version:** 3.8.1
 **Last Updated:** December 27, 2026

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.8.1] - 2026-12-27
+
 ### ✨ Added
 
 - **Platform symbols on online accounts:** X, Instagram, TikTok, Facebook and the
