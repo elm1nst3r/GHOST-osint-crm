@@ -1,0 +1,2673 @@
+{
+  "version": "1.7",
+  "exportDate": "2026-12-27T00:00:00.000Z",
+  "description": "GHOST standard test data set: \"Middle-earth\" (Lord of the Rings theme). Fictional; coordinates are New Zealand filming locations. Import into an empty project under Settings → Import / Export.",
+  "data": {
+    "cases": [
+      {
+        "id": 1,
+        "case_name": "The One Ring",
+        "status": "active",
+        "description": "Track the Ring and everyone who has held it, from Bag End to Mordor."
+      },
+      {
+        "id": 2,
+        "case_name": "Isengard Industries",
+        "status": "active",
+        "description": "Saruman’s operation at Isengard: deforestation of Fangorn, arms production, agents in Rohan and the Shire."
+      },
+      {
+        "id": 3,
+        "case_name": "The Fellowship",
+        "status": "active",
+        "description": "The nine walkers who left Rivendell: movements, contacts, losses."
+      },
+      {
+        "id": 4,
+        "case_name": "Scouring of the Shire",
+        "status": "on_hold",
+        "description": "Property buy-ups and ruffians in the Shire, financed from outside."
+      }
+    ],
+    "people": [
+      {
+        "id": 23,
+        "first_name": "Arwen",
+        "patronymic": null,
+        "last_name": null,
+        "aliases": [
+          "Undómiel",
+          "Evenstar"
+        ],
+        "date_of_birth": null,
+        "category": "Witness",
+        "status": "Open",
+        "case_id": 3,
+        "case_name": "The Fellowship",
+        "notes": "Daughter of Elrond; married Aragorn at Minas Tirith.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23dfe3f0'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%235a6ea3'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23d6d6e6'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f6dfcb'/%3E%3Cpath d='M18 27c0-10 6-16 14-16s14 6 14 16v26h-7V30H25v23h-7z' fill='%231f1a20'/%3E%3Cpath d='M21 27l-6-8 7 4zM43 27l6-8-7 4z' fill='%23f6dfcb'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f6dfcb'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%231f1a20'/%3E%3Cpath d='M21 21q11-4 22 0' fill='none' stroke='%23dfe3ee' stroke-width='1.4'/%3E%3Ccircle cx='32' cy='19' r='1.4' fill='%23ffffff'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "other",
+            "label": "Rivendell",
+            "address": "The Last Homely House",
+            "city": "Rivendell",
+            "country": "Eriador",
+            "latitude": -41.0852,
+            "longitude": 175.1793,
+            "notes": "Her father’s house"
+          },
+          {
+            "type": "primary_residence",
+            "label": "Minas Tirith",
+            "address": "The Citadel, Seventh Circle",
+            "city": "Minas Tirith",
+            "country": "Gondor",
+            "latitude": -41.2014,
+            "longitude": 174.9406
+          }
+        ],
+        "osint_data": [],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 22,
+        "first_name": "Galadriel",
+        "patronymic": null,
+        "last_name": null,
+        "aliases": [
+          "Lady of Lórien",
+          "Lady of the Golden Wood"
+        ],
+        "date_of_birth": null,
+        "category": "Other",
+        "status": "Open",
+        "case_id": null,
+        "case_name": null,
+        "notes": "Received the Fellowship in Lothlórien. No case assigned.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e3ecf2'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%23f4f6f8'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23d7c58c'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f6dfcb'/%3E%3Cpath d='M18 27c0-10 6-16 14-16s14 6 14 16v26h-7V30H25v23h-7z' fill='%23f0dfa6'/%3E%3Cpath d='M21 27l-6-8 7 4zM43 27l6-8-7 4z' fill='%23f6dfcb'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f6dfcb'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%23f0dfa6'/%3E%3Cpath d='M21 21q11-4 22 0' fill='none' stroke='%23d8dde6' stroke-width='1.4'/%3E%3Ccircle cx='32' cy='19' r='1.4' fill='%23fff6c2'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Caras Galadhon",
+            "address": "Caras Galadhon",
+            "city": "Lothlórien",
+            "country": "Lórien",
+            "latitude": -44.792,
+            "longitude": 168.3706
+          }
+        ],
+        "osint_data": [],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 21,
+        "first_name": "Elrond",
+        "patronymic": null,
+        "last_name": null,
+        "aliases": [
+          "Lord of Rivendell",
+          "Half-elven"
+        ],
+        "date_of_birth": null,
+        "category": "Other",
+        "status": "Open",
+        "case_id": null,
+        "case_name": null,
+        "notes": "Hosted the Council at Rivendell. No case assigned.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e0d3dc'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%236a2f45'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23c3a35a'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f6dfcb'/%3E%3Cpath d='M18 27c0-10 6-16 14-16s14 6 14 16v26h-7V30H25v23h-7z' fill='%23251c1a'/%3E%3Cpath d='M21 27l-6-8 7 4zM43 27l6-8-7 4z' fill='%23f6dfcb'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f6dfcb'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%23251c1a'/%3E%3Cpath d='M21 21q11-4 22 0' fill='none' stroke='%23d6d6dc' stroke-width='1.4'/%3E%3Ccircle cx='32' cy='19' r='1.4' fill='%23bfe3ff'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Rivendell",
+            "address": "The Last Homely House",
+            "city": "Rivendell",
+            "country": "Eriador",
+            "latitude": -41.0852,
+            "longitude": 175.1793
+          }
+        ],
+        "osint_data": [],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 20,
+        "first_name": "Barliman",
+        "patronymic": null,
+        "last_name": "Butterbur",
+        "aliases": [],
+        "date_of_birth": "1968-09-22",
+        "category": "Witness",
+        "status": "Open",
+        "case_id": 4,
+        "case_name": "Scouring of the Shire",
+        "notes": "Landlord of the Prancing Pony. Forgot to send Gandalf’s letter.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23efe1c8'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%23f1ede4'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%238a5a3a'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23e8b49a'/%3E%3Cellipse cx='32' cy='28' rx='12.5' ry='12.5' fill='%23e8b49a'/%3E%3Ccircle cx='25' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='39' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 31c-1-4 0-8 2-9-1 3 0 6 1 9zM44 31c1-4 0-8-2-9 1 3 0 6-1 9z' fill='%238a7a6a'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "work",
+            "label": "The Prancing Pony",
+            "address": "The Prancing Pony, Great East Road",
+            "city": "Bree",
+            "country": "Eriador",
+            "latitude": -41.3271,
+            "longitude": 174.8298
+          },
+          {
+            "type": "primary_residence",
+            "label": "The Prancing Pony",
+            "address": "The Prancing Pony, Great East Road",
+            "city": "Bree",
+            "country": "Eriador",
+            "latitude": -41.3271,
+            "longitude": 174.8298
+          }
+        ],
+        "osint_data": [
+          {
+            "type": "Phone",
+            "value": "+1 555 0120",
+            "notes": "The Prancing Pony"
+          },
+          {
+            "type": "Website",
+            "value": "https://prancing-pony.example"
+          }
+        ],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 19,
+        "first_name": "Bill",
+        "patronymic": null,
+        "last_name": "Ferny",
+        "aliases": [],
+        "date_of_birth": "1979-09-22",
+        "category": "Suspect",
+        "status": "Open",
+        "case_id": 4,
+        "case_name": "Scouring of the Shire",
+        "notes": "Bree local; informant for the Black Riders. Sold a half-starved pony to Butterbur.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d6cdc0'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%235c4a3a'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23d9a77f'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23d9a77f'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M24 25.5l6 1M40 25.5l-6 1' fill='none' stroke='%232d2621' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-2-6-6-8-12-8s-10 2-12 8z' fill='%233d342c'/%3E%3Cpath d='M22 32c1 6 5 9 10 9s9-3 10-9c-3 3-6 4-10 4s-7-1-10-4z' fill='%2355493f'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "The Prancing Pony",
+            "address": "The Prancing Pony, Great East Road",
+            "city": "Bree",
+            "country": "Eriador",
+            "latitude": -41.3271,
+            "longitude": 174.8298
+          }
+        ],
+        "osint_data": [
+          {
+            "type": "Phone",
+            "value": "+1 555 0119",
+            "notes": "PHONE in a saved record",
+            "source": {
+              "tool_name": "Leak index (demo)",
+              "integration_id": "demo-leak-index",
+              "operation": "by-name",
+              "retrieved_at": "2026-10-30T09:15:00.000Z",
+              "query": "Bill Ferny",
+              "record_id": 3,
+              "record_path": "PHONE",
+              "record_sources": [
+                "Bree Town Register"
+              ]
+            },
+            "sources": [
+              {
+                "tool_name": "Leak index (demo)",
+                "integration_id": "demo-leak-index",
+                "operation": "by-name",
+                "retrieved_at": "2026-10-30T09:15:00.000Z",
+                "query": "Bill Ferny",
+                "record_id": 3,
+                "record_path": "PHONE",
+                "record_sources": [
+                  "Bree Town Register"
+                ]
+              }
+            ],
+            "verified": false
+          }
+        ],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 18,
+        "first_name": "Lotho",
+        "patronymic": null,
+        "last_name": "Sackville-Baggins",
+        "aliases": [
+          "Pimple",
+          "The Chief"
+        ],
+        "date_of_birth": "1982-09-22",
+        "category": "Suspect",
+        "status": "On Hold",
+        "case_id": 4,
+        "case_name": "Scouring of the Shire",
+        "notes": "Bought up farms, mills and Bag End; brought in ruffians. Money traced to Isengard.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ddd2e4'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%235d3f74'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23e8dcc5'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cellipse cx='32' cy='28' rx='12.5' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='25' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='39' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='36' cy='33' r='1' fill='%23c0504d'/%3E%3Cpath d='M20 27c0-9 5-14 12-14s12 5 12 14c-3-4-8-6-12-6s-9 1-12 6z' fill='%232e2420'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Bag End",
+            "address": "Bag End, Bagshot Row",
+            "city": "Hobbiton",
+            "country": "The Shire",
+            "latitude": -37.8721,
+            "longitude": 175.6829,
+            "notes": "Moved in after the sale"
+          }
+        ],
+        "osint_data": [
+          {
+            "type": "Email",
+            "value": "the.chief@middle-earth.example"
+          },
+          {
+            "type": "Document ID",
+            "value": "SHIRE-DEED-1418-BE",
+            "notes": "Bag End deed"
+          }
+        ],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 17,
+        "first_name": "Éowyn",
+        "patronymic": null,
+        "last_name": null,
+        "aliases": [
+          "Dernhelm",
+          "Shieldmaiden of Rohan"
+        ],
+        "date_of_birth": "2002-09-22",
+        "category": "Witness",
+        "status": "Open",
+        "case_id": 2,
+        "case_name": "Isengard Industries",
+        "notes": "Niece of Théoden. Rode to the Pelennor in disguise.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e9e4f0'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%23e9e6df'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23b5a46a'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f6dfcb'/%3E%3Cpath d='M18 27c0-10 6-16 14-16s14 6 14 16v26h-7V30H25v23h-7z' fill='%23e6c46a'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f6dfcb'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%23e6c46a'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Meduseld",
+            "address": "Meduseld, Edoras",
+            "city": "Edoras",
+            "country": "Rohan",
+            "latitude": -43.6127,
+            "longitude": 171.1625
+          }
+        ],
+        "osint_data": [],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 16,
+        "first_name": "Théoden",
+        "patronymic": "son of Thengel",
+        "last_name": null,
+        "aliases": [
+          "King of Rohan"
+        ],
+        "date_of_birth": "1955-09-22",
+        "category": "Victim",
+        "status": "Open",
+        "case_id": 2,
+        "case_name": "Isengard Industries",
+        "notes": "Kept in a stupor by Gríma’s counsel until Gandalf’s visit.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e7dcc6'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%233f5d35'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23c2a14a'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23e8b49a'/%3E%3Cpath d='M19 27c0-10 6-15 13-15s13 5 13 15v11h-5V30H24v8h-5z' fill='%23cfc2a0'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23e8b49a'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 30c0 10 5 17 12 18 7-1 12-8 12-18-3 5-7 8-12 8s-9-3-12-8z' fill='%23cfc2a0'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M21 18l2-6 3 4 6-6 6 6 3-4 2 6z' fill='%23e2b33c'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Meduseld",
+            "address": "Meduseld, Edoras",
+            "city": "Edoras",
+            "country": "Rohan",
+            "latitude": -43.6127,
+            "longitude": 171.1625
+          },
+          {
+            "type": "other",
+            "label": "Helm's Deep",
+            "address": "The Hornburg",
+            "city": "Helm's Deep",
+            "country": "Rohan",
+            "latitude": -41.1985,
+            "longitude": 174.9321
+          }
+        ],
+        "osint_data": [],
+        "deceased": true,
+        "date_of_death": "2026-03-15",
+        "custom_fields": {}
+      },
+      {
+        "id": 15,
+        "first_name": "Gríma",
+        "patronymic": "son of Gálmód",
+        "last_name": null,
+        "aliases": [
+          "Wormtongue"
+        ],
+        "date_of_birth": "1974-09-22",
+        "category": "Suspect",
+        "status": "Being Investigated",
+        "case_id": 2,
+        "case_name": "Isengard Industries",
+        "notes": "Adviser to Théoden, in Saruman’s pay.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23c9ccd2'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%231e1f24'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23e4e0d6'/%3E%3Cpath d='M19 27c0-10 6-15 13-15s13 5 13 15v11h-5V30H24v8h-5z' fill='%2317171b'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23e4e0d6'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M24 25.5l6 1M40 25.5l-6 1' fill='none' stroke='%2317171b' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M20 27c0-9 5-14 12-14s12 5 12 14c-3-4-8-6-12-6s-9 1-12 6z' fill='%2317171b'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "work",
+            "label": "Meduseld",
+            "address": "Meduseld, Edoras",
+            "city": "Edoras",
+            "country": "Rohan",
+            "latitude": -43.6127,
+            "longitude": 171.1625
+          },
+          {
+            "type": "other",
+            "label": "Orthanc",
+            "address": "Tower of Orthanc, Ring of Isengard",
+            "city": "Isengard",
+            "country": "Rohan (Nan Curunír)",
+            "latitude": -41.1248,
+            "longitude": 175.0812
+          }
+        ],
+        "osint_data": [
+          {
+            "type": "Email",
+            "value": "grima@middle-earth.example"
+          },
+          {
+            "type": "Phone",
+            "value": "+1 555 0115"
+          },
+          {
+            "type": "Other",
+            "value": "Payments from Isengard",
+            "notes": "PAYMENTS_FROM in a saved record",
+            "source": {
+              "tool_name": "Leak index (demo)",
+              "integration_id": "demo-leak-index",
+              "operation": "by-name",
+              "retrieved_at": "2026-10-30T09:15:00.000Z",
+              "query": "Gríma",
+              "record_id": 4,
+              "record_path": "PAYMENTS_FROM",
+              "record_sources": [
+                "Edoras Court Rolls"
+              ]
+            },
+            "sources": [
+              {
+                "tool_name": "Leak index (demo)",
+                "integration_id": "demo-leak-index",
+                "operation": "by-name",
+                "retrieved_at": "2026-10-30T09:15:00.000Z",
+                "query": "Gríma",
+                "record_id": 4,
+                "record_path": "PAYMENTS_FROM",
+                "record_sources": [
+                  "Edoras Court Rolls"
+                ]
+              }
+            ],
+            "verified": false
+          }
+        ],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 14,
+        "first_name": "Saruman",
+        "patronymic": null,
+        "last_name": null,
+        "aliases": [
+          "Saruman the White",
+          "Curunír",
+          "Sharkey"
+        ],
+        "date_of_birth": null,
+        "category": "Suspect",
+        "status": "Being Investigated",
+        "case_id": 2,
+        "case_name": "Isengard Industries",
+        "notes": "Head of the White Council turned to Sauron. Runs Isengard Industries; later seen in the Shire as \"Sharkey\".",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23bfc6d3'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%23f3f3f6'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23c9cbd4'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cpath d='M18 27c0-10 6-16 14-16s14 6 14 16v26h-7V30H25v23h-7z' fill='%23f7f7f9'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M24 25.5l6 1M40 25.5l-6 1' fill='none' stroke='%239a9ca6' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 27c0-9 5-14 12-14s12 5 12 14c-3-4-8-6-12-6s-9 1-12 6z' fill='%23f7f7f9'/%3E%3Cpath d='M21 31c0 13 5 24 11 26 6-2 11-13 11-26-3 5-6 8-11 8s-8-3-11-8z' fill='%23e6e7ec'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Orthanc",
+            "address": "Tower of Orthanc, Ring of Isengard",
+            "city": "Isengard",
+            "country": "Rohan (Nan Curunír)",
+            "latitude": -41.1248,
+            "longitude": 175.0812
+          },
+          {
+            "type": "other",
+            "label": "Bag End",
+            "address": "Bag End, Bagshot Row",
+            "city": "Hobbiton",
+            "country": "The Shire",
+            "latitude": -37.8721,
+            "longitude": 175.6829,
+            "notes": "Occupied as \"Sharkey\""
+          }
+        ],
+        "osint_data": [
+          {
+            "type": "Email",
+            "value": "saruman.white@middle-earth.example"
+          },
+          {
+            "type": "Website",
+            "value": "https://isengard-industries.example"
+          },
+          {
+            "type": "IP Address",
+            "value": "192.0.2.14",
+            "notes": "Palantír relay (test range)"
+          }
+        ],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 13,
+        "first_name": "Peregrin",
+        "patronymic": null,
+        "last_name": "Took",
+        "aliases": [
+          "Pippin"
+        ],
+        "date_of_birth": "1998-09-22",
+        "category": "Witness",
+        "status": "Open",
+        "case_id": 3,
+        "case_name": "The Fellowship",
+        "notes": "Looked into the palantír of Orthanc.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ece2c8'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%235b7d6a'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23e3cf8f'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='25' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='39' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='24' r='4.2' fill='%23a85a2c'/%3E%3Ccircle cx='23' cy='19' r='4.2' fill='%23a85a2c'/%3E%3Ccircle cx='27' cy='16' r='4.2' fill='%23a85a2c'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%23a85a2c'/%3E%3Ccircle cx='37' cy='16' r='4.2' fill='%23a85a2c'/%3E%3Ccircle cx='41' cy='19' r='4.2' fill='%23a85a2c'/%3E%3Ccircle cx='43' cy='24' r='4.2' fill='%23a85a2c'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Great Smials",
+            "address": "Great Smials",
+            "city": "Tuckborough",
+            "country": "The Shire",
+            "latitude": -37.8749,
+            "longitude": 175.6862
+          },
+          {
+            "type": "other",
+            "label": "Minas Tirith",
+            "address": "The Citadel, Seventh Circle",
+            "city": "Minas Tirith",
+            "country": "Gondor",
+            "latitude": -41.2014,
+            "longitude": 174.9406
+          }
+        ],
+        "osint_data": [
+          {
+            "type": "Social Media",
+            "value": "https://www.reddit.com/user/peregrin_took_of_tuckborough"
+          },
+          {
+            "type": "Username",
+            "value": "mastodon: pippin@tuckborough.example",
+            "notes": "Breakfast reviews"
+          }
+        ],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 12,
+        "first_name": "Meriadoc",
+        "patronymic": null,
+        "last_name": "Brandybuck",
+        "aliases": [
+          "Merry"
+        ],
+        "date_of_birth": "1990-09-22",
+        "category": "Witness",
+        "status": "Open",
+        "case_id": 3,
+        "case_name": "The Fellowship",
+        "notes": "Taken by Uruk-hai at Amon Hen with Pippin; escaped into Fangorn.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d6e0ea'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%234d6c8a'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23e7dcc0'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='25' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='39' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='24' r='4.2' fill='%239b6a3c'/%3E%3Ccircle cx='23' cy='19' r='4.2' fill='%239b6a3c'/%3E%3Ccircle cx='27' cy='16' r='4.2' fill='%239b6a3c'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%239b6a3c'/%3E%3Ccircle cx='37' cy='16' r='4.2' fill='%239b6a3c'/%3E%3Ccircle cx='41' cy='19' r='4.2' fill='%239b6a3c'/%3E%3Ccircle cx='43' cy='24' r='4.2' fill='%239b6a3c'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Brandy Hall",
+            "address": "Brandy Hall",
+            "city": "Buckland",
+            "country": "The Shire",
+            "latitude": -37.8735,
+            "longitude": 175.6801
+          },
+          {
+            "type": "other",
+            "label": "Fangorn Forest",
+            "address": "Edge of Fangorn",
+            "city": "Fangorn",
+            "country": "Rohan",
+            "latitude": -45.3036,
+            "longitude": 168.1709
+          }
+        ],
+        "osint_data": [
+          {
+            "type": "Social Media",
+            "value": "https://x.com/meriadoc_brandybuck",
+            "notes": "Posts about pipe-weed"
+          }
+        ],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 11,
+        "first_name": "Boromir",
+        "patronymic": "son of Denethor",
+        "last_name": null,
+        "aliases": [],
+        "date_of_birth": "1985-09-22",
+        "category": "Victim",
+        "status": "Closed",
+        "case_id": 3,
+        "case_name": "The Fellowship",
+        "notes": "Killed at Amon Hen defending Merry and Pippin. Had tried to take the Ring.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e3cfc9'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%237c2f2f'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%238b6a4f'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23e8b49a'/%3E%3Cpath d='M19 27c0-10 6-15 13-15s13 5 13 15v11h-5V30H24v8h-5z' fill='%238a4b2a'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23e8b49a'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%238a4b2a'/%3E%3Cpath d='M22 32c1 6 5 9 10 9s9-3 10-9c-3 3-6 4-10 4s-7-1-10-4z' fill='%238a4b2a'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Minas Tirith",
+            "address": "The Citadel, Seventh Circle",
+            "city": "Minas Tirith",
+            "country": "Gondor",
+            "latitude": -41.2014,
+            "longitude": 174.9406
+          },
+          {
+            "type": "other",
+            "label": "The Argonath",
+            "address": "Gates of Argonath, Anduin",
+            "city": "Anduin",
+            "country": "Rhovanion",
+            "latitude": -45.0187,
+            "longitude": 168.871,
+            "notes": "Last seen near Amon Hen"
+          }
+        ],
+        "osint_data": [],
+        "deceased": true,
+        "date_of_death": "2026-02-26",
+        "custom_fields": {}
+      },
+      {
+        "id": 10,
+        "first_name": "Gimli",
+        "patronymic": "son of Glóin",
+        "last_name": null,
+        "aliases": [
+          "Elf-friend"
+        ],
+        "date_of_birth": "1887-09-22",
+        "category": "Witness",
+        "status": "Open",
+        "case_id": 3,
+        "case_name": "The Fellowship",
+        "notes": "Dwarf of Erebor.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e8d5c0'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%236b4a2f'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23e8b49a'/%3E%3Cellipse cx='32' cy='28' rx='12.5' ry='12.5' fill='%23e8b49a'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M24 25.5l6 1M40 25.5l-6 1' fill='none' stroke='%23a14a25' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M17 29c-1 14 6 26 15 28 9-2 16-14 15-28-4 7-9 10-15 10s-11-3-15-10z' fill='%23b4532a'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M19 25c0-9 6-14 13-14s13 5 13 14z' fill='%238d8f94'/%3E%3Crect x='30.5' y='24' width='3' height='8' fill='%236f7176'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Erebor",
+            "address": "The Lonely Mountain",
+            "city": "Erebor",
+            "country": "Rhovanion",
+            "latitude": -40,
+            "longitude": 176
+          },
+          {
+            "type": "other",
+            "label": "Helm's Deep",
+            "address": "The Hornburg",
+            "city": "Helm's Deep",
+            "country": "Rohan",
+            "latitude": -41.1985,
+            "longitude": 174.9321
+          }
+        ],
+        "osint_data": [],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 9,
+        "first_name": "Legolas",
+        "patronymic": null,
+        "last_name": "Greenleaf",
+        "aliases": [],
+        "date_of_birth": null,
+        "category": "Witness",
+        "status": "Open",
+        "case_id": 3,
+        "case_name": "The Fellowship",
+        "notes": "Elf of Mirkwood, son of Thranduil.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23dbe8d4'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%2355783f'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23a2864c'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f6dfcb'/%3E%3Cpath d='M18 27c0-10 6-16 14-16s14 6 14 16v26h-7V30H25v23h-7z' fill='%23ead28a'/%3E%3Cpath d='M21 27l-6-8 7 4zM43 27l6-8-7 4z' fill='%23f6dfcb'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f6dfcb'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 27c0-9 5-14 12-14s12 5 12 14c-3-4-8-6-12-6s-9 1-12 6z' fill='%23ead28a'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Thranduil’s Halls",
+            "address": "Elvenking’s Halls",
+            "city": "Northern Mirkwood",
+            "country": "Mirkwood",
+            "latitude": -41.2245,
+            "longitude": 175.457
+          }
+        ],
+        "osint_data": [],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 8,
+        "first_name": "Aragorn",
+        "patronymic": "son of Arathorn",
+        "last_name": null,
+        "aliases": [
+          "Strider",
+          "Elessar",
+          "Thorongil"
+        ],
+        "date_of_birth": "1939-09-22",
+        "category": "Person of Interest",
+        "status": "Open",
+        "case_id": 3,
+        "case_name": "The Fellowship",
+        "notes": "Ranger met at Bree; heir of Isildur. Led the Fellowship after Moria.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d8d2c4'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%233c4636'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%236b5a43'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23d9a77f'/%3E%3Cpath d='M19 27c0-10 6-15 13-15s13 5 13 15v11h-5V30H24v8h-5z' fill='%232f251d'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23d9a77f'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%232f251d'/%3E%3Cpath d='M22 32c1 6 5 9 10 9s9-3 10-9c-3 3-6 4-10 4s-7-1-10-4z' fill='%233b2f25'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "favorite_hotel",
+            "label": "The Prancing Pony",
+            "address": "The Prancing Pony, Great East Road",
+            "city": "Bree",
+            "country": "Eriador",
+            "latitude": -41.3271,
+            "longitude": 174.8298
+          },
+          {
+            "type": "primary_residence",
+            "label": "Minas Tirith",
+            "address": "The Citadel, Seventh Circle",
+            "city": "Minas Tirith",
+            "country": "Gondor",
+            "latitude": -41.2014,
+            "longitude": 174.9406
+          }
+        ],
+        "osint_data": [
+          {
+            "type": "Username",
+            "value": "strider",
+            "notes": "Ranger name"
+          },
+          {
+            "type": "Email",
+            "value": "dunadan@middle-earth.example"
+          }
+        ],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 7,
+        "first_name": "Gandalf",
+        "patronymic": null,
+        "last_name": null,
+        "aliases": [
+          "Mithrandir",
+          "Gandalf the Grey",
+          "Gandalf the White",
+          "Olórin",
+          "Greyhame"
+        ],
+        "date_of_birth": null,
+        "category": "Client",
+        "status": "Open",
+        "case_id": 3,
+        "case_name": "The Fellowship",
+        "notes": "Commissioned this investigation. Comes and goes without notice.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9dde3'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%237d8590'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cpath d='M19 27c0-10 6-15 13-15s13 5 13 15v20h-6V30H25v17h-6z' fill='%23c9ccd1'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M24 25.5l6 1M40 25.5l-6 1' fill='none' stroke='%23b4b7bc' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M21 31c0 13 5 24 11 26 6-2 11-13 11-26-3 5-6 8-11 8s-8-3-11-8z' fill='%23c9ccd1'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M20 18L38 0l6 18z' fill='%236d747f'/%3E%3Cpath d='M12 18h40l-5 3.5H17z' fill='%236d747f'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "other",
+            "label": "Rivendell",
+            "address": "The Last Homely House",
+            "city": "Rivendell",
+            "country": "Eriador",
+            "latitude": -41.0852,
+            "longitude": 175.1793
+          },
+          {
+            "type": "favorite_hotel",
+            "label": "Bag End",
+            "address": "Bag End, Bagshot Row",
+            "city": "Hobbiton",
+            "country": "The Shire",
+            "latitude": -37.8721,
+            "longitude": 175.6829,
+            "notes": "Frequent guest"
+          }
+        ],
+        "osint_data": [
+          {
+            "type": "Email",
+            "value": "mithrandir@middle-earth.example"
+          },
+          {
+            "type": "Phone",
+            "value": "+1 555 0107"
+          }
+        ],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 6,
+        "first_name": "Faramir",
+        "patronymic": "son of Denethor",
+        "last_name": null,
+        "aliases": [
+          "Captain of Gondor"
+        ],
+        "date_of_birth": "1990-09-22",
+        "category": "Witness",
+        "status": "Open",
+        "case_id": 1,
+        "case_name": "The One Ring",
+        "notes": "Met Frodo and Sam in Ithilien and let them go on.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d3dfcf'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%233f5c3b'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cpath d='M19 27c0-10 6-15 13-15s13 5 13 15v11h-5V30H24v8h-5z' fill='%236d4a2c'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%236d4a2c'/%3E%3Cpath d='M22 32c1 6 5 9 10 9s9-3 10-9c-3 3-6 4-10 4s-7-1-10-4z' fill='%238a6643'/%3E%3Cpath d='M29 35q3 1.5 6 0' fill='none' stroke='%236b5d55' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "work",
+            "label": "Henneth Annûn",
+            "address": "Window on the West, Ithilien",
+            "city": "Ithilien",
+            "country": "Gondor",
+            "latitude": -45.4144,
+            "longitude": 167.7163
+          },
+          {
+            "type": "primary_residence",
+            "label": "Minas Tirith",
+            "address": "The Citadel, Seventh Circle",
+            "city": "Minas Tirith",
+            "country": "Gondor",
+            "latitude": -41.2014,
+            "longitude": 174.9406
+          }
+        ],
+        "osint_data": [],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 5,
+        "first_name": "Sauron",
+        "patronymic": null,
+        "last_name": null,
+        "aliases": [
+          "The Necromancer",
+          "Annatar",
+          "The Dark Lord",
+          "The Eye"
+        ],
+        "date_of_birth": null,
+        "category": "Suspect",
+        "status": "Open",
+        "case_id": 1,
+        "case_name": "The One Ring",
+        "notes": "Maker of the Ring. Location believed to be Barad-dûr; never seen in person.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%233a2420'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%23121214'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M18 40V24c0-10 6-15 14-15s14 5 14 15v16l-6-3V26H24v11zM20 14l-4-10 8 7zM44 14l4-10-8 7zM32 9l0-8 3 8z' fill='%231d1d22'/%3E%3Crect x='24' y='26' width='16' height='3' fill='%231d1d22'/%3E%3Cpath d='M25 30h5M34 30h5' stroke='%23ff7b1c' stroke-width='2'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Barad-dûr",
+            "address": "Barad-dûr",
+            "city": "Gorgoroth",
+            "country": "Mordor",
+            "latitude": -39.2333,
+            "longitude": 175.7167
+          }
+        ],
+        "osint_data": [],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 4,
+        "first_name": "Sméagol",
+        "patronymic": null,
+        "last_name": null,
+        "aliases": [
+          "Gollum",
+          "Stinker",
+          "Slinker"
+        ],
+        "date_of_birth": null,
+        "category": "Suspect",
+        "status": "Being Investigated",
+        "case_id": 1,
+        "case_name": "The One Ring",
+        "notes": "Held the Ring for centuries. Escaped custody in Mirkwood. Follows the Ring-bearer.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23bcc7c0'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%237d8576'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23b9c0a8'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23b9c0a8'/%3E%3Ccircle cx='27' cy='28' r='3.2' fill='%23eef4d0'/%3E%3Ccircle cx='37' cy='28' r='3.2' fill='%23eef4d0'/%3E%3Ccircle cx='27' cy='28' r='1.6' fill='%232b3a1e'/%3E%3Ccircle cx='37' cy='28' r='1.6' fill='%232b3a1e'/%3E%3Cpath d='M27 16c1 2 0 5-1 6M33 15c0 3-1 5-2 7M38 17c0 2-1 4-2 5' fill='none' stroke='%23e1e1d6' stroke-width='1.2'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "other",
+            "label": "Emyn Muil",
+            "address": "Emyn Muil",
+            "city": "Emyn Muil",
+            "country": "Rhovanion",
+            "latitude": -39.2,
+            "longitude": 175.54,
+            "notes": "Last confirmed sighting"
+          },
+          {
+            "type": "other",
+            "label": "Thranduil’s Halls",
+            "address": "Elvenking’s Halls",
+            "city": "Northern Mirkwood",
+            "country": "Mirkwood",
+            "latitude": -41.2245,
+            "longitude": 175.457,
+            "notes": "Held in custody; escaped"
+          }
+        ],
+        "osint_data": [
+          {
+            "type": "Other",
+            "value": "Fish, raw",
+            "notes": "Diet; useful for tracking near rivers"
+          },
+          {
+            "type": "Other",
+            "value": "Thranduil’s Halls (escaped)",
+            "notes": "HELD_AT in a saved record",
+            "source": {
+              "tool_name": "Leak index (demo)",
+              "integration_id": "demo-leak-index",
+              "operation": "by-name",
+              "retrieved_at": "2026-10-30T09:15:00.000Z",
+              "query": "Gollum",
+              "record_id": 1,
+              "record_path": "HELD_AT",
+              "record_sources": [
+                "Mirkwood Prison Register"
+              ]
+            },
+            "sources": [
+              {
+                "tool_name": "Leak index (demo)",
+                "integration_id": "demo-leak-index",
+                "operation": "by-name",
+                "retrieved_at": "2026-10-30T09:15:00.000Z",
+                "query": "Gollum",
+                "record_id": 1,
+                "record_path": "HELD_AT",
+                "record_sources": [
+                  "Mirkwood Prison Register"
+                ]
+              }
+            ],
+            "verified": false
+          }
+        ],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 3,
+        "first_name": "Bilbo",
+        "patronymic": null,
+        "last_name": "Baggins",
+        "aliases": [
+          "Mad Baggins"
+        ],
+        "date_of_birth": "1915-09-22",
+        "category": "Person of Interest",
+        "status": "Closed",
+        "case_id": 1,
+        "case_name": "The One Ring",
+        "notes": "Held the Ring for sixty years. Left the Shire after his birthday party; now in Rivendell.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f0d9c4'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%23a3372e'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23efe2c4'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23e8b49a'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23e8b49a'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='24' r='4.2' fill='%23e8e4dc'/%3E%3Ccircle cx='23' cy='19' r='4.2' fill='%23e8e4dc'/%3E%3Ccircle cx='27' cy='16' r='4.2' fill='%23e8e4dc'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%23e8e4dc'/%3E%3Ccircle cx='37' cy='16' r='4.2' fill='%23e8e4dc'/%3E%3Ccircle cx='41' cy='19' r='4.2' fill='%23e8e4dc'/%3E%3Ccircle cx='43' cy='24' r='4.2' fill='%23e8e4dc'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Rivendell",
+            "address": "The Last Homely House",
+            "city": "Rivendell",
+            "country": "Eriador",
+            "latitude": -41.0852,
+            "longitude": 175.1793
+          },
+          {
+            "type": "other",
+            "label": "Bag End",
+            "address": "Bag End, Bagshot Row",
+            "city": "Hobbiton",
+            "country": "The Shire",
+            "latitude": -37.8721,
+            "longitude": 175.6829,
+            "notes": "Former home"
+          }
+        ],
+        "osint_data": [
+          {
+            "type": "Email",
+            "value": "bilbo@middle-earth.example"
+          },
+          {
+            "type": "Website",
+            "value": "https://there-and-back-again.example",
+            "notes": "Memoir draft"
+          }
+        ],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 2,
+        "first_name": "Samwise",
+        "patronymic": null,
+        "last_name": "Gamgee",
+        "aliases": [
+          "Sam"
+        ],
+        "date_of_birth": "1988-09-22",
+        "category": "Witness",
+        "status": "Open",
+        "case_id": 1,
+        "case_name": "The One Ring",
+        "notes": "Gardener at Bag End; with Frodo the whole way. Most reliable account of the journey.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e6dcc3'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%237a5a3a'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23efe6cf'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23d9a77f'/%3E%3Cellipse cx='32' cy='28' rx='12.5' ry='12.5' fill='%23d9a77f'/%3E%3Ccircle cx='25' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='39' cy='33' r='2' fill='%23e98f8f' opacity='.5'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='24' r='4.2' fill='%239a6b3e'/%3E%3Ccircle cx='23' cy='19' r='4.2' fill='%239a6b3e'/%3E%3Ccircle cx='27' cy='16' r='4.2' fill='%239a6b3e'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%239a6b3e'/%3E%3Ccircle cx='37' cy='16' r='4.2' fill='%239a6b3e'/%3E%3Ccircle cx='41' cy='19' r='4.2' fill='%239a6b3e'/%3E%3Ccircle cx='43' cy='24' r='4.2' fill='%239a6b3e'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "work",
+            "label": "Bag End",
+            "address": "Bag End, Bagshot Row",
+            "city": "Hobbiton",
+            "country": "The Shire",
+            "latitude": -37.8721,
+            "longitude": 175.6829
+          },
+          {
+            "type": "primary_residence",
+            "label": "Bag End",
+            "address": "Bag End, Bagshot Row",
+            "city": "Hobbiton",
+            "country": "The Shire",
+            "latitude": -37.8721,
+            "longitude": 175.6829,
+            "notes": "Bagshot Row, No. 3"
+          }
+        ],
+        "osint_data": [
+          {
+            "type": "Email",
+            "value": "sam.gamgee@middle-earth.example"
+          },
+          {
+            "type": "Website",
+            "value": "https://bagshot-row-gardens.example"
+          }
+        ],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
+        "id": 1,
+        "first_name": "Frodo",
+        "patronymic": null,
+        "last_name": "Baggins",
+        "aliases": [
+          "Mr. Underhill"
+        ],
+        "date_of_birth": "1976-09-22",
+        "category": "Person of Interest",
+        "status": "Being Investigated",
+        "case_id": 1,
+        "case_name": "The One Ring",
+        "notes": "Current Ring-bearer. Inherited Bag End and the Ring from Bilbo.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23cfe3c8'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%235d7a3a'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23e9e4d0'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f2d3b8'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f2d3b8'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='24' r='4.2' fill='%235a3a22'/%3E%3Ccircle cx='23' cy='19' r='4.2' fill='%235a3a22'/%3E%3Ccircle cx='27' cy='16' r='4.2' fill='%235a3a22'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%235a3a22'/%3E%3Ccircle cx='37' cy='16' r='4.2' fill='%235a3a22'/%3E%3Ccircle cx='41' cy='19' r='4.2' fill='%235a3a22'/%3E%3Ccircle cx='43' cy='24' r='4.2' fill='%235a3a22'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "primary_residence",
+            "label": "Bag End",
+            "address": "Bag End, Bagshot Row",
+            "city": "Hobbiton",
+            "country": "The Shire",
+            "latitude": -37.8721,
+            "longitude": 175.6829
+          },
+          {
+            "type": "other",
+            "label": "Rivendell",
+            "address": "The Last Homely House",
+            "city": "Rivendell",
+            "country": "Eriador",
+            "latitude": -41.0852,
+            "longitude": 175.1793,
+            "notes": "Recovered here after the attack at Weathertop"
+          }
+        ],
+        "osint_data": [
+          {
+            "type": "Email",
+            "value": "frodo.baggins@middle-earth.example",
+            "notes": "Personal"
+          },
+          {
+            "type": "Phone",
+            "value": "+1 555 0101",
+            "notes": "Bag End"
+          },
+          {
+            "type": "Username",
+            "value": "mr.underhill",
+            "notes": "Used at the Prancing Pony"
+          }
+        ],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      }
+    ],
+    "businesses": [
+      {
+        "id": 1,
+        "name": "Isengard Industries",
+        "trade_names": [
+          "White Hand Works",
+          "Orthanc Supplies"
+        ],
+        "type": "Corporation",
+        "industry": "Manufacturing",
+        "address": "Tower of Orthanc, Ring of Isengard",
+        "city": "Isengard",
+        "country": "Rohan (Nan Curunír)",
+        "latitude": -41.1248,
+        "longitude": 175.0812,
+        "website": "https://isengard-industries.example",
+        "email": "orders@middle-earth.example",
+        "owner_person_id": 14,
+        "status": "active",
+        "notes": "Furnaces fed from Fangorn. Arms for the Uruk-hai.",
+        "employees": [
+          {
+            "name": "Gríma Wormtongue",
+            "person_id": 15,
+            "role": "Agent at Edoras",
+            "is_decision_maker": false
+          },
+          {
+            "name": "Uglúk",
+            "person_id": null,
+            "role": "Captain, Uruk-hai",
+            "department": "Operations",
+            "is_decision_maker": false
+          },
+          {
+            "name": "Saruman",
+            "person_id": 14,
+            "role": "Founder",
+            "is_decision_maker": true
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Sackville-Baggins Holdings",
+        "type": "LLC",
+        "industry": "Other",
+        "address": "Bag End, Bagshot Row",
+        "city": "Hobbiton",
+        "country": "The Shire",
+        "latitude": -37.8721,
+        "longitude": 175.6829,
+        "owner_person_id": 18,
+        "owner_business_id": 1,
+        "status": "active",
+        "notes": "Bought farms, mills and Bag End. Owned through Isengard Industries.",
+        "employees": [
+          {
+            "name": "Lotho Sackville-Baggins",
+            "person_id": 18,
+            "role": "The Chief",
+            "is_decision_maker": true
+          },
+          {
+            "name": "Bill Ferny",
+            "person_id": 19,
+            "role": "Gatekeeper",
+            "is_decision_maker": false
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "The Prancing Pony",
+        "type": "Sole Proprietorship",
+        "industry": "Other",
+        "address": "The Prancing Pony, Great East Road",
+        "city": "Bree",
+        "country": "Eriador",
+        "latitude": -41.3271,
+        "longitude": 174.8298,
+        "phone": "+1 555 0120",
+        "website": "https://prancing-pony.example",
+        "owner_person_id": 20,
+        "status": "active",
+        "notes": "Inn at Bree.",
+        "employees": [
+          {
+            "name": "Barliman Butterbur",
+            "person_id": 20,
+            "role": "Landlord",
+            "is_decision_maker": true
+          },
+          {
+            "name": "Nob",
+            "person_id": null,
+            "role": "Hobbit servant"
+          },
+          {
+            "name": "Bob",
+            "person_id": null,
+            "role": "Stable hand"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "The Green Dragon",
+        "type": "Partnership",
+        "industry": "Other",
+        "address": "The Green Dragon, Bywater Road",
+        "city": "Bywater",
+        "country": "The Shire",
+        "latitude": -37.8706,
+        "longitude": 175.6837,
+        "status": "active",
+        "notes": "Inn at Bywater. Regulars talk too much."
+      },
+      {
+        "id": 5,
+        "name": "Shirriffs of the Shire",
+        "type": "Government",
+        "industry": "Other",
+        "address": "Great Smials",
+        "city": "Tuckborough",
+        "country": "The Shire",
+        "latitude": -37.8749,
+        "longitude": 175.6862,
+        "no_owner": true,
+        "status": "active",
+        "notes": "The Shire’s watch. Taken over by the Chief’s men in 2026.",
+        "employees": [
+          {
+            "name": "Robin Smallburrow",
+            "person_id": null,
+            "role": "Shirriff"
+          }
+        ]
+      }
+    ],
+    "onlineAccounts": [
+      {
+        "id": 1,
+        "url": "https://x.com/frodo_baggins_1976",
+        "person_id": 1,
+        "status": "active",
+        "display_name": "Frodo B.",
+        "created_on": "2019-09",
+        "last_seen": "2025-09-23",
+        "confidence": 90,
+        "verification": "confirmed",
+        "previous_usernames": [
+          {
+            "username": "mr_underhill_of_bree",
+            "until": "2025-09-29"
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Samwise Gamgee",
+            "date": "2026-03",
+            "note": "Showed us the profile",
+            "contradicts": false
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "platform": "mastodon",
+        "username": "frodo.baggins@shire.example",
+        "person_id": 1,
+        "status": "private",
+        "linked_email": "frodo.baggins@middle-earth.example"
+      },
+      {
+        "id": 3,
+        "platform": "bluesky",
+        "username": "frodo-baggins.shire.example",
+        "person_id": 1,
+        "status": "deleted",
+        "last_seen": "2025-09-22",
+        "notes": "Gone the day after the party."
+      },
+      {
+        "id": 4,
+        "url": "https://www.tiktok.com/@samwise.gamgee.potatoes.1988",
+        "person_id": 2,
+        "status": "active",
+        "display_name": "Boil ’em, mash ’em",
+        "notes": "Cooking and gardening."
+      },
+      {
+        "id": 5,
+        "platform": "mastodon",
+        "username": "bilbo@rivendell.example",
+        "person_id": 3,
+        "status": "active",
+        "display_name": "There and Back Again",
+        "first_seen": "2025-10"
+      },
+      {
+        "id": 6,
+        "url": "https://www.reddit.com/user/my_precious_fish_only",
+        "person_id": 4,
+        "status": "suspended",
+        "display_name": "Sméagol",
+        "notes": "Argues with himself in the comments."
+      },
+      {
+        "id": 7,
+        "url": "https://greyhame.example/@gandalf",
+        "platform": "mastodon",
+        "person_id": 7,
+        "status": "active",
+        "display_name": "Never late"
+      },
+      {
+        "id": 8,
+        "url": "https://x.com/strider_of_the_north",
+        "person_id": 8,
+        "status": "active",
+        "last_seen": "2026-03"
+      },
+      {
+        "id": 9,
+        "platform": "mastodon",
+        "username": "saruman.white@isengard.example",
+        "person_id": 14,
+        "status": "active",
+        "display_name": "Saruman of Many Colours",
+        "linked_email": "saruman.white@middle-earth.example"
+      },
+      {
+        "id": 10,
+        "platform": "palantir.example",
+        "username": "orthanc",
+        "person_id": 14,
+        "notes": "Shared line to Barad-dûr."
+      },
+      {
+        "id": 11,
+        "platform": "palantir.example",
+        "username": "orthanc",
+        "person_id": 5,
+        "evidence": [
+          {
+            "source": "Palantír of Orthanc",
+            "date": "2026-03-05",
+            "note": "The Eye answered",
+            "contradicts": false
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "url": "https://x.com/lotho_the_chief_1982",
+        "person_id": 18,
+        "status": "active",
+        "display_name": "The Chief"
+      },
+      {
+        "id": 13,
+        "platform": "mastodon",
+        "username": "office@isengard.example",
+        "business_id": 1,
+        "status": "active",
+        "display_name": "Isengard Industries"
+      },
+      {
+        "id": 14,
+        "platform": "mastodon",
+        "username": "landlord@prancing-pony.example",
+        "business_id": 3,
+        "status": "active",
+        "linked_phone": "+1 555 0120"
+      },
+      {
+        "id": 15,
+        "url": "https://www.snapchat.com/add/frodobaggins1976",
+        "status": "unknown",
+        "first_seen": "2025-09-29",
+        "evidence": [
+          {
+            "source": "Barliman Butterbur",
+            "date": "2025-10-01",
+            "note": "On a phone left at the inn",
+            "contradicts": false
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "platform": "bree-market.example",
+        "username": "pony_dealer",
+        "status": "active",
+        "linked_phone": "+1 555 0119",
+        "display_name": "Cheap ponies"
+      },
+      {
+        "id": 17,
+        "platform": "shire-forum.example",
+        "username": "sharkey",
+        "status": "active",
+        "first_seen": "2026-10"
+      },
+      {
+        "id": 18,
+        "url": "https://lugburz.example/u/7",
+        "display_name": "Lidless Eye",
+        "status": "unknown",
+        "notes": "Never logs off."
+      }
+    ],
+    "relationships": [
+      {
+        "id": 1,
+        "source_type": "person",
+        "source_id": 1,
+        "target_type": "person",
+        "target_id": 3,
+        "relationship_type": "guardian",
+        "note": "Bilbo took him in and made him his heir"
+      },
+      {
+        "id": 2,
+        "source_type": "person",
+        "source_id": 2,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "employer",
+        "note": "Gardener at Bag End"
+      },
+      {
+        "id": 3,
+        "source_type": "person",
+        "source_id": 4,
+        "target_type": "person",
+        "target_id": 3,
+        "relationship_type": "enemy",
+        "note": "Lost the Ring to Bilbo in the Misty Mountains"
+      },
+      {
+        "id": 4,
+        "source_type": "person",
+        "source_id": 4,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "suspect",
+        "note": "Guide into Mordor; tracked the Ring-bearer from Moria"
+      },
+      {
+        "id": 5,
+        "source_type": "person",
+        "source_id": 5,
+        "target_type": "person",
+        "target_id": 4,
+        "relationship_type": "associate",
+        "note": "Held and questioned in Mordor, then released"
+      },
+      {
+        "id": 6,
+        "source_type": "person",
+        "source_id": 7,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "friend",
+        "note": "Sent him on the journey"
+      },
+      {
+        "id": 7,
+        "source_type": "person",
+        "source_id": 7,
+        "target_type": "person",
+        "target_id": 3,
+        "relationship_type": "friend"
+      },
+      {
+        "id": 8,
+        "source_type": "person",
+        "source_id": 7,
+        "target_type": "person",
+        "target_id": 14,
+        "relationship_type": "enemy",
+        "note": "Held prisoner on Orthanc"
+      },
+      {
+        "id": 9,
+        "source_type": "person",
+        "source_id": 8,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "friend",
+        "note": "Guide from Bree"
+      },
+      {
+        "id": 10,
+        "source_type": "person",
+        "source_id": 8,
+        "target_type": "person",
+        "target_id": 7,
+        "relationship_type": "associate"
+      },
+      {
+        "id": 11,
+        "source_type": "person",
+        "source_id": 9,
+        "target_type": "person",
+        "target_id": 10,
+        "relationship_type": "friend",
+        "note": "Started as a rivalry"
+      },
+      {
+        "id": 12,
+        "source_type": "person",
+        "source_id": 11,
+        "target_type": "person",
+        "target_id": 6,
+        "relationship_type": "sibling",
+        "note": "Brothers"
+      },
+      {
+        "id": 13,
+        "source_type": "person",
+        "source_id": 11,
+        "target_type": "person",
+        "target_id": 8,
+        "relationship_type": "associate"
+      },
+      {
+        "id": 14,
+        "source_type": "person",
+        "source_id": 12,
+        "target_type": "person",
+        "target_id": 13,
+        "relationship_type": "family",
+        "note": "Cousins"
+      },
+      {
+        "id": 15,
+        "source_type": "person",
+        "source_id": 12,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "family",
+        "note": "Cousin"
+      },
+      {
+        "id": 16,
+        "source_type": "person",
+        "source_id": 13,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "family",
+        "note": "Cousin"
+      },
+      {
+        "id": 17,
+        "source_type": "person",
+        "source_id": 14,
+        "target_type": "person",
+        "target_id": 5,
+        "relationship_type": "associate",
+        "note": "Communicated by palantír",
+        "confidence": 95,
+        "verification": "confirmed",
+        "valid_from": "2018",
+        "valid_to": "2026-03",
+        "evidence": [
+          {
+            "source": "Gandalf",
+            "date": "2025-10-25",
+            "note": "Told the Council of Elrond what he saw at Orthanc",
+            "contradicts": false
+          },
+          {
+            "source": "Palantír of Orthanc",
+            "date": "2026-03-05",
+            "note": "Pippin looked into it and was seen",
+            "contradicts": false
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "source_type": "person",
+        "source_id": 15,
+        "target_type": "person",
+        "target_id": 14,
+        "relationship_type": "employer",
+        "note": "Informant at Edoras",
+        "confidence": 90,
+        "verification": "confirmed",
+        "valid_from": "2024",
+        "valid_to": "2026-03-02",
+        "evidence": [
+          {
+            "source": "Edoras Court Rolls",
+            "date": "2026-10-30",
+            "note": "Payments from Isengard",
+            "contradicts": false
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "source_type": "person",
+        "source_id": 15,
+        "target_type": "person",
+        "target_id": 16,
+        "relationship_type": "associate",
+        "note": "Chief counsellor"
+      },
+      {
+        "id": 20,
+        "source_type": "person",
+        "source_id": 17,
+        "target_type": "person",
+        "target_id": 16,
+        "relationship_type": "guardian",
+        "note": "Uncle; raised her at Edoras"
+      },
+      {
+        "id": 21,
+        "source_type": "person",
+        "source_id": 17,
+        "target_type": "person",
+        "target_id": 6,
+        "relationship_type": "partner",
+        "note": "Met in the Houses of Healing",
+        "valid_from": "2026-03"
+      },
+      {
+        "id": 22,
+        "source_type": "person",
+        "source_id": 18,
+        "target_type": "person",
+        "target_id": 14,
+        "relationship_type": "associate",
+        "note": "Financed and supplied by Isengard",
+        "confidence": 60,
+        "verification": "disputed",
+        "evidence": [
+          {
+            "source": "Barrels of pipe-weed at Isengard",
+            "date": "2026-03-05",
+            "note": "Longbottom Leaf, found by Merry and Pippin",
+            "contradicts": false
+          },
+          {
+            "source": "Lotho Sackville-Baggins",
+            "date": "2026-09",
+            "note": "Says he never met anyone from Isengard",
+            "contradicts": true
+          }
+        ]
+      },
+      {
+        "id": 23,
+        "source_type": "person",
+        "source_id": 18,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "family",
+        "note": "Cousin; bought Bag End"
+      },
+      {
+        "id": 24,
+        "source_type": "person",
+        "source_id": 19,
+        "target_type": "person",
+        "target_id": 5,
+        "relationship_type": "associate",
+        "note": "Passed information to the Black Riders",
+        "confidence": 40,
+        "verification": "unverified",
+        "evidence": [
+          {
+            "source": "Barliman Butterbur",
+            "date": "2025-09-30",
+            "note": "Saw him talking to a stranger in black",
+            "contradicts": false
+          }
+        ]
+      },
+      {
+        "id": 25,
+        "source_type": "person",
+        "source_id": 19,
+        "target_type": "person",
+        "target_id": 14,
+        "relationship_type": "associate",
+        "note": "Later one of Sharkey’s men in the Shire"
+      },
+      {
+        "id": 26,
+        "source_type": "person",
+        "source_id": 20,
+        "target_type": "person",
+        "target_id": 7,
+        "relationship_type": "friend"
+      },
+      {
+        "id": 27,
+        "source_type": "person",
+        "source_id": 20,
+        "target_type": "person",
+        "target_id": 19,
+        "relationship_type": "enemy"
+      },
+      {
+        "id": 28,
+        "source_type": "person",
+        "source_id": 20,
+        "target_type": "person",
+        "target_id": 8,
+        "relationship_type": "suspect",
+        "note": "Took Strider for a spy",
+        "confidence": 0,
+        "verification": "refuted",
+        "evidence": [
+          {
+            "source": "Gandalf’s letter",
+            "date": "2025-09-29",
+            "note": "Vouches for him: his real name is Aragorn",
+            "contradicts": true
+          }
+        ]
+      },
+      {
+        "id": 29,
+        "source_type": "person",
+        "source_id": 21,
+        "target_type": "person",
+        "target_id": 3,
+        "relationship_type": "friend",
+        "note": "Host in Rivendell"
+      },
+      {
+        "id": 30,
+        "source_type": "person",
+        "source_id": 8,
+        "target_type": "person",
+        "target_id": 21,
+        "relationship_type": "guardian",
+        "note": "Foster father in Rivendell"
+      },
+      {
+        "id": 31,
+        "source_type": "person",
+        "source_id": 23,
+        "target_type": "person",
+        "target_id": 21,
+        "relationship_type": "parent"
+      },
+      {
+        "id": 32,
+        "source_type": "person",
+        "source_id": 8,
+        "target_type": "person",
+        "target_id": 23,
+        "relationship_type": "spouse",
+        "note": "Married at Minas Tirith",
+        "valid_from": "2026-07-01"
+      },
+      {
+        "id": 33,
+        "source_type": "person",
+        "source_id": 22,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "associate",
+        "note": "Gave him the phial"
+      },
+      {
+        "id": 34,
+        "source_type": "person",
+        "source_id": 8,
+        "target_type": "person",
+        "target_id": 6,
+        "relationship_type": "associate"
+      },
+      {
+        "id": 35,
+        "source_type": "business",
+        "source_id": 1,
+        "target_type": "person",
+        "target_id": 14,
+        "relationship_type": "owner"
+      },
+      {
+        "id": 36,
+        "source_type": "business",
+        "source_id": 1,
+        "target_type": "person",
+        "target_id": 15,
+        "relationship_type": "employee",
+        "note": "Agent at Edoras"
+      },
+      {
+        "id": 37,
+        "source_type": "business",
+        "source_id": 1,
+        "target_type": "person",
+        "target_id": 14,
+        "relationship_type": "board_member",
+        "note": "Founder"
+      },
+      {
+        "id": 38,
+        "source_type": "business",
+        "source_id": 2,
+        "target_type": "person",
+        "target_id": 18,
+        "relationship_type": "owner"
+      },
+      {
+        "id": 39,
+        "source_type": "business",
+        "source_id": 2,
+        "target_type": "person",
+        "target_id": 18,
+        "relationship_type": "board_member",
+        "note": "The Chief"
+      },
+      {
+        "id": 40,
+        "source_type": "business",
+        "source_id": 2,
+        "target_type": "person",
+        "target_id": 19,
+        "relationship_type": "employee",
+        "note": "Gatekeeper"
+      },
+      {
+        "id": 41,
+        "source_type": "business",
+        "source_id": 1,
+        "target_type": "business",
+        "target_id": 2,
+        "relationship_type": "owner"
+      },
+      {
+        "id": 42,
+        "source_type": "business",
+        "source_id": 3,
+        "target_type": "person",
+        "target_id": 20,
+        "relationship_type": "owner"
+      },
+      {
+        "id": 43,
+        "source_type": "business",
+        "source_id": 3,
+        "target_type": "person",
+        "target_id": 20,
+        "relationship_type": "board_member",
+        "note": "Landlord"
+      }
+    ],
+    "properties": [
+      {
+        "id": 1,
+        "name": "Bag End",
+        "property_type": "residential",
+        "address": "Bag End, Bagshot Row",
+        "city": "Hobbiton",
+        "country": "The Shire",
+        "latitude": -37.8721,
+        "longitude": 175.6829,
+        "owner_person_id": 18,
+        "case_name": "Scouring of the Shire",
+        "description": "Hobbit-hole under the Hill.",
+        "notes": "Sold by Frodo to the Sackville-Bagginses before he left."
+      },
+      {
+        "id": 2,
+        "name": "Orthanc",
+        "property_type": "commercial",
+        "address": "Tower of Orthanc, Ring of Isengard",
+        "city": "Isengard",
+        "country": "Rohan (Nan Curunír)",
+        "latitude": -41.1248,
+        "longitude": 175.0812,
+        "owner_person_id": 14,
+        "case_name": "Isengard Industries",
+        "description": "Tower in the Ring of Isengard."
+      },
+      {
+        "id": 3,
+        "name": "Meduseld",
+        "property_type": "residential",
+        "address": "Meduseld, Edoras",
+        "city": "Edoras",
+        "country": "Rohan",
+        "latitude": -43.6127,
+        "longitude": 171.1625,
+        "owner_person_id": 16,
+        "case_name": "Isengard Industries",
+        "description": "The Golden Hall of Edoras."
+      },
+      {
+        "id": 4,
+        "name": "Barad-dûr",
+        "property_type": "other",
+        "address": "Barad-dûr",
+        "city": "Gorgoroth",
+        "country": "Mordor",
+        "latitude": -39.2333,
+        "longitude": 175.7167,
+        "owner_person_id": 5,
+        "case_name": "The One Ring",
+        "description": "Fortress in Mordor."
+      },
+      {
+        "id": 5,
+        "name": "Brandy Hall",
+        "property_type": "residential",
+        "address": "Brandy Hall",
+        "city": "Buckland",
+        "country": "The Shire",
+        "latitude": -37.8735,
+        "longitude": 175.6801,
+        "owner_person_id": 12,
+        "description": "Seat of the Brandybucks."
+      }
+    ],
+    "assets": [
+      {
+        "id": 1,
+        "name": "The One Ring",
+        "category": "jewellery",
+        "identifier": "Plain gold band; writing shows in fire",
+        "status": "active",
+        "location_mode": "with_holder",
+        "location_person_id": 1,
+        "case_name": "The One Ring",
+        "notes": "Holders: Sauron, Isildur, Déagol, Sméagol, Bilbo, Frodo."
+      },
+      {
+        "id": 2,
+        "name": "Sting",
+        "category": "other",
+        "identifier": "Elven short sword, glows near orcs",
+        "status": "active",
+        "location_mode": "with_holder",
+        "location_person_id": 1,
+        "case_name": "The One Ring"
+      },
+      {
+        "id": 3,
+        "name": "Mithril shirt",
+        "category": "other",
+        "identifier": "Dwarf-made mail",
+        "estimated_value": 1000000,
+        "currency": "GOLD",
+        "status": "active",
+        "location_mode": "with_holder",
+        "location_person_id": 1,
+        "case_name": "The One Ring",
+        "notes": "Worth more than the Shire, according to Gandalf."
+      },
+      {
+        "id": 4,
+        "name": "Andúril",
+        "category": "other",
+        "identifier": "Reforged Narsil",
+        "status": "active",
+        "location_mode": "with_holder",
+        "location_person_id": 8,
+        "case_name": "The Fellowship"
+      },
+      {
+        "id": 5,
+        "name": "Palantír of Orthanc",
+        "category": "electronics",
+        "identifier": "Seeing-stone",
+        "status": "seized",
+        "location_mode": "with_holder",
+        "location_person_id": 8,
+        "case_name": "Isengard Industries",
+        "notes": "Thrown from Orthanc by Gríma; picked up by Pippin."
+      },
+      {
+        "id": 6,
+        "name": "Bill the Pony",
+        "category": "vehicle",
+        "identifier": "Pony, brown",
+        "status": "active",
+        "location_mode": "with_holder",
+        "location_person_id": 2,
+        "case_name": "Scouring of the Shire"
+      },
+      {
+        "id": 7,
+        "name": "Phial of Galadriel",
+        "category": "other",
+        "identifier": "Star-glass",
+        "status": "active",
+        "location_mode": "with_holder",
+        "location_person_id": 2,
+        "case_name": "The One Ring"
+      }
+    ],
+    "transactions": [
+      {
+        "transaction_type": "transfer",
+        "item_label": "The One Ring",
+        "item_category": "physical_good",
+        "subject_asset_id": 1,
+        "from_person_id": 3,
+        "to_person_id": 1,
+        "occurred_on": "2025-09-22",
+        "address": "Bag End, Bagshot Row",
+        "city": "Hobbiton",
+        "country": "The Shire",
+        "latitude": -37.8721,
+        "longitude": 175.6829,
+        "location_name": "Bag End",
+        "case_name": "The One Ring",
+        "notes": "Left in an envelope on the mantelpiece after the party."
+      },
+      {
+        "transaction_type": "gift",
+        "item_label": "Sting",
+        "item_category": "physical_good",
+        "subject_asset_id": 2,
+        "from_person_id": 3,
+        "to_person_id": 1,
+        "occurred_on": "2025-12-24",
+        "address": "The Last Homely House",
+        "city": "Rivendell",
+        "country": "Eriador",
+        "latitude": -41.0852,
+        "longitude": 175.1793,
+        "location_name": "Rivendell",
+        "case_name": "The One Ring"
+      },
+      {
+        "transaction_type": "gift",
+        "item_label": "Mithril shirt",
+        "item_category": "physical_good",
+        "subject_asset_id": 3,
+        "from_person_id": 3,
+        "to_person_id": 1,
+        "occurred_on": "2025-12-24",
+        "address": "The Last Homely House",
+        "city": "Rivendell",
+        "country": "Eriador",
+        "latitude": -41.0852,
+        "longitude": 175.1793,
+        "location_name": "Rivendell",
+        "case_name": "The One Ring",
+        "notes": "Worn under his clothes from then on."
+      },
+      {
+        "transaction_type": "transfer",
+        "item_label": "Andúril",
+        "item_category": "physical_good",
+        "subject_asset_id": 4,
+        "from_person_id": 21,
+        "to_person_id": 8,
+        "occurred_on": "2025-12-24",
+        "address": "The Last Homely House",
+        "city": "Rivendell",
+        "country": "Eriador",
+        "latitude": -41.0852,
+        "longitude": 175.1793,
+        "location_name": "Rivendell",
+        "case_name": "The Fellowship",
+        "notes": "Shards of Narsil reforged in Rivendell."
+      },
+      {
+        "transaction_type": "sale",
+        "item_label": "Bag End",
+        "item_category": "real_estate",
+        "subject_property_id": 1,
+        "from_person_id": 1,
+        "to_person_id": 18,
+        "value": 4000,
+        "currency": "GOLD",
+        "occurred_on": "2025-09-01",
+        "address": "Bag End, Bagshot Row",
+        "city": "Hobbiton",
+        "country": "The Shire",
+        "latitude": -37.8721,
+        "longitude": 175.6829,
+        "location_name": "Bag End",
+        "case_name": "Scouring of the Shire",
+        "notes": "Sale to the Sackville-Bagginses before the move to Crickhollow."
+      },
+      {
+        "transaction_type": "sale",
+        "item_label": "Bill the Pony",
+        "item_category": "physical_good",
+        "subject_asset_id": 6,
+        "from_person_id": 19,
+        "to_person_id": 20,
+        "value": 12,
+        "currency": "SILVER",
+        "occurred_on": "2025-09-30",
+        "address": "The Prancing Pony, Great East Road",
+        "city": "Bree",
+        "country": "Eriador",
+        "latitude": -41.3271,
+        "longitude": 174.8298,
+        "location_name": "Bree",
+        "case_name": "Scouring of the Shire",
+        "notes": "Three times what the pony was worth."
+      },
+      {
+        "transaction_type": "transfer",
+        "item_label": "Bill the Pony",
+        "item_category": "physical_good",
+        "subject_asset_id": 6,
+        "from_person_id": 20,
+        "to_person_id": 2,
+        "occurred_on": "2025-09-30",
+        "address": "The Prancing Pony, Great East Road",
+        "city": "Bree",
+        "country": "Eriador",
+        "latitude": -41.3271,
+        "longitude": 174.8298,
+        "location_name": "Bree",
+        "case_name": "Scouring of the Shire",
+        "notes": "Handed to the hobbits for the journey; Merry paid."
+      },
+      {
+        "transaction_type": "loan",
+        "item_label": "Funding for Shire purchases",
+        "item_category": "business_interest",
+        "from_business_id": 1,
+        "to_business_id": 2,
+        "value": 25000,
+        "currency": "GOLD",
+        "occurred_on": "2025-06-15",
+        "address": "Tower of Orthanc, Ring of Isengard",
+        "city": "Isengard",
+        "country": "Rohan (Nan Curunír)",
+        "latitude": -41.1248,
+        "longitude": 175.0812,
+        "location_name": "Isengard",
+        "case_name": "Isengard Industries",
+        "tags": [
+          "follow-the-money",
+          "shell"
+        ]
+      },
+      {
+        "transaction_type": "benefit",
+        "item_label": "Retainer for counsel at Edoras",
+        "item_category": "cash_donation",
+        "from_person_id": 14,
+        "to_person_id": 15,
+        "value": 500,
+        "currency": "GOLD",
+        "occurred_on": "2025-03-01",
+        "address": "Meduseld, Edoras",
+        "city": "Edoras",
+        "country": "Rohan",
+        "latitude": -43.6127,
+        "longitude": 171.1625,
+        "location_name": "Edoras",
+        "case_name": "Isengard Industries",
+        "tags": [
+          "bribery"
+        ]
+      },
+      {
+        "transaction_type": "gift",
+        "item_label": "Phial of Galadriel",
+        "item_category": "physical_good",
+        "subject_asset_id": 7,
+        "from_person_id": 22,
+        "to_person_id": 1,
+        "occurred_on": "2026-02-16",
+        "address": "Caras Galadhon",
+        "city": "Lothlórien",
+        "country": "Lórien",
+        "latitude": -44.792,
+        "longitude": 168.3706,
+        "location_name": "Lothlórien",
+        "case_name": "The One Ring"
+      },
+      {
+        "transaction_type": "transfer",
+        "item_label": "Phial of Galadriel",
+        "item_category": "physical_good",
+        "subject_asset_id": 7,
+        "from_person_id": 1,
+        "to_person_id": 2,
+        "occurred_on": "2026-03-13",
+        "address": "Sammath Naur, Orodruin",
+        "city": "Gorgoroth",
+        "country": "Mordor",
+        "latitude": -39.1569,
+        "longitude": 175.6321,
+        "location_name": "Cirith Ungol",
+        "case_name": "The One Ring",
+        "notes": "Taken by Sam when he believed Frodo dead."
+      },
+      {
+        "transaction_type": "seized",
+        "item_label": "Palantír of Orthanc",
+        "item_category": "physical_good",
+        "subject_asset_id": 5,
+        "from_person_id": 14,
+        "to_person_id": 8,
+        "occurred_on": "2026-03-05",
+        "address": "Tower of Orthanc, Ring of Isengard",
+        "city": "Isengard",
+        "country": "Rohan (Nan Curunír)",
+        "latitude": -41.1248,
+        "longitude": 175.0812,
+        "location_name": "Isengard",
+        "case_name": "Isengard Industries"
+      }
+    ],
+    "travelHistory": [
+      {
+        "person_id": 1,
+        "location_type": "travel",
+        "location_name": "The Prancing Pony",
+        "address": "The Prancing Pony, Great East Road",
+        "city": "Bree",
+        "country": "Eriador",
+        "latitude": -41.3271,
+        "longitude": 174.8298,
+        "arrival_date": "2025-09-29",
+        "departure_date": "2025-09-30",
+        "purpose": "Meeting Gandalf (who did not come)",
+        "transportation_mode": "other"
+      },
+      {
+        "person_id": 1,
+        "location_type": "travel",
+        "location_name": "Rivendell",
+        "address": "The Last Homely House",
+        "city": "Rivendell",
+        "country": "Eriador",
+        "latitude": -41.0852,
+        "longitude": 175.1793,
+        "arrival_date": "2025-10-20",
+        "departure_date": "2025-12-25",
+        "purpose": "Council of Elrond",
+        "transportation_mode": "other"
+      },
+      {
+        "person_id": 1,
+        "location_type": "travel",
+        "location_name": "Moria (West-gate)",
+        "address": "Doors of Durin",
+        "city": "Moria",
+        "country": "Misty Mountains",
+        "latitude": -39.2817,
+        "longitude": 175.5685,
+        "arrival_date": "2026-01-13",
+        "departure_date": "2026-01-15",
+        "purpose": "Passage under the mountains",
+        "transportation_mode": "other"
+      },
+      {
+        "person_id": 1,
+        "location_type": "travel",
+        "location_name": "Caras Galadhon",
+        "address": "Caras Galadhon",
+        "city": "Lothlórien",
+        "country": "Lórien",
+        "latitude": -44.792,
+        "longitude": 168.3706,
+        "arrival_date": "2026-01-17",
+        "departure_date": "2026-02-16",
+        "purpose": "Rest",
+        "transportation_mode": "other"
+      },
+      {
+        "person_id": 1,
+        "location_type": "travel",
+        "location_name": "The Argonath",
+        "address": "Gates of Argonath, Anduin",
+        "city": "Anduin",
+        "country": "Rhovanion",
+        "latitude": -45.0187,
+        "longitude": 168.871,
+        "arrival_date": "2026-02-25",
+        "departure_date": "2026-02-26",
+        "purpose": "Down the Anduin",
+        "transportation_mode": "ship"
+      },
+      {
+        "person_id": 1,
+        "location_type": "travel",
+        "location_name": "Emyn Muil",
+        "address": "Emyn Muil",
+        "city": "Emyn Muil",
+        "country": "Rhovanion",
+        "latitude": -39.2,
+        "longitude": 175.54,
+        "arrival_date": "2026-02-27",
+        "departure_date": "2026-02-28",
+        "purpose": "Lost in the hills; caught Gollum",
+        "transportation_mode": "other"
+      },
+      {
+        "person_id": 1,
+        "location_type": "travel",
+        "location_name": "Henneth Annûn",
+        "address": "Window on the West, Ithilien",
+        "city": "Ithilien",
+        "country": "Gondor",
+        "latitude": -45.4144,
+        "longitude": 167.7163,
+        "arrival_date": "2026-03-07",
+        "departure_date": "2026-03-08",
+        "purpose": "Held by Faramir",
+        "transportation_mode": "other"
+      },
+      {
+        "person_id": 1,
+        "location_type": "travel",
+        "location_name": "Mount Doom",
+        "address": "Sammath Naur, Orodruin",
+        "city": "Gorgoroth",
+        "country": "Mordor",
+        "latitude": -39.1569,
+        "longitude": 175.6321,
+        "arrival_date": "2026-03-25",
+        "departure_date": "2026-03-25",
+        "purpose": "Destroy the Ring",
+        "transportation_mode": "other"
+      },
+      {
+        "person_id": 12,
+        "location_type": "travel",
+        "location_name": "Fangorn Forest",
+        "address": "Edge of Fangorn",
+        "city": "Fangorn",
+        "country": "Rohan",
+        "latitude": -45.3036,
+        "longitude": 168.1709,
+        "arrival_date": "2026-02-28",
+        "departure_date": "2026-03-02",
+        "purpose": "Escaped the Uruk-hai",
+        "transportation_mode": "other"
+      },
+      {
+        "person_id": 12,
+        "location_type": "travel",
+        "location_name": "Orthanc",
+        "address": "Tower of Orthanc, Ring of Isengard",
+        "city": "Isengard",
+        "country": "Rohan (Nan Curunír)",
+        "latitude": -41.1248,
+        "longitude": 175.0812,
+        "arrival_date": "2026-03-03",
+        "departure_date": "2026-03-05",
+        "purpose": "With the Ents",
+        "transportation_mode": "other"
+      },
+      {
+        "person_id": 14,
+        "location_type": "travel",
+        "location_name": "Bag End",
+        "address": "Bag End, Bagshot Row",
+        "city": "Hobbiton",
+        "country": "The Shire",
+        "latitude": -37.8721,
+        "longitude": 175.6829,
+        "arrival_date": "2026-10-20",
+        "departure_date": "2026-11-03",
+        "purpose": "As \"Sharkey\"",
+        "transportation_mode": "other"
+      }
+    ],
+    "wirelessNetworks": [
+      {
+        "ssid": "PalantirNet",
+        "bssid": "02:00:00:00:00:01",
+        "latitude": -41.1248,
+        "longitude": 175.0812,
+        "encryption": "WPA3",
+        "signal_strength": -60,
+        "frequency": "2.4 GHz",
+        "channel": 6,
+        "network_type": "infrastructure",
+        "confidence_level": "medium",
+        "area_name": "Orthanc",
+        "import_source": "demo",
+        "tags": [
+          "surveillance"
+        ],
+        "person_id": 14,
+        "association_note": "Orthanc private network",
+        "association_confidence": "high"
+      },
+      {
+        "ssid": "Orthanc-Guest",
+        "bssid": "02:00:00:00:00:02",
+        "latitude": -41.1248,
+        "longitude": 175.0812,
+        "encryption": "WPA2",
+        "signal_strength": -60,
+        "frequency": "2.4 GHz",
+        "channel": 6,
+        "network_type": "infrastructure",
+        "confidence_level": "medium",
+        "area_name": "Orthanc",
+        "import_source": "demo",
+        "tags": [],
+        "associated_person_ids": [
+          15
+        ],
+        "associated_business_ids": [
+          1
+        ]
+      },
+      {
+        "ssid": "PrancingPony_Guests",
+        "bssid": "02:00:00:00:00:03",
+        "latitude": -41.3271,
+        "longitude": 174.8298,
+        "encryption": "WPA2",
+        "signal_strength": -60,
+        "frequency": "2.4 GHz",
+        "channel": 6,
+        "network_type": "infrastructure",
+        "confidence_level": "medium",
+        "area_name": "The Prancing Pony",
+        "import_source": "demo",
+        "tags": [],
+        "associated_person_ids": [
+          20,
+          19
+        ],
+        "associated_business_ids": [
+          3
+        ],
+        "notes": "Password on a slate behind the bar"
+      },
+      {
+        "ssid": "BagEnd",
+        "bssid": "02:00:00:00:00:04",
+        "latitude": -37.8721,
+        "longitude": 175.6829,
+        "encryption": "WPA2",
+        "signal_strength": -60,
+        "frequency": "2.4 GHz",
+        "channel": 6,
+        "network_type": "infrastructure",
+        "confidence_level": "medium",
+        "area_name": "Bag End",
+        "import_source": "demo",
+        "tags": [],
+        "person_id": 1,
+        "association_confidence": "high"
+      },
+      {
+        "ssid": "GreenDragon-Free",
+        "bssid": "02:00:00:00:00:05",
+        "latitude": -37.8706,
+        "longitude": 175.6837,
+        "encryption": "",
+        "signal_strength": -60,
+        "frequency": "2.4 GHz",
+        "channel": 6,
+        "network_type": "infrastructure",
+        "confidence_level": "medium",
+        "area_name": "The Green Dragon",
+        "import_source": "demo",
+        "tags": [],
+        "associated_business_ids": [
+          4
+        ]
+      },
+      {
+        "ssid": "Meduseld-Court",
+        "bssid": "02:00:00:00:00:06",
+        "latitude": -43.6127,
+        "longitude": 171.1625,
+        "encryption": "WPA3",
+        "signal_strength": -60,
+        "frequency": "2.4 GHz",
+        "channel": 6,
+        "network_type": "infrastructure",
+        "confidence_level": "medium",
+        "area_name": "Meduseld",
+        "import_source": "demo",
+        "tags": [],
+        "associated_person_ids": [
+          16,
+          15,
+          17
+        ]
+      }
+    ],
+    "osintRecords": [
+      {
+        "id": 1,
+        "person_id": 4,
+        "record_source": "Mirkwood Prison Register",
+        "occurrences": 1,
+        "tool_name": "Leak index (demo)",
+        "integration_id": "demo-leak-index",
+        "operation": "by-name",
+        "retrieved_at": "2026-10-30T09:15:00.000Z",
+        "query": "Gollum",
+        "data": {
+          "FULL_NAME": "Gollum",
+          "ALSO_KNOWN_AS": [
+            "Sméagol"
+          ],
+          "HELD_AT": "Thranduil’s Halls",
+          "ESCAPED": "3018-06-20",
+          "GUARDS": [
+            {
+              "name": "unnamed",
+              "post": "tree"
+            }
+          ],
+          "NOTES": "Escaped during an orc raid"
+        }
+      },
+      {
+        "id": 2,
+        "person_id": 4,
+        "record_source": "Mordor Interrogation Log",
+        "occurrences": 2,
+        "tool_name": "Leak index (demo)",
+        "integration_id": "demo-leak-index",
+        "operation": "by-name",
+        "retrieved_at": "2026-10-30T09:15:00.000Z",
+        "query": "Gollum",
+        "data": {
+          "SUBJECT": "Gollum",
+          "LOCATION": "Barad-dûr",
+          "DISCLOSED": [
+            "Shire",
+            "Baggins"
+          ],
+          "RELEASED": true
+        }
+      },
+      {
+        "id": 3,
+        "person_id": 19,
+        "record_source": "Bree Town Register",
+        "occurrences": 1,
+        "tool_name": "Leak index (demo)",
+        "integration_id": "demo-leak-index",
+        "operation": "by-name",
+        "retrieved_at": "2026-10-30T09:15:00.000Z",
+        "query": "Bill Ferny",
+        "data": {
+          "FULL_NAME": "Bill Ferny",
+          "PHONE": "+1 555 0119",
+          "ADDRESS": {
+            "street": "Bree-hill",
+            "town": "Bree"
+          },
+          "OCCUPATION": null,
+          "SOLD": {
+            "item": "pony",
+            "price": 12,
+            "currency": "silver pennies",
+            "buyer": "Barliman Butterbur"
+          }
+        }
+      },
+      {
+        "id": 4,
+        "person_id": 15,
+        "record_source": "Edoras Court Rolls",
+        "occurrences": 1,
+        "tool_name": "Leak index (demo)",
+        "integration_id": "demo-leak-index",
+        "operation": "by-name",
+        "retrieved_at": "2026-10-30T09:15:00.000Z",
+        "query": "Gríma",
+        "data": {
+          "FULL_NAME": "Gríma son of Gálmód",
+          "ROLE": "Counsellor",
+          "EMAIL": "grima@middle-earth.example",
+          "PAYMENTS_FROM": "Isengard",
+          "BANISHED": "3019-03-02"
+        }
+      },
+      {
+        "id": 5,
+        "person_id": 19,
+        "record_source": "Bree Gatekeepers Forum",
+        "occurrences": 1,
+        "tool_name": "Leak index (demo)",
+        "integration_id": "demo-leak-index",
+        "operation": "by-name",
+        "retrieved_at": "2026-10-30T09:15:00.000Z",
+        "query": "Bill Ferny",
+        "data": {
+          "EMAIL": "bill.ferny@middle-earth.example",
+          "LOGIN": "ferny",
+          "PASSWORD": "South-Gate-1418",
+          "LINE": "bill.ferny@middle-earth.example:South-Gate-1418",
+          "LEAKED": "2025-10"
+        }
+      }
+    ],
+    "todos": [
+      {
+        "text": "Confirm Gollum’s whereabouts after Emyn Muil",
+        "status": "open"
+      },
+      {
+        "text": "Request the Edoras court rolls on Gríma’s payments",
+        "status": "in_progress"
+      },
+      {
+        "text": "Trace the funding from Isengard Industries to Sackville-Baggins Holdings",
+        "status": "attention"
+      },
+      {
+        "text": "Interview Barliman Butterbur about Gandalf’s letter",
+        "status": "done"
+      },
+      {
+        "text": "Check who has used the Orthanc-Guest network",
+        "status": "on_hold"
+      },
+      {
+        "text": "Review the suggestions under Online Accounts: who is Sharkey?",
+        "status": "open"
+      }
+    ]
+  },
+  "leakedCredentials": {
+    "count": 9,
+    "unreadable": 0,
+    "sealed": {
+      "alg": "aes-256-gcm",
+      "kdf": "scrypt",
+      "N": 32768,
+      "r": 8,
+      "p": 1,
+      "salt": "xautQ66j4VUlsssHqmo0Mg==",
+      "iv": "hXL0b+tsDBOler+W",
+      "tag": "vXHzJrahge3IDZCfYWTbtw==",
+      "data": "GFN4BMfZfhR3ux5Y4dxYcsJba4PeMvbnfZ0BAySwIS3MHFIuVYpwbviyT8DbfKNpvIfwNzugNxw3iUvV8NQ3oD11Ln60C+Yt0iQHQoSeO5B9XHgCm+gd6c+GYYORozPHgeLyM5vQQKBlwGWambahYyLHgxSdDEE8Wxf8IFZNcINm1tZ0TpirutISuTQdu+zLrgmFi6bV2kudLEhWLuY31BOPfy8tuR4R748ztd1OZ54PevrFOUIg1FFDgPZHYKe9Nn/llFNq8UQJkQWisOPW9JzBxJY6cQH7aeb7DumhW7AtgscvlJyPcUXqdBr/swzIf3pnf2movk3g98Cln0PJm+gC2zS45wKdNw4As94rKJTOKzqzOfzw4cjtplaXsc2xL+adGDjNNrcIGdZamZb82G1yi+pXEsJ17R19HtBYOaa35SD50yuqqUdjrnKLdkZEf9Be/bBhuutxNFF0kCaViES/DS971T+2jqryRwYJQxI+tmztyYgDWwRWzY+v5v8S2aTnsfPrlNt4maMKg6fMJHzZxayY9pelcU5svZfjmf+7StCESFGrg+pub7Yjp0hC9fQfvtb5H0nNGbmjuO/uXYIe6rEtINccyDa3HLQJsKNX+2n7dX/30Jl64MLJRfHeuGybv5Yh77yk/TaAJlrFDBKlEHeQuSjN4Czq0La14quVw5AVCz2UTlyo2pioEl5dcZSF/nUNTNBWlThBjCafd2MrkCPN3LVD2Ac+yHa7Eew5H+iQF6RM23APb1PTsEHoOyPb5HOk7u/thJOdToR5zQFGjAUghLgRKh8tBfR8ybVLVAWH9jN2aL0tMGuCjYcBgHgQlfRcBUC64/77RW5+hYPxT98Q+sPk52PlVj5WsI1ZttF7rk19wNI9UHAZYBeWR0LbyUGrDIa9Azj9Z47Hh7ivDHn4Vd+inD/mCvxZ+qhbWZLgyUm/uEH121/VNx+UXISrdRIxy7/qMiyb/YSz4ZPuNdrtRMYrIWs8XOF3Gfw2BeAvIs2110eUIq7k8JirAf+YmPuyKtQGwyku55a/RiUoop2oybFaOYeHwdTssG0D0VGCtlHFj7Q4yqcGLYnmvMF3o6nW9kM1/5ShTdvfIq9DFdJnJeEeXANHGdnOFIsBxOMg9x7y+sP1q+xWYr2GLMQn2uN7GFWYLy/mWf+AnoW43dRqhAzrteJ02sLy0QjOzfbB1R6pCuW4c4yqY794ynG4hZLH51EJJroD1d7nHfmO3ca7eeuZ31G3QWGhX/5u2u89ijFIFPA5l4WUqxc2WFllMZvv3jalsLwaBkxvN8LVzYfKOlPyh++y3RNgewgY8VxZx4Jp237TFRmt+ZteAsrOvH1DQr5SV1UTXh6pS63n/nFImzlRYiS0G98L+85L2nspDbmXnepzCHzWYRXN42qsOcrEmzO1LQ5T9bjJRJlNkSboHbamOUADeJYqD4OHYdRcCcW0PfAmGl1W+PmaYyWeo7LVeMcaSdekIiKr8uaX+1PCLfiFj3wGmIZCweFnAXVCizRS+I/BtrciuaHOm4i6IM/1sX+y0TUiz2Yezu54GnYvFtUJRE7bNAnfFlt0I6wyg/sTvxabsz8woZQrgQ2SBU/GjGOqOAIcssrTQ21R7QQ8VOBZOiTpaDHf4OfFcUKReJroAkDSZMvEsBXvDmG7SPiuBO28eevbgWv9KqX+7+9ullV20bLl0A9xusQfktBy9C/lpeJSjpHnlEgU/M3MP8en+tLFP3by1qHefnDSBMtZP9ILAIEIbCJyFAKuz0+ejyiUZMkTnmzqhvh/GNh2mGKQfJC/CsarT6i6ktE1sbIMclCOvejqob59CXj5LxQ6aERMOkZK/SbhDyGHoAmOx7FhafHp+qWq6pB276km1/Zy71HtfSy4oDkUJ0M4k7LuDZ4qVmSyI2FrKeWB5LdMWLSkXqkfLzPdDUg6pbwXEkt6ZPRKr3+Ev+ThOxLE/1eIgdgMxlCEGnaqza93XRoHU0Rx1Fc7ZMg2qUFypHspOYvRikUzPLIfqoe8P6bGEg3blHxQXK2b5hfS7VMI7/HB888kTlanMGW4sodWjcuEyJm4QPUFl4nLFAo24MMH6o6xOSk0y8kNqH/9ktiDUYrKe/9xoU4zWPcdn+NZHK5JHLRYlYSErYSK/ksgvlhIMa5dyXLD5pG0osU9SI9Pf6hWIXczHG2/KnQ/ikvVQ4PcTpBGMDnfqklTpCf6RIaDJr6M3+qHwY3Jp0nESpzJz3L7fLCwRe/cp9a2KZ7fc79OSnOLkHCWbcBP61E2LOSK7TpxPiQ8BG+V3KlRSJ2wsknlwikr/UpMfqYOfD5mUNsRXtC21Z64zn8FhrPMwPtcGrNP8gRSrNHqtIiajFokkCvUSnqOhqmL3uXY3csAcFn6ZKPYHK43VdIoMy7Acdhz6n6g0WvglgO9Wt+fw+IOTtJTYdkry/k27yhcN+KIgXRG80H8jaAlgsREq9ChNlyJEsfUIIuhc5PhvrJTLSL4ESZDSZ3Fs2AviPVPxdd+xBERxosPY9suZDBhoaPfIb09Mie6Wcm5kaxdJMqJugHCdukbqEokmVvXgg=="
+    }
+  }
+}
