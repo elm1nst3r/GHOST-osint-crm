@@ -17,11 +17,12 @@ const {
   SettingsModelOptionCreateSchema,
   SettingsModelOptionUpdateSchema,
   SettingsToolsSchema,
-  SettingsModulesSchema,
+  SettingsModulesSchema, SettingsLeakedCredentialsSchema,
   SettingsSecuritySchema,
 } = require('../middleware/schemas');
 const { ALLOW_USER_TOOLS_KEY, allowUserTools } = require('../utils/toolAccess');
 const { SWITCHABLE_MODULES, DISABLED_MODULES_KEY, readDisabledModules } = require('../utils/modules');
+const { LEAKS_KEY, leaksOn, leakKeyProblem } = require('../utils/leakedCredentials');
 const { MFA_REQUIRED_KEY, mfaRequiredByPolicy, setMfaRequired, mfaState } = require('../services/accountSecurity');
 const { readOidcConfig } = require('../utils/oidcConfig');
 const { apiLimiter } = require('../middleware/rateLimiters');
@@ -240,7 +241,8 @@ router.put('/tools', requireAdmin, validate(SettingsToolsSchema), async (req, re
 // module off hides it, its data and API stay.
 router.get('/modules', requireAuth, async (req, res) => {
   try {
-    res.json({ available: SWITCHABLE_MODULES, disabled: await readDisabledModules(pool) });
+    // leaked_credentials isn't a module: off means off in the API too.
+    res.json({ available: SWITCHABLE_MODULES, disabled: await readDisabledModules(pool), leaked_credentials: await leaksOn(pool) });
   } catch (err) {
     console.error('Error fetching modules:', err);
     res.status(500).json({ error: 'Failed to fetch modules' });
@@ -302,6 +304,38 @@ router.put('/security', requireAdmin, validate(SettingsSecuritySchema), async (r
   } catch (err) {
     console.error('Error saving security settings:', err);
     res.status(500).json({ error: 'Failed to save security settings' });
+  }
+});
+
+// ── Leaked credentials (online-accounts plan, part 3) ────────────────────────
+// Off by default: keeping leaked passwords is restricted in some countries, so
+// an admin decides. It needs a SECRETS_KEY to encrypt them with. Switching it
+// off closes the API and hides what is stored; nothing is deleted.
+router.get('/leaked-credentials', requireAdmin, async (req, res) => {
+  try {
+    const { rows } = await pool.query('SELECT COUNT(*)::int AS n FROM leaked_credentials');
+    res.json({ enabled: await leaksOn(pool), key_problem: leakKeyProblem(), stored: rows[0].n });
+  } catch (err) {
+    console.error('Error fetching the leaked credentials setting:', err);
+    res.status(500).json({ error: 'Failed to fetch the setting' });
+  }
+});
+
+router.put('/leaked-credentials', requireAdmin, validate(SettingsLeakedCredentialsSchema), async (req, res) => {
+  const { enabled } = req.body;
+  try {
+    if (enabled && leakKeyProblem()) {
+      return res.status(400).json({ error: 'Set SECRETS_KEY on the server first (at least 32 characters)', code: 'secrets_key' });
+    }
+    const before = await leaksOn(pool);
+    await pool.query(
+      `INSERT INTO app_settings (key, value, updated_at) VALUES ($1, $2, CURRENT_TIMESTAMP)
+       ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = CURRENT_TIMESTAMP`, [LEAKS_KEY, String(enabled)]);
+    await req.audit.log('settings', 0, 'update', LEAKS_KEY, String(before), String(enabled));
+    res.json({ enabled });
+  } catch (err) {
+    console.error('Error saving the leaked credentials setting:', err);
+    res.status(500).json({ error: 'Failed to save the setting' });
   }
 });
 

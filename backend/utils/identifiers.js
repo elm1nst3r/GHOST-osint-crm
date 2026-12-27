@@ -9,8 +9,9 @@
 // are user-editable labels, so the label is a hint and a value that plainly
 // is an email or IP wins.
 const { normalizeInput, inputKindForOsint } = require('../services/integrations/manifest');
+const { accountFromEntry, accountIdentity } = require('./platforms');
 
-const KINDS = ['email', 'phone', 'username', 'domain', 'url', 'ip'];
+const KINDS = ['email', 'phone', 'username', 'domain', 'url', 'ip', 'account'];
 
 const looksLikeUrl = (v) => /^[a-z]+:\/\//i.test(v) || /^[\w-]+(\.[\w-]+)+\/\S/.test(v);
 
@@ -35,6 +36,10 @@ function identifierOf(type, raw) {
   const attempt = (kind) => {
     try { return { kind, key: keyFor(kind, normalizeInput(kind, value)), value }; } catch { return null; }
   };
+  // An account on a known platform: the platform is part of who it is, or two
+  // strangers called ivan on two platforms would be linked.
+  const account = accountFromEntry(type, value);
+  if (account) return { kind: 'account', key: accountIdentity(account), value };
   const kind = inputKindForOsint(type, value);
   if (kind) {
     const found = attempt(kind);

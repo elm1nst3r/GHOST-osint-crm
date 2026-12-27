@@ -7,6 +7,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Online accounts** are records of their own: platform, username, profile
+  link, account ID, display name, status, dates, linked email and phone, where
+  it was found and how sure you are it's theirs. An account belongs to a person
+  or a business, or to nobody yet. Paste a profile link and GHOST fills in the
+  platform and username for 18 platforms; any other site is kept under its
+  domain. GHOST never contacts a platform. They have their own section in the
+  menu and are in the person and business dialogs, the search, the graph, the
+  reports, the export and import, the API and MCP. Asked for by @anoduck (#140).
+- **Move social media entries over.** GHOST lists the OSINT entries that name a
+  profile on a known platform and turns the ones you pick into accounts, with
+  their notes and sources. Nothing moves by itself.
+- **Username patterns.** The Accounts tab shows how someone chooses usernames
+  ("Uses ivanpetrov on 2 platforms, adds 89 (birth year)") and lists variations
+  to try by hand. For the whole project GHOST suggests who may belong together:
+  an account without an owner and a person, or two people. Each suggestion gives
+  its reasons and a strength. Accepting one sets the owner or makes the link,
+  with the reasons as evidence; dismissing one is remembered. It uses fixed
+  rules on data you already have: no AI, and nothing is looked up.
+- **Leaked credentials**, off until an administrator switches them on in
+  Settings → Security. Record a login from a data leak: the service, the leak,
+  where you found it, and the password, its hash, or only that it was exposed.
+  GHOST shows when the same password is used on several logins, and suggests
+  who may belong together when it is an uncommon one.
+  - Passwords are encrypted with `SECRETS_KEY`, which has to be set first.
+    Project owners, managers and administrators can show one, and each time is
+    written to the audit log. Investigators see that a login leaked and whether
+    its password is reused. API tokens and MCP never get them.
+  - A password in a saved record can be moved out of it.
+  - Exports leave them out unless you ask, and then encrypt them with a
+    passphrase. Reports leave them out too, and mask the passwords unless you
+    choose otherwise.
+  - Having leaked credentials is restricted in some countries: check that you
+    may keep them.
+- **More family connection types:** partner, guardian and ward.
+- **Import format 1.7** adds the list `onlineAccounts`; older files work as before.
+
+### 🐛 Fixed
+
+- **The same username on two platforms no longer links two people in the
+  graph.** The same account still does, however its link was written
+  (twitter.com, x.com, @name).
+- **Setting a `SECRETS_KEY` later** no longer makes the API keys and
+  authenticator secrets stored before it unreadable.
+
 ## [3.7.0] - 2026-12-26
 
 ### ✨ Added

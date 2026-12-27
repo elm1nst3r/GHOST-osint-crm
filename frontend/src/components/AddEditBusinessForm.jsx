@@ -7,6 +7,8 @@ import { formatPersonName } from '../utils/personName';
 import { isolateList } from '../utils/bidi';
 import { findSameNamed, parseTradeNames } from '../utils/businessNames';
 import { entryId } from '../utils/entryId';
+import { useModules } from '../contexts/ModulesContext';
+import AccountsPanel from './accounts/AccountsPanel';
 import { useProject } from '../contexts/ProjectContext';
 
 const AddEditBusinessForm = ({ business, onSave, onCancel }) => {
@@ -219,6 +221,8 @@ const AddEditBusinessForm = ({ business, onSave, onCancel }) => {
     }
   });
   useEffect(() => onBusinessActiveProjectIdChange(), [business, activeProjectId]);
+
+  const { isOn: moduleOn } = useModules();
 
   // The same company entered twice, under its legal name and its trade name.
   const sameNamed = findSameNamed([formData.name, ...parseTradeNames(tradeNames)], businesses, business?.id);
@@ -641,6 +645,15 @@ const AddEditBusinessForm = ({ business, onSave, onCancel }) => {
               rows="3"
             />
           </div>
+
+          {moduleOn('accounts') && (
+            <fieldset>
+              <legend className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t('onlineAccounts.title')}</legend>
+              {business
+                ? <><p className="text-sm text-gray-600 dark:text-slate-400 mb-3">{t('onlineAccounts.savedAtOnce')}</p><AccountsPanel owner={{ business_id: business.id, project_id: business.project_id }} /></>
+                : <p className="text-sm text-gray-600 dark:text-slate-400">{t('onlineAccounts.saveFirst')}</p>}
+            </fieldset>
+          )}
 
           {/* Form Actions */}
           <div className="flex justify-end gap-x-3 pt-6 border-t">

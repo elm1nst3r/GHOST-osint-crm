@@ -26,6 +26,8 @@ describe('connection types read from the other side (#112)', () => {
     expect(reverseConnectionType('family')).toBe('family');
     expect(reverseConnectionType('parent')).toBe('child');
     expect(reverseConnectionType('child')).toBe('parent');
+    expect(reverseConnectionType('guardian')).toBe('ward');
+    expect(reverseConnectionType('partner')).toBe('partner');
     expect(reverseConnectionType('spouse')).toBe('spouse');
     expect(reverseConnectionType(undefined)).toBe('other');
   });

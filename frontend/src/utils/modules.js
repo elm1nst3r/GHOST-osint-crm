@@ -6,7 +6,7 @@
 // Mirrors SWITCHABLE_MODULES in backend/utils/modules.js.
 export const SWITCHABLE_MODULES = [
   'transactions', 'assets', 'properties', 'crypto-wallets',
-  'relationships', 'map', 'wireless',
+  'relationships', 'map', 'wireless', 'accounts',
   'tools', 'files',
 ];
 
@@ -15,7 +15,7 @@ export const NAV_GROUPS = [
   { heading: null, items: ['dashboard'] },
   { heading: 'investigation', items: ['cases', 'people', 'businesses'] },
   { heading: 'money', items: ['transactions', 'assets', 'properties', 'crypto-wallets'] },
-  { heading: 'analysis', items: ['relationships', 'map', 'wireless'] },
+  { heading: 'analysis', items: ['relationships', 'map', 'wireless', 'accounts'] },
   { heading: 'sources', items: ['tools', 'files'] },
 ];
 

@@ -7,12 +7,12 @@ import { isTypeVisible, layerForType } from './edgeLayers';
 // (graph plan, phase 3; measured on 5,000 entities).
 export const LARGE_GRAPH = 500;
 
-export const NODE_TYPES = ['person', 'business', 'crypto_wallet', 'asset', 'property', 'wireless_network', 'identifier'];
+export const NODE_TYPES = ['person', 'business', 'crypto_wallet', 'asset', 'property', 'wireless_network', 'online_account', 'identifier'];
 
 // What the project graph shows unless switched (the entity view shows all).
 export const DEFAULT_NODE_TYPES = {
   person: true, business: true, crypto_wallet: true,
-  asset: false, property: false, wireless_network: false, identifier: false,
+  asset: false, property: false, wireless_network: false, online_account: true, identifier: false,
 };
 
 // The `include` the API needs for a set of node-type switches (+ transaction
@@ -22,6 +22,7 @@ export function includeFor(types, layers = {}, solo = null) {
   if (types.asset) include.push('asset');
   if (types.property) include.push('property');
   if (types.wireless_network) include.push('wireless_network');
+  if (types.online_account) include.push('online_account');
   if (types.identifier) include.push('identifiers');
   if (solo ? solo === 'financial' : layers.financial !== false) include.push('transactions');
   return include;

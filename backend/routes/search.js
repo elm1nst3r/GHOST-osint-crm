@@ -19,7 +19,7 @@ router.use(apiLimiter);
 //
 // `people` and `tools` keep the shape this endpoint had before, for existing
 // API and MCP clients.
-const SEARCH_TYPES = ['person', 'business', 'crypto_wallet', 'property', 'asset', 'case', 'todo', 'file', 'wireless_network'];
+const SEARCH_TYPES = ['person', 'business', 'crypto_wallet', 'property', 'asset', 'case', 'todo', 'file', 'wireless_network', 'online_account'];
 
 const listParam = (v) => (Array.isArray(v) ? v : typeof v === 'string' ? v.split(',') : [])
   .map((x) => String(x).trim()).filter(Boolean);

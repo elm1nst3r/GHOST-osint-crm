@@ -60,7 +60,7 @@ function NodeDetails({ node: n, graph, edgeLabel, formatName, colors, actions, c
       <h3 className="font-semibold text-slate-900 dark:text-slate-100 mt-0.5 pe-6 break-words"><bdi>{nodeLabel(n, formatName)}</bdi></h3>
       <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
         {n.category && (<><dt>{t('graph.category')}</dt><dd>{n.category}</dd></>)}
-        {n.status && (<><dt>{t('graph.status')}</dt><dd>{n.status}</dd></>)}
+        {n.status && (<><dt>{t('graph.status')}</dt><dd>{n.type === 'online_account' ? t(`onlineAccounts.statuses.${n.status}`) : n.status}</dd></>)}
         <dt>{t('graph.connections')}</dt><dd className="tabular-nums">{n.degree ?? links.length}</dd>
       </dl>
       {n.foreign && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{t('graph.otherProject')}</p>}

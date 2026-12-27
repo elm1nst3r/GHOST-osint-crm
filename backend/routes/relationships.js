@@ -350,6 +350,7 @@ router.delete('/:id', requireAuth, validateIdParam, async (req, res) => {
 });
 
 module.exports = router;
+module.exports.insertLink = insertLink;
 module.exports.syncPersonConnections = syncPersonConnections;
 module.exports.addReverseConnections = addReverseConnections;
 module.exports.syncBusinessRelationships = syncBusinessRelationships;

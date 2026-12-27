@@ -56,3 +56,13 @@ test('saved records come out as a table in the Word file (#96)', async () => {
   expect(html).toContain('Sample database B');
   expect(html).toContain('found 2 times');
 });
+
+test('online accounts are in the Word file', async () => {
+  saved.length = 0;
+  const person = { id: 7, first_name: 'Ada', last_name: 'Example', connections: [], locations: [] };
+  const accounts = [{ platform: 'x', username: 'ada', url: 'https://x.com/ada', person_id: 7, first_name: 'Ada', last_name: 'Example', status: 'active' }];
+  await downloadWord({ people: [person], businesses: [], locations: [], todos: [], accounts, selectedCase: null, selectedPerson: null }, { includeAccounts: true });
+  const { value: text } = await mammoth.extractRawText({ arrayBuffer: await saved[0].blob.arrayBuffer() });
+  expect(text).toContain('X (Twitter): ada');
+  expect(text).toContain('Link: https://x.com/ada');
+});

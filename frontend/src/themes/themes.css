@@ -216,6 +216,8 @@
   --graph-node-asset: #ff8d5f;
   --graph-node-property: #60aaaf;
   --graph-node-wireless: #66b4c5;
+  --graph-node-account: #8fa3fd;
+  --graph-edge-has-account: #7287fd;
   --graph-node-identifier: #ccd0da;
   --graph-node-text: #e6e9ef;
   --graph-edge-family: #70b565;
@@ -451,6 +453,8 @@
   --graph-node-asset: #fab387;
   --graph-node-property: #94e2d5;
   --graph-node-wireless: #74c7ec;
+  --graph-node-account: #b4befe;
+  --graph-edge-has-account: #a2abe6;
   --graph-node-identifier: #a8afc9;
   --graph-node-text: #cdd6f4;
   --graph-edge-family: #a6e3a1;
@@ -686,6 +690,8 @@
   --graph-node-asset: #f5a97f;
   --graph-node-property: #8bd5ca;
   --graph-node-wireless: #7dc4e4;
+  --graph-node-account: #b7bdf8;
+  --graph-edge-has-account: #a6ace2;
   --graph-node-identifier: #b1b9d4;
   --graph-node-text: #d7def8;
   --graph-edge-family: #a6da95;
@@ -920,6 +926,8 @@
   --graph-node-asset: #ef9f76;
   --graph-node-property: #81c8be;
   --graph-node-wireless: #85c1dc;
+  --graph-node-account: #babbf1;
+  --graph-edge-has-account: #aaabdd;
   --graph-node-identifier: #c3cae4;
   --graph-node-text: #e1e7fb;
   --graph-edge-family: #a6d189;
@@ -1154,6 +1162,8 @@
   --graph-node-asset: #d9a190;
   --graph-node-property: #a6c9c9;
   --graph-node-wireless: #a2ccd9;
+  --graph-node-account: #9bb4ce;
+  --graph-edge-has-account: #81a1c1;
   --graph-node-identifier: #cfd6e2;
   --graph-node-text: #e5e9f0;
   --graph-edge-family: #b5caa6;
@@ -1389,6 +1399,8 @@
   --graph-node-asset: #d9a190;
   --graph-node-property: #8fbcbb;
   --graph-node-wireless: #88c0d0;
+  --graph-node-account: #99b2cd;
+  --graph-edge-has-account: #7895b3;
   --graph-node-identifier: #dadfe8;
   --graph-node-text: #eceff4;
   --graph-edge-family: #a3be8c;
@@ -1624,6 +1636,8 @@
   --graph-node-asset: #ffb86c;
   --graph-node-property: #8be9fd;
   --graph-node-wireless: #8be9fd;
+  --graph-node-account: #bd93f9;
+  --graph-edge-has-account: #ac87e2;
   --graph-node-identifier: #b8bcd1;
   --graph-node-text: #f8f8f2;
   --graph-edge-family: #50fa7b;
@@ -1859,6 +1873,8 @@
   --graph-node-asset: #c66b40;
   --graph-node-property: #719872;
   --graph-node-wireless: #54888d;
+  --graph-node-account: #54888d;
+  --graph-edge-has-account: #076678;
   --graph-node-identifier: #d5c4a1;
   --graph-node-text: #f2e5bc;
   --graph-edge-family: #719872;
@@ -2094,6 +2110,8 @@
   --graph-node-asset: #fe8019;
   --graph-node-property: #8ec07c;
   --graph-node-wireless: #8ba99a;
+  --graph-node-account: #8ba99a;
+  --graph-edge-has-account: #79978c;
   --graph-node-identifier: #dfd0aa;
   --graph-node-text: #ebdbb2;
   --graph-edge-family: #8ec07c;
@@ -2329,6 +2347,8 @@
   --graph-node-asset: #dc7952;
   --graph-node-property: #6db6aa;
   --graph-node-wireless: #67a7d9;
+  --graph-node-account: #8d93ce;
+  --graph-edge-has-account: #6c71c4;
   --graph-node-identifier: #d9d2bb;
   --graph-node-text: #eee8d5;
   --graph-edge-family: #a1b054;
@@ -2564,6 +2584,8 @@
   --graph-node-asset: #dc825d;
   --graph-node-property: #48a89e;
   --graph-node-wireless: #599fd5;
+  --graph-node-account: #9095cc;
+  --graph-edge-has-account: #616ab5;
   --graph-node-identifier: #c4c8bd;
   --graph-node-text: #eee8d5;
   --graph-edge-family: #8fa12e;
@@ -2799,6 +2821,8 @@
   --graph-node-asset: #c07e50;
   --graph-node-property: #59a28f;
   --graph-node-wireless: #5898a7;
+  --graph-node-account: #9070ca;
+  --graph-edge-has-account: #7847bd;
   --graph-node-identifier: #b7bccf;
   --graph-node-text: #d0d5e3;
   --graph-edge-family: #59a28f;
@@ -3034,6 +3058,8 @@
   --graph-node-asset: #ff9e64;
   --graph-node-property: #1abc9c;
   --graph-node-wireless: #2ac3de;
+  --graph-node-account: #9d7cd8;
+  --graph-edge-has-account: #8e71c4;
   --graph-node-identifier: #a8b3dc;
   --graph-node-text: #c0caf5;
   --graph-edge-family: #1abc9c;
@@ -3269,6 +3295,8 @@
   --graph-node-asset: #e3a09a;
   --graph-node-property: #81adb4;
   --graph-node-wireless: #81adb4;
+  --graph-node-account: #ab99bc;
+  --graph-edge-has-account: #907aa9;
   --graph-node-identifier: #dfdad9;
   --graph-node-text: #f2e9e1;
   --graph-edge-family: #81adb4;
@@ -3504,6 +3532,8 @@
   --graph-node-asset: #ebbcba;
   --graph-node-property: #9ccfd8;
   --graph-node-wireless: #9ccfd8;
+  --graph-node-account: #c4a7e7;
+  --graph-edge-has-account: #b298d2;
   --graph-node-identifier: #b7b4ce;
   --graph-node-text: #e0def4;
   --graph-edge-family: #9ccfd8;
@@ -3739,6 +3769,8 @@
   --graph-node-asset: #ffb000;
   --graph-node-property: #00ffa3;
   --graph-node-wireless: #00ff7f;
+  --graph-node-account: #58ff8f;
+  --graph-edge-has-account: #4ee37f;
   --graph-node-identifier: #22d955;
   --graph-node-text: #7dffa0;
   --graph-edge-family: #00e676;

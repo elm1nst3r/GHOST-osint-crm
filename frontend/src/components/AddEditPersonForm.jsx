@@ -12,6 +12,8 @@ import { useUI } from '../contexts/UIContext';
 import { useProject } from '../contexts/ProjectContext';
 import LocationsSection from './person-form/LocationsSection';
 import OsintSection from './person-form/OsintSection';
+import AccountsPanel from './accounts/AccountsPanel';
+import { useModules } from '../contexts/ModulesContext';
 import ConnectionsSection from './person-form/ConnectionsSection';
 import CustomFieldsSection from './person-form/CustomFieldsSection';
 
@@ -27,6 +29,7 @@ const AddEditPersonForm = () => {
   const { editingPerson, setEditingPerson, setShowAddPersonForm } = useUI();
   const { activeProjectId, projects } = useProject();
   const person = editingPerson;
+  const { isOn: moduleOn } = useModules();
   // Cross-linking is governed by the SUBJECT's own project (person?.project_id
   // when editing, since a deep-linked person may belong to a different
   // project than the one currently active), not the active project itself.
@@ -365,6 +368,15 @@ const AddEditPersonForm = () => {
             osintDataTypes={tOsintDataTypes}
             onChange={val => set('osintData', val)}
           />
+
+          {moduleOn('accounts') && (
+            <fieldset>
+              <legend className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t('onlineAccounts.title')}</legend>
+              {person
+                ? <><p className="text-sm text-gray-600 dark:text-slate-400 mb-3">{t('onlineAccounts.savedAtOnce')}</p><AccountsPanel owner={{ person_id: person.id, project_id: currentPersonProjectId }} /></>
+                : <p className="text-sm text-gray-600 dark:text-slate-400">{t('onlineAccounts.saveFirst')}</p>}
+            </fieldset>
+          )}
 
           <ConnectionsSection
             ref={connectionsRef}

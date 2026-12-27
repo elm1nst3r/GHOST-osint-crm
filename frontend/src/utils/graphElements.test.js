@@ -120,9 +120,9 @@ describe('toElements and helpers', () => {
   });
 
   test('include follows the switches', () => {
-    expect(includeFor(DEFAULT_NODE_TYPES, DEFAULT_EDGE_LAYERS)).toEqual([]);
-    expect(includeFor(ALL, { ...DEFAULT_EDGE_LAYERS, financial: true })).toEqual(['asset', 'identifiers', 'transactions']);
-    expect(includeFor(DEFAULT_NODE_TYPES, DEFAULT_EDGE_LAYERS, 'financial')).toEqual(['transactions']);
+    expect(includeFor(DEFAULT_NODE_TYPES, DEFAULT_EDGE_LAYERS)).toEqual(['online_account']);
+    expect(includeFor(ALL, { ...DEFAULT_EDGE_LAYERS, financial: true })).toEqual(['asset', 'online_account', 'identifiers', 'transactions']);
+    expect(includeFor(DEFAULT_NODE_TYPES, DEFAULT_EDGE_LAYERS, 'financial')).toEqual(['online_account', 'transactions']);
   });
 
   test('filter options and the active-filter count', () => {
@@ -151,8 +151,8 @@ describe('buildStylesheet', () => {
         const read = (name) => vars[`--graph-${name}`];
         const t = {
           ...FALLBACK_THEME, bg: read('bg'), text: read('text'), nodeText: read('node-text'), selected: read('node-selected'),
-          node: { ...FALLBACK_THEME.node, person: read('node-person'), asset: read('node-asset'), wireless_network: read('node-wireless'), identifier: read('node-identifier') },
-          edge: { ...FALLBACK_THEME.edge, holds: read('edge-holds'), identifier: read('edge-identifier'), uses_network: read('edge-uses-network') },
+          node: { ...FALLBACK_THEME.node, person: read('node-person'), asset: read('node-asset'), wireless_network: read('node-wireless'), online_account: read('node-account'), identifier: read('node-identifier') },
+          edge: { ...FALLBACK_THEME.edge, holds: read('edge-holds'), identifier: read('edge-identifier'), uses_network: read('edge-uses-network'), has_account: read('edge-has-account') },
         };
         for (const rule of buildStylesheet(t)) {
           for (const prop of colourProps) {

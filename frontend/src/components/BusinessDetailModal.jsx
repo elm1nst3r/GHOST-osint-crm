@@ -6,6 +6,7 @@ import { transactionsAPI, ledgerAPI } from '../utils/api';
 import { useUI } from '../contexts/UIContext';
 import TransactionTable from './TransactionTable';
 import EntityLedger from './EntityLedger';
+import AccountsPanel from './accounts/AccountsPanel';
 import ReportGenerator from './ReportGenerator';
 import { entryId } from '../utils/entryId';
 import { isolateList } from '../utils/bidi';
@@ -32,6 +33,7 @@ const BusinessDetailModal = ({ business, onClose }) => {
   // Transactions and the ledger go when the Transactions module is off.
   const tabs = [
     'venue',
+    ...(moduleOn('accounts') ? ['accounts'] : []),
     ...(moduleOn('transactions') ? ['transactions', 'ledger'] : []),
     // The graph around this business (graph plan).
     ...(moduleOn('relationships') ? ['graph'] : []),
@@ -62,9 +64,9 @@ const BusinessDetailModal = ({ business, onClose }) => {
             </div>
           </div>
 
-          <div className="border-b border-gray-200 dark:border-gray-700 flex">
+          <div className="border-b border-gray-200 dark:border-gray-700 flex overflow-x-auto">
             {tabs.map(tabId => (
-              <button key={tabId} onClick={() => setTab(tabId)} className={`px-5 py-3 text-sm font-medium capitalize border-b-2 ${tab === tabId ? 'border-blue-500 text-blue-600 dark:text-blue-400' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}`}>{tabId === 'venue' ? t('businessDetailModal.venueActivityTab') : t(`businessDetailModal.tab_${tabId}`)}</button>
+              <button key={tabId} onClick={() => setTab(tabId)} className={`px-5 py-3 whitespace-nowrap text-sm font-medium capitalize border-b-2 ${tab === tabId ? 'border-blue-500 text-blue-600 dark:text-blue-400' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}`}>{tabId === 'venue' ? t('businessDetailModal.venueActivityTab') : t(`businessDetailModal.tab_${tabId}`)}</button>
             ))}
           </div>
 
@@ -76,6 +78,7 @@ const BusinessDetailModal = ({ business, onClose }) => {
             </div>
           )}
           <div className={`overflow-y-auto p-5 ${tab === 'graph' ? 'hidden' : ''}`} style={{ maxHeight: 'calc(90vh - 170px)' }}>
+            {tab === 'accounts' && <AccountsPanel owner={{ business_id: business.id, project_id: business.project_id }} patterns />}
             {tab === 'venue' && (
               venue ? (
                 <div className="space-y-4">

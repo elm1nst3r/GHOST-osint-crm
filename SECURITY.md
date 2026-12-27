@@ -74,6 +74,7 @@ replacing the images.
 - ✅ Membership changes are rank-checked server-side: a non-admin can only act on members ranked below them, only grant roles below their own, and never change their own membership; only admins appoint or remove owners
 - ✅ Projects are an isolation boundary: non-admins can read and write only the projects they are members of, enforced on every project-scoped API route — list endpoints are constrained to the caller's memberships even when no project is requested
 - ✅ Project membership is checked with a live query on every request, so removing a member takes effect immediately
+- ✅ Leaked credentials are off by default. The password or hash is encrypted at rest (AES-256-GCM, key from `SECRETS_KEY` only, required to be 32+ characters) and left out of every list, search, log and audit entry; showing one needs a signed-in owner, manager or admin and is written to the audit log first. API tokens are refused. The keyed fingerprint used to spot reuse is per project and never leaves the server
 - ✅ Linking records across projects is off unless enabled per project
 
 ### Password Policy
@@ -155,6 +156,7 @@ replacing the images.
 ### Environment
 - [ ] `NODE_ENV=production` set
 - [ ] `SESSION_SECRET` — minimum 32 characters, generated with `openssl rand -base64 32`
+- [ ] `SECRETS_KEY` — set and backed up apart from the database, if you use leaked credentials
 - [ ] `DB_PASSWORD` — strong, unique password — never use a default
 - [ ] `.env` file **not** committed to version control
 - [ ] `FRONTEND_URL` set to your actual domain (used for CORS)
@@ -190,6 +192,7 @@ GHOST stores personally identifiable information (PII). Operators are responsibl
 - Establishing and enforcing data retention policies
 - Restricting access to authorised personnel only
 - Encrypting the database volume at rest (filesystem or cloud-volume encryption)
+- Checking that they may hold leaked credentials before switching that on: some countries restrict it
 - Using HTTPS in transit at all times
 
 ---

@@ -13,7 +13,7 @@ describe('sidebar modules', () => {
   });
 
   test('switched-off items leave their group, and an empty group leaves the menu', () => {
-    const groups = visibleNavGroups(['wireless', 'map', 'relationships', 'crypto-wallets']);
+    const groups = visibleNavGroups(['wireless', 'map', 'relationships', 'accounts', 'crypto-wallets']);
     expect(groups.map((g) => g.heading)).toEqual([null, 'investigation', 'money', 'sources']);
     expect(groups.find((g) => g.heading === 'money').items).toEqual(['transactions', 'assets', 'properties']);
   });

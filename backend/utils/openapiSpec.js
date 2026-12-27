@@ -212,6 +212,8 @@ const spec = {
     { name: 'Relationships', description: 'Typed links between people, businesses and crypto wallets.' },
     { name: 'Properties', description: 'Real estate and other mappable property.' },
     { name: 'Assets', description: 'Tracked items of value and who holds them.' },
+    { name: 'Leaked Credentials', description: 'Logins known from data leaks. Off until an admin turns them on, and never available to API tokens. No list contains a password: showing one is a separate, logged request for owners, managers and admins.' },
+    { name: 'Online Accounts', description: 'Accounts on social media and other sites, with their owner. GHOST never contacts the platform.' },
     { name: 'Crypto Wallets', description: 'Wallet addresses as entities. GHOST records them; it does not do chain analysis.' },
     { name: 'Records', description: 'Saved records: results an integration returned, kept on a person exactly as the provider sent them (issue #96). Any member of the person\'s project may list, search, save and delete them.' },
     { name: 'Files', description: 'Documents attached to a person or to a project. Any project member may upload, download and edit them; deleting needs the uploader, a project owner or manager, or an admin. Every upload, download and delete is audit-logged.' },
@@ -296,6 +298,16 @@ const spec = {
       CryptoWalletCreate: toSchema(S.CryptoWalletCreateSchema),
       FileUpdate: toSchema(S.FileUpdateSchema),
       CryptoWalletUpdate: toSchema(S.CryptoWalletUpdateSchema),
+      OnlineAccountCreate: toSchema(S.OnlineAccountCreateSchema),
+      OnlineAccountUpdate: toSchema(S.OnlineAccountUpdateSchema),
+      OnlineAccountMove: toSchema(S.OnlineAccountMoveSchema),
+      LeakedCredentialCreate: toSchema(S.LeakedCredentialCreateSchema),
+      LeakedCredentialUpdate: toSchema(S.LeakedCredentialUpdateSchema),
+      LeakedCredentialFromRecord: toSchema(S.LeakedCredentialFromRecordSchema),
+      SettingsLeakedCredentials: toSchema(S.SettingsLeakedCredentialsSchema),
+      ExportWithLeaks: toSchema(S.ExportWithLeaksSchema),
+      UsernameSuggestionAccept: toSchema(S.UsernameSuggestionAcceptSchema),
+      UsernameSuggestionDismiss: toSchema(S.UsernameSuggestionDismissSchema),
       TransactionCreate: withPartyRules(toSchema(S.TransactionCreateSchema)),
       TransactionUpdate: withPartyRules(toSchema(S.TransactionUpdateSchema)),
       SettingsCustomFieldCreate: toSchema(S.SettingsCustomFieldCreateSchema),
@@ -679,6 +691,103 @@ const spec = {
       ],
     }),
 
+    // ── Online accounts ──
+    ...crudPaths('Online Accounts', '/online-accounts', 'OnlineAccountCreate', 'OnlineAccountUpdate', {
+      paginated: true,
+      projectScoped: true,
+      listParams: [
+        queryParam('platform', 'Filter by platform, e.g. x, instagram, telegram'),
+        queryParam('username', 'Exactly this username, on any platform'),
+        queryParam('status', 'active, private, suspended, deleted or unknown'),
+        queryParam('owner', 'person, business, or unknown for accounts nobody is tied to yet'),
+        queryParam('person_id', 'Accounts of this person', { type: 'integer' }),
+        queryParam('business_id', 'Accounts of this business', { type: 'integer' }),
+        queryParam('case_id', 'Filter by case', { type: 'integer' }),
+        queryParam('q', 'Search username (earlier ones too), display name, link, id and owner'),
+      ],
+    }),
+    '/online-accounts/movable': {
+      get: op('Online Accounts', 'List OSINT entries that name an account on a known platform', {
+        mcp: false, params: [projectParam, queryParam('person_id', 'Only this person', { type: 'integer' })],
+      }),
+    },
+    '/online-accounts/move': {
+      post: op('Online Accounts', 'Turn such OSINT entries into online accounts', {
+        mcp: false, body: ref('OnlineAccountMove'),
+        description: 'Each entry leaves the person\'s OSINT data and becomes an account, with its note and findings.',
+      }),
+    },
+
+    '/usernames': {
+      get: op('Online Accounts', "A person's or business's usernames, grouped, with their habits", {
+        description: 'Give person_id or business_id. Usernames come from online accounts (earlier ones too), OSINT entries and email addresses. '
+          + '`groups` share a stem (ivan.petrov and ivanpetrov89), with habits such as a number that is the birth year. `try` lists usernames worth looking for by hand.',
+        params: [queryParam('person_id', 'The person', { type: 'integer' }), queryParam('business_id', 'The business', { type: 'integer' })],
+      }),
+    },
+    '/usernames/suggestions': {
+      get: op('Online Accounts', 'Suggest who may belong together by their usernames', {
+        description: 'Pairs in one project: a person or business with an account that has no owner, or with each other. Each has its reasons and a strength '
+          + '(strong, medium, weak). A suggestion is a lead, not a finding. Pairs already linked are left out.',
+        params: [
+          { ...projectParam, required: true },
+          queryParam('person_id', 'Only suggestions about this person', { type: 'integer' }),
+          queryParam('business_id', 'Only suggestions about this business', { type: 'integer' }),
+          queryParam('dismissed', 'true: the dismissed ones instead', { type: 'string', enum: ['true'] }),
+          queryParam('limit', 'At most this many (default 100, max 500)', { type: 'integer' }),
+        ],
+      }),
+    },
+    '/usernames/suggestions/accept': {
+      post: op('Online Accounts', 'Accept a username suggestion', {
+        mcp: false, body: ref('UsernameSuggestionAccept'),
+        description: 'Gives the account its owner, or links the two with `relationship_type`. The reasons are kept as evidence, marked unverified.',
+      }),
+    },
+    '/usernames/suggestions/dismiss': {
+      post: op('Online Accounts', 'Dismiss username suggestions, or bring them back', { mcp: false, body: ref('UsernameSuggestionDismiss') }),
+    },
+
+    // ── Leaked credentials ──
+    // Off until an admin turns them on, closed to API tokens, never in MCP.
+    '/leaked-credentials': {
+      get: op('Leaked Credentials', 'List leaked credentials', {
+        mcp: false,
+        description: 'Never contains a password: `kind` says what is stored (password, hash, or none), `same_secret_logins` on how many different '
+          + 'logins in the project the same one is used, `can_reveal` whether the caller may show it. Every endpoint here answers 403 while the '
+          + 'feature is off, and always to API tokens.',
+        params: [
+          ...paginationParams, projectParam,
+          queryParam('person_id', 'Of this person, their accounts included', { type: 'integer' }),
+          queryParam('business_id', 'Of this business, its accounts included', { type: 'integer' }),
+          queryParam('account_id', 'Of this online account', { type: 'integer' }),
+          queryParam('kind', 'password, hash or none'),
+          queryParam('owner', 'unknown: belonging to nobody yet', { type: 'string', enum: ['unknown'] }),
+          queryParam('reused', 'true: only passwords used on more than one login', { type: 'string', enum: ['true'] }),
+          queryParam('q', 'Search login, service, leak, where it was found and owner'),
+        ],
+      }),
+      post: op('Leaked Credentials', 'Add a leaked credential', { mcp: false, body: ref('LeakedCredentialCreate') }),
+    },
+    '/leaked-credentials/{id}': {
+      get: op('Leaked Credentials', 'Get one leaked credential, without the password', { mcp: false, params: [idParam] }),
+      put: op('Leaked Credentials', 'Update a leaked credential', { mcp: false, params: [idParam], body: ref('LeakedCredentialUpdate') }),
+      delete: op('Leaked Credentials', 'Delete a leaked credential and its password', { mcp: false, params: [idParam] }),
+    },
+    '/leaked-credentials/{id}/reveal': {
+      post: op('Leaked Credentials', 'Show the password or hash', {
+        mcp: false, params: [idParam],
+        description: "Only for the project's owners and managers, and admins. Every call is written to the audit log.",
+      }),
+    },
+    '/leaked-credentials/from-record': {
+      post: op('Leaked Credentials', 'Move a password out of a saved record', {
+        mcp: false, body: ref('LeakedCredentialFromRecord'),
+        description: 'It becomes a leaked credential of the record\'s person, and the record keeps a note in its place. '
+          + '`remaining` counts the other places in the record that hold the same text; those stay.',
+      }),
+    },
+
     // ── Saved records (issue #96) ──
     '/records': {
       get: op('Records', 'List or search saved records', {
@@ -816,9 +925,9 @@ const spec = {
           'With `focus`, everything within `depth` links of that entity, every type included.',
         params: [
           queryParam('project_id', 'The project (required unless focus is given). Non-admins must be a member.', { type: 'integer' }),
-          queryParam('focus', 'An entity to centre on: <type>:<id>, type one of person, business, crypto_wallet, asset, property, wireless_network'),
+          queryParam('focus', 'An entity to centre on: <type>:<id>, type one of person, business, crypto_wallet, asset, property, wireless_network, online_account'),
           queryParam('depth', 'Links out from the focus, 1-3', { type: 'integer', default: 1 }),
-          queryParam('include', 'Comma-separated extras for the project graph: asset, property, wireless_network, transactions, identifiers'),
+          queryParam('include', 'Comma-separated extras for the project graph: asset, property, wireless_network, online_account, transactions, identifiers'),
           queryParam('identifiers', '"shared" (default: only identifiers two or more entities have) or "all"'),
         ],
       }),
@@ -831,9 +940,9 @@ const spec = {
           'or found: false when nothing connects them. By default every type, transactions and shared identifiers ' +
           '(a phone two people have links them) are included.',
         params: [
-          queryParam('from', 'Start entity: <type>:<id>, type one of person, business, crypto_wallet, asset, property, wireless_network'),
+          queryParam('from', 'Start entity: <type>:<id>, type one of person, business, crypto_wallet, asset, property, wireless_network, online_account'),
           queryParam('to', 'End entity, same form'),
-          queryParam('include', 'Comma-separated: asset, property, wireless_network, transactions, identifiers (default: all of them)'),
+          queryParam('include', 'Comma-separated: asset, property, wireless_network, online_account, transactions, identifiers (default: all of them)'),
         ],
       }),
     },
@@ -871,7 +980,7 @@ const spec = {
       get: op('Search', 'Search everything in your projects', {
         description: 'Full-text search over people (names, aliases, notes, OSINT entries, addresses, custom fields), '
           + 'businesses (incl. employees), crypto wallets, properties, assets, cases, to-dos, files (name, description, '
-          + 'photo metadata) and wireless networks. Every word must appear, as the start of a word or inside one; a '
+          + 'photo metadata), wireless networks and online accounts. Every word must appear, as the start of a word or inside one; a '
           + 'phone number matches however it is written. `groups` lists the matches per type, best first, with '
           + '`total` found and a `snippet` of where each matched. Without `project_id`, searches every project the '
           + 'caller can see. `people` and `tools` keep the earlier response shape.',
@@ -879,7 +988,7 @@ const spec = {
           queryParam('q', 'What to search for (at least 2 characters)'),
           projectParam,
           queryParam('types', 'Comma-separated types to search: person, business, crypto_wallet, property, asset, '
-            + 'case, todo, file, wireless_network, tool. Default: all.'),
+            + 'case, todo, file, wireless_network, online_account, tool. Default: all.'),
           intParam('limit', 'Results per type, 1-50 (default 8)'),
         ],
       }),
@@ -1122,6 +1231,16 @@ const spec = {
       }),
       put: op('Settings', 'Switch interface sections off or on', { admin: true, mcp: false, body: ref('SettingsModules') }),
     },
+    '/settings/leaked-credentials': {
+      get: op('Settings', 'Whether leaked credentials are switched on', {
+        admin: true, mcp: false,
+        description: '`key_problem`: missing or short when SECRETS_KEY on the server must be set first. `stored`: how many there are.',
+      }),
+      put: op('Settings', 'Switch leaked credentials on or off', {
+        admin: true, mcp: false, body: ref('SettingsLeakedCredentials'),
+        description: 'Off closes the API for them; what is stored stays, encrypted.',
+      }),
+    },
     '/settings/tools': {
       get: op('Settings', 'OSINT tools policy (whether users may add their own tools)'),
       put: op('Settings', 'Set the OSINT tools policy', { admin: true, mcp: false, body: ref('SettingsTools') }),
@@ -1297,14 +1416,18 @@ const spec = {
       get: op('System', 'Export investigation data as one JSON file', {
         admin: true, mcp: false,
         description:
-          'Format 1.6. The whole instance, or one project with project_id. Covers people, businesses, crypto ' +
-          'wallets, relationships (every link between people, businesses and wallets, with its evidence), properties, assets, ' +
+          'Format 1.7. The whole instance, or one project with project_id. Covers people, businesses, crypto ' +
+          'wallets, online accounts, relationships (every link between people, businesses and wallets, with its evidence), properties, assets, ' +
           'transactions (with wallet links), wireless networks, saved records, todos, cases, travel history, ' +
           'custom fields, model options, the projects\' names and settings, and (whole instance only) tools. ' +
-          'Not included: users and project memberships, uploaded files\' contents, scratchpad notes, API keys ' +
-          'and audit logs; use a database backup plus the files volume for a complete copy. ' +
+          'Not included: users and project memberships, uploaded files\' contents, scratchpad notes, API keys, ' +
+          'audit logs and leaked credentials (see POST /export); use a database backup plus the files volume for a complete copy. ' +
           'The file is the input format for POST /import.',
         params: [queryParam('project_id', 'Export only this project', { type: 'integer' })],
+      }),
+      post: op('System', 'Export investigation data with the leaked credentials', {
+        admin: true, mcp: false, body: ref('ExportWithLeaks'),
+        description: 'The file of GET /export with one more block, `leakedCredentials`, encrypted with the passphrase. Import it with the same passphrase. Not for API tokens.',
       }),
     },
     '/import': {
@@ -1325,6 +1448,8 @@ const spec = {
             version: { type: 'string' },
             exportDate: { type: 'string' },
             data: anyObject,
+            leakedCredentials: anyObject,
+            passphrase: { type: 'string', description: 'For the leakedCredentials block' },
           },
           required: ['version', 'data'],
         },

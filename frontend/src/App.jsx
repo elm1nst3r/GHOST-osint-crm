@@ -2,11 +2,13 @@
 import { Activity, Suspense, lazy, useEffect, useLayoutEffect, useRef, useMemo, useState, useEffectEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter, useNavigate, useLocation } from 'react-router';
-import { Home, Users, Wrench, Network, Settings, Shield, Map, Folder, Search, Building2, Wifi, LogOut, Landmark, Package, Receipt, Menu, X, Wallet, Paperclip, ChevronDown, PanelLeftClose, PanelLeftOpen, SlidersHorizontal } from 'lucide-react';
+import { Home, Users, Wrench, Network, Settings, Shield, Map, Folder, Search, Building2, Wifi, LogOut, Landmark, Package, Receipt, Menu, X, Wallet, Paperclip, ChevronDown, PanelLeftClose, PanelLeftOpen, SlidersHorizontal, AtSign } from 'lucide-react';
 
 import { peopleAPI, businessAPI, filesAPI, saveBlob } from './utils/api';
 import { pushRecent } from './utils/palette';
 import { formatPersonName } from './utils/personName';
+import { accountName } from './utils/onlineAccounts';
+import { platformName } from './utils/platforms';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { DataProvider, useData } from './contexts/DataContext';
 import { UIProvider, useUI } from './contexts/UIContext';
@@ -56,6 +58,9 @@ const AssetDetailModal = lazy(() => import('./components/AssetDetailModal'));
 const CryptoWalletsList = lazy(() => import('./components/CryptoWalletsList'));
 const AddEditCryptoWalletForm = lazy(() => import('./components/AddEditCryptoWalletForm'));
 const CryptoWalletDetailModal = lazy(() => import('./components/CryptoWalletDetailModal'));
+const AccountsPage = lazy(() => import('./components/accounts/AccountsPage'));
+const AccountForm = lazy(() => import('./components/accounts/AccountForm'));
+const AccountDetailModal = lazy(() => import('./components/accounts/AccountDetailModal'));
 const FilesPage = lazy(() => import('./components/files/FilesPage'));
 const TransactionsList = lazy(() => import('./components/TransactionsList'));
 const AddEditTransactionForm = lazy(() => import('./components/AddEditTransactionForm'));
@@ -82,6 +87,7 @@ const navigationItemIds = [
   { id: 'relationships', icon: Network },
   { id: 'map',           icon: Map },
   { id: 'wireless',      icon: Wifi },
+  { id: 'accounts',      icon: AtSign },
   { id: 'settings',      icon: Settings },
 ];
 
@@ -152,6 +158,7 @@ const SECTIONS = {
   relationships:    { Component: EntityNetworkSection, keepAlive: false },
   map:              { Component: MapSection, keepAlive: false },
   wireless:         { Component: WirelessSection, keepAlive: false },
+  accounts:         { Component: AccountsPage, keepAlive: true },
   settings:         { Component: SettingsPage, keepAlive: true },
 };
 
@@ -180,6 +187,9 @@ const AppShell = () => {
     selectedCryptoWalletForDetail, setSelectedCryptoWalletForDetail,
     editingCryptoWallet, setEditingCryptoWallet,
     showAddCryptoWalletForm, setShowAddCryptoWalletForm,
+    selectedOnlineAccountForDetail, setSelectedOnlineAccountForDetail,
+    editingOnlineAccount, setEditingOnlineAccount,
+    showAddOnlineAccountForm, setShowAddOnlineAccountForm,
     selectedTransactionForDetail, setSelectedTransactionForDetail,
     editingTransaction, setEditingTransaction,
     showAddTransactionForm, setShowAddTransactionForm,
@@ -271,6 +281,7 @@ const AppShell = () => {
 
   // Records opened anywhere become the palette's "Recent" (per user, per browser).
   const recentSource = [
+    ['online_account', selectedOnlineAccountForDetail, accountName, (r) => platformName(r.platform)],
     ['person', selectedPersonForDetail, (r) => formatPersonName(r, ''), (r) => r.case_name],
     ['business', selectedBusinessForDetail, (r) => r.name, (r) => r.type],
     ['crypto_wallet', selectedCryptoWalletForDetail, (r) => r.label || r.address, (r) => r.network],
@@ -648,6 +659,10 @@ const AppShell = () => {
 
       {/* Business detail (venue activity / ledger) */}
       {selectedBusinessForDetail && <BusinessDetailModal business={selectedBusinessForDetail} onClose={() => setSelectedBusinessForDetail(null)} />}
+      {/* After the person and business dialogs: opened from them, on top of them. */}
+      {selectedOnlineAccountForDetail && <AccountDetailModal account={selectedOnlineAccountForDetail} onClose={() => setSelectedOnlineAccountForDetail(null)} />}
+      {showAddOnlineAccountForm && <AccountForm preset={showAddOnlineAccountForm === true ? null : showAddOnlineAccountForm} onClose={() => setShowAddOnlineAccountForm(false)} />}
+      {editingOnlineAccount && <AccountForm key={editingOnlineAccount.id} account={editingOnlineAccount} onClose={() => setEditingOnlineAccount(null)} />}
       {paletteOpen && <CommandPalette onClose={() => setPaletteOpen(false)} onOpenFile={setPaletteFile} />}
       {paletteFile && (
         <FilePreviewModal

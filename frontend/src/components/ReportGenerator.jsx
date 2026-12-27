@@ -1,8 +1,9 @@
 import { useState, useEffect, useEffectEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FileText, Download, Loader2, X } from 'lucide-react';
-import { peopleAPI, casesAPI, todosAPI, businessesAPI, locationsAPI, ledgerAPI, osintRecordsAPI } from '../utils/api';
-import { downloadMarkdown, downloadWord, downloadLedgerMarkdown, downloadLedgerWord, REPORT_TYPE_PRESETS } from '../utils/reportGenerators';
+import { peopleAPI, casesAPI, todosAPI, businessesAPI, locationsAPI, ledgerAPI, osintRecordsAPI, onlineAccountsAPI, leakedCredentialsAPI } from '../utils/api';
+import { useModules } from '../contexts/ModulesContext';
+import { accountsIn, subjectsOf, downloadMarkdown, downloadWord, downloadLedgerMarkdown, downloadLedgerWord, REPORT_TYPE_PRESETS } from '../utils/reportGenerators';
 import ReportOptions from './reports/ReportOptions';
 import ReportPreview from './reports/ReportPreview';
 import LedgerReportPanel from './reports/LedgerReportPanel';
@@ -10,6 +11,17 @@ import { useProject } from '../contexts/ProjectContext';
 
 // Saved records of the project (issue #96), 500 per request.
 const RECORDS_PAGE = 500;
+// Passwords in one report: each is shown, and logged, on its own.
+const SECRETS_MAX = 200;
+async function fetchAll(api, projectId) {
+  const all = [];
+  for (let more = true; more;) {
+    const page = await api.getAll({ project_id: projectId, limit: 1000, offset: all.length });
+    all.push(...page.data);
+    more = page.meta.hasMore && page.data.length > 0;
+  }
+  return all;
+}
 const RECORDS_MAX = 10000;
 async function fetchAllRecords(projectId) {
   const all = [];
@@ -30,6 +42,7 @@ const DEFAULT_OPTIONS = {
 const ReportGenerator = ({ caseId = null, personId = null, customPeopleIds = null, ledgerEntity = null, onClose }) => {
   const { t } = useTranslation();
   const { activeProjectId } = useProject();
+  const { leaksOn } = useModules();
   const [loading, setLoading] = useState(false);
   const [generating, setGenerating] = useState(false);
   // Opened from a person, start on the person-profile type — otherwise the
@@ -57,7 +70,7 @@ const ReportGenerator = ({ caseId = null, personId = null, customPeopleIds = nul
   const [allCases, setAllCases] = useState([]);
   const [allPeople, setAllPeople] = useState([]);
   const [data, setData] = useState({
-    cases: [], people: [], businesses: [], locations: [], todos: [], records: [],
+    cases: [], people: [], businesses: [], locations: [], todos: [], records: [], accounts: [], leaks: [],
     selectedCase: null, selectedPerson: null,
   });
 
@@ -77,13 +90,15 @@ const ReportGenerator = ({ caseId = null, personId = null, customPeopleIds = nul
   const fetchData = async () => {
     setLoading(true);
     try {
-      const [casesData, peopleRaw, businessesData, locationsData, todosData, recordsData] = await Promise.all([
+      const [casesData, peopleRaw, businessesData, locationsData, todosData, recordsData, accountsData, leaksData] = await Promise.all([
         casesAPI.getAll({ project_id: activeProjectId }),
         peopleAPI.getAll({ limit: 10000, project_id: activeProjectId }),
         businessesAPI.getAll({ project_id: activeProjectId }),
         locationsAPI.getAll({ project_id: activeProjectId }),
         todosAPI.getAll({ project_id: activeProjectId }),
         fetchAllRecords(activeProjectId).catch(() => []),
+        fetchAll(onlineAccountsAPI, activeProjectId).catch(() => []),
+        leaksOn ? fetchAll(leakedCredentialsAPI, activeProjectId).catch(() => []) : [],
       ]);
 
       // peopleAPI.getAll returns { data, meta } due to returnMeta: true
@@ -109,7 +124,15 @@ const ReportGenerator = ({ caseId = null, personId = null, customPeopleIds = nul
         }
       }
 
+      // A case or a pick of people leaves out other cases' businesses and
+      // accounts nobody is tied to.
+      const accounts = customPeopleIds?.length > 0 ? accountsData.filter(a => a.person_id)
+        : selectedCase ? accountsData.filter(a => a.person_id || a.case_id === selectedCase.id) : accountsData;
+
+      const leaks = customPeopleIds?.length > 0 || selectedCase ? leaksData.filter(c => c.person_id) : leaksData;
+
       setData({
+        accounts, leaks,
         cases: casesData, people: filteredPeople,
         businesses: businessesData, locations: locationsData,
         todos: todosData, records: recordsData, selectedCase, selectedPerson,
@@ -122,11 +145,21 @@ const ReportGenerator = ({ caseId = null, personId = null, customPeopleIds = nul
     }
   };
 
+  // The leaked credentials in this report whose password this user may show.
+  const showable = accountsIn(data.leaks, data.people, subjectsOf(data.people, reportOptions, data.selectedPerson))
+    .filter(c => c.kind !== 'none' && c.can_reveal);
+  const withSecrets = async () => {
+    if (!reportOptions.includeLeaks || !reportOptions.leakSecrets || showable.length > SECRETS_MAX) return data;
+    const secrets = new Map();
+    for (const c of showable) secrets.set(c.id, (await leakedCredentialsAPI.reveal(c.id)).secret);
+    return { ...data, leaks: data.leaks.map(c => (secrets.has(c.id) ? { ...c, secret: secrets.get(c.id) } : c)) };
+  };
+
   const handleDownloadMarkdown = async () => {
     setGenerating(true);
     try {
       if (ledgerEntity) downloadLedgerMarkdown(ledger);
-      else downloadMarkdown(data, reportOptions);
+      else downloadMarkdown(await withSecrets(), reportOptions);
     } catch (error) {
       console.error('Error generating Markdown report:', error);
       alert(t('reportGenerator.errorGenerateMarkdown', { message: error.message }));
@@ -139,7 +172,7 @@ const ReportGenerator = ({ caseId = null, personId = null, customPeopleIds = nul
     setGenerating(true);
     try {
       if (ledgerEntity) await downloadLedgerWord(ledger);
-      else await downloadWord(data, reportOptions);
+      else await downloadWord(await withSecrets(), reportOptions);
     } catch (error) {
       console.error('Error generating Word report:', error);
       alert(t('reportGenerator.errorGenerateWord', { message: error.message }));
@@ -152,7 +185,7 @@ const ReportGenerator = ({ caseId = null, personId = null, customPeopleIds = nul
     if (ledgerEntity) fetchLedger();
     else fetchData();
   });
-  useEffect(() => onKindIdChange(), [scope.kind, scope.id, ledgerEntity, activeProjectId]);
+  useEffect(() => onKindIdChange(), [scope.kind, scope.id, ledgerEntity, activeProjectId, leaksOn]);
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
@@ -192,6 +225,7 @@ const ReportGenerator = ({ caseId = null, personId = null, customPeopleIds = nul
                   cases={allCases}
                   people={allPeople}
                   scopeLocked={customPeopleIds?.length > 0}
+                  secretsLeft={showable.length ? { count: showable.length, max: SECRETS_MAX } : null}
                 />
                 <ReportPreview data={data} reportOptions={reportOptions} />
               </div>

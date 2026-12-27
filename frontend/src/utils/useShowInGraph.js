@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router';
 import { useUI } from '../contexts/UIContext';
 import { useModules } from '../contexts/ModulesContext';
 
-export const FOCUS_RE = /^(person|business|crypto_wallet|asset|property|wireless_network):\d+$/;
+export const FOCUS_RE = /^(person|business|crypto_wallet|asset|property|wireless_network|online_account):\d+$/;
 export const graphLink = (type, id) => `/relationships?focus=${type}:${id}`;
 
 export function useShowInGraph() {
@@ -21,6 +21,7 @@ export function useShowInGraph() {
     ui.setSelectedAssetForDetail(null);
     ui.setSelectedPropertyForDetail(null);
     ui.setSelectedTransactionForDetail(null);
+    ui.setSelectedOnlineAccountForDetail(null);
     navigate(graphLink(type, id));
   };
 }

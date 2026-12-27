@@ -337,14 +337,19 @@ export const modelOptionsAPI = {
 // Export/Import API - Fixed export function
 export const exportAPI = {
   // projectId: export only that project; omitted: the whole instance.
-  export: async (projectId) => {
+  // passphrase: put the leaked credentials in as well, encrypted with it.
+  export: async (projectId, passphrase = '') => {
     try {
-      const response = await fetch(`${API_BASE_URL}/export${buildQuery({ project_id: projectId })}`, {
-        credentials: 'include',
-      });
+      const response = passphrase
+        ? await fetch(`${API_BASE_URL}/export`, {
+          method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...(projectId ? { project_id: projectId } : {}), passphrase }),
+        })
+        : await fetch(`${API_BASE_URL}/export${buildQuery({ project_id: projectId })}`, { credentials: 'include' });
 
       if (!response.ok) {
-        throw new Error('Export failed');
+        const answer = await response.json().catch(() => null);
+        throw new Error(answer?.error || 'Export failed');
       }
 
       // Get the JSON data
@@ -573,6 +578,39 @@ export const assetsAPI = {
   update: (id, data) => fetchAPI(`/assets/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   remove: (id) => fetchAPI(`/assets/${id}`, { method: 'DELETE' }),
   getByPerson: (personId) => fetchAPI(`/people/${personId}/assets`),
+};
+
+// Online accounts (online-accounts plan)
+export const onlineAccountsAPI = {
+  getAll: (params = {}) => fetchAPI(`/online-accounts${buildQuery(params)}`),
+  getById: (id) => fetchAPI(`/online-accounts/${id}`),
+  create: (data) => fetchAPI('/online-accounts', { method: 'POST', body: JSON.stringify(data) }),
+  update: (id, data) => fetchAPI(`/online-accounts/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  remove: (id) => fetchAPI(`/online-accounts/${id}`, { method: 'DELETE' }),
+  // OSINT entries that name an account; move: [{ person_id, type, value }].
+  movable: (params = {}) => fetchAPI(`/online-accounts/movable${buildQuery(params)}`),
+  move: (entries) => fetchAPI('/online-accounts/move', { method: 'POST', body: JSON.stringify({ entries }) }),
+};
+
+// Username patterns: one owner's habits, and suggestions for a project.
+export const usernamesAPI = {
+  get: (params) => fetchAPI(`/usernames${buildQuery(params)}`),
+  suggestions: (params) => fetchAPI(`/usernames/suggestions${buildQuery(params)}`),
+  accept: (data) => fetchAPI('/usernames/suggestions/accept', { method: 'POST', body: JSON.stringify(data) }),
+  dismiss: (projectId, ids, dismissed = true) => fetchAPI('/usernames/suggestions/dismiss', { method: 'POST', body: JSON.stringify({ project_id: projectId, ids, dismissed }) }),
+};
+
+// Leaked credentials. No list holds a password; reveal() is logged.
+export const leakedCredentialsAPI = {
+  getAll: (params = {}) => fetchAPI(`/leaked-credentials${buildQuery(params)}`),
+  create: (data) => fetchAPI('/leaked-credentials', { method: 'POST', body: JSON.stringify(data) }),
+  update: (id, data) => fetchAPI(`/leaked-credentials/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  remove: (id) => fetchAPI(`/leaked-credentials/${id}`, { method: 'DELETE' }),
+  reveal: (id) => fetchAPI(`/leaked-credentials/${id}/reveal`, { method: 'POST' }),
+  // → { credential, data: the record without the password, remaining }
+  fromRecord: (data) => fetchAPI('/leaked-credentials/from-record', { method: 'POST', body: JSON.stringify(data) }),
+  getSettings: () => fetchAPI('/settings/leaked-credentials'),
+  setEnabled: (enabled) => fetchAPI('/settings/leaked-credentials', { method: 'PUT', body: JSON.stringify({ enabled }) }),
 };
 
 // Crypto Wallets API (issue #82)

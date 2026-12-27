@@ -6,7 +6,7 @@ import { useAuth } from './AuthContext';
 import { modulesAPI } from '../utils/api';
 import { isModuleOn } from '../utils/modules';
 
-const ModulesContext = createContext({ disabled: [], isOn: () => true, setDisabled: () => {} });
+const ModulesContext = createContext({ disabled: [], isOn: () => true, setDisabled: () => {}, leaksOn: false, setLeaksOn: () => {} });
 const CACHE_KEY = 'ghost-disabled-modules';
 
 const readCache = () => {
@@ -17,11 +17,14 @@ const writeCache = (list) => { try { localStorage.setItem(CACHE_KEY, JSON.string
 export const ModulesProvider = ({ children }) => {
   const { authenticated } = useAuth();
   const [disabled, setDisabledState] = useState(readCache);
+  // Leaked credentials: off unless the server says an admin switched them on.
+  const [leaksOn, setLeaksOn] = useState(false);
 
   useEffect(() => {
     if (!authenticated) return undefined;
     let cancelled = false;
     modulesAPI.get()
+      .then((res) => { if (!cancelled) setLeaksOn(res?.leaked_credentials === true); return res; })
       .then((res) => { if (!cancelled && Array.isArray(res?.disabled)) { setDisabledState(res.disabled); writeCache(res.disabled); } })
       .catch(() => {});
     return () => { cancelled = true; };
@@ -32,7 +35,9 @@ export const ModulesProvider = ({ children }) => {
     isOn: (id) => isModuleOn(disabled, id),
     // After an admin saves: what the server stored.
     setDisabled: (list) => { setDisabledState(list); writeCache(list); },
-  }), [disabled]);
+    leaksOn: authenticated && leaksOn,
+    setLeaksOn,
+  }), [disabled, leaksOn, authenticated]);
 
   return <ModulesContext.Provider value={value}>{children}</ModulesContext.Provider>;
 };

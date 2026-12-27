@@ -57,7 +57,7 @@ export function filterItems(items, query) {
 // parameter where the section supports it.
 export function resultTarget(type, id) {
   switch (type) {
-    case 'person': case 'business': case 'crypto_wallet': case 'asset': case 'property':
+    case 'person': case 'business': case 'crypto_wallet': case 'asset': case 'property': case 'online_account':
       return { kind: 'entity' };
     case 'file': return { kind: 'file' };
     case 'case': return { kind: 'route', path: `/cases?case=${id}` };
@@ -70,5 +70,5 @@ export function resultTarget(type, id) {
 // The module a result type belongs to (hidden while it's switched off).
 export const TYPE_MODULE = {
   crypto_wallet: 'crypto-wallets', asset: 'assets', property: 'properties',
-  file: 'files', wireless_network: 'wireless',
+  file: 'files', wireless_network: 'wireless', online_account: 'accounts',
 };

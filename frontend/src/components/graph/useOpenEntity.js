@@ -2,7 +2,7 @@
 // record and hands it to the same dialog or form the lists use.
 import { useUI } from '../../contexts/UIContext';
 import {
-  peopleAPI, businessAPI, cryptoWalletsAPI, assetsAPI, propertiesAPI,
+  peopleAPI, businessAPI, cryptoWalletsAPI, assetsAPI, propertiesAPI, onlineAccountsAPI,
 } from '../../utils/api';
 
 const FETCH = {
@@ -11,6 +11,7 @@ const FETCH = {
   crypto_wallet: cryptoWalletsAPI.getById,
   asset: assetsAPI.getById,
   property: propertiesAPI.getById,
+  online_account: onlineAccountsAPI.getById,
 };
 const DETAIL = {
   person: 'setSelectedPersonForDetail',
@@ -18,6 +19,7 @@ const DETAIL = {
   crypto_wallet: 'setSelectedCryptoWalletForDetail',
   asset: 'setSelectedAssetForDetail',
   property: 'setSelectedPropertyForDetail',
+  online_account: 'setSelectedOnlineAccountForDetail',
 };
 const EDIT = {
   person: 'setEditingPerson',
@@ -25,11 +27,13 @@ const EDIT = {
   crypto_wallet: 'setEditingCryptoWallet',
   asset: 'setEditingAsset',
   property: 'setEditingProperty',
+  online_account: 'setEditingOnlineAccount',
 };
 const CREATE = {
   person: 'setShowAddPersonForm',
   business: 'setShowAddBusinessForm',
   crypto_wallet: 'setShowAddCryptoWalletForm',
+  online_account: 'setShowAddOnlineAccountForm',
 };
 
 export const canOpen = (type) => Boolean(FETCH[type]);
@@ -50,7 +54,8 @@ export function useEntityForms() {
   const ui = useUI();
   const open = Boolean(
     ui.editingPerson || ui.showAddPersonForm || ui.editingBusiness || ui.showAddBusinessForm
-    || ui.editingCryptoWallet || ui.showAddCryptoWalletForm || ui.editingAsset || ui.editingProperty,
+    || ui.editingCryptoWallet || ui.showAddCryptoWalletForm || ui.editingAsset || ui.editingProperty
+    || ui.editingOnlineAccount || ui.showAddOnlineAccountForm,
   );
   return {
     open,

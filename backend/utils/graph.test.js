@@ -9,10 +9,11 @@ describe('identifierOf', () => {
     ['Other', 'ann@example.org', 'email', 'ann@example.org'], // the value wins over the label
     ['Phone', '+31 (6) 1234-5678', 'phone', '+31612345678'],
     ['Username', '@Frodo_B', 'username', 'frodo_b'],
-    ['Telegram', 'frodo', 'username', 'frodo'],
+    ['Telegram', 'frodo', 'account', 'telegram:frodo'],
     ['Website', 'https://www.Example.com/', 'domain', 'example.com'],
     ['Website', 'https://example.com/team/ann/', 'url', 'example.com/team/ann'],
-    ['Social Media', 'twitter.com/Frodo', 'url', 'twitter.com/frodo'],
+    ['Social Media', 'twitter.com/Frodo', 'account', 'x:frodo'],
+    ['Social Media', 'https://forum.shire/u/Frodo', 'url', 'forum.shire/u/frodo'],
     ['IP Address', '10.0.0.1', 'ip', '10.0.0.1'],
   ])('%s %j → %s %s', (type, value, kind, key) => {
     expect(identifierOf(type, value)).toEqual({ kind, key, value: value.trim() });
@@ -33,7 +34,7 @@ describe('identifierOf', () => {
 
 // A small in-memory database answering the queries utils/graph.js makes.
 function fakeDb(data) {
-  const t = { people: [], businesses: [], crypto_wallets: [], assets: [], properties: [], wireless_networks: [], relationships: [], transactions: [], ...data };
+  const t = { people: [], businesses: [], crypto_wallets: [], assets: [], properties: [], wireless_networks: [], online_accounts: [], relationships: [], transactions: [], ...data };
   const ofProject = (table, pid) => t[table].filter((r) => r.project_id === pid);
   const inProject = (type, id, pid) => {
     const table = { person: 'people', business: 'businesses', crypto_wallet: 'crypto_wallets' }[type];
@@ -249,4 +250,29 @@ test('link ids stay the same whatever else is switched on (the One Ring lost Fro
   const ids = more.edges.map((e) => e.id);
   expect(new Set(ids).size).toBe(ids.length);
   expect(more.edges.find((e) => e.type === 'holds')).toMatchObject({ source: 'person:2', target: 'asset:43' });
+});
+
+describe('online accounts', () => {
+  const account = (id, platform, username, more = {}) => ({ id, project_id: 1, platform, username, ...more });
+  const people = [{ id: 1, project_id: 1, first_name: 'Frodo' }, { id: 2, project_id: 1, first_name: 'Sam', osint_data: [{ type: 'Phone', value: '555123456' }] }];
+  const build = (online_accounts, include) => buildProjectGraph(fakeDb({ people, online_accounts }), 1, { include });
+  const edges = (g) => g.edges.map((e) => `${e.source}>${e.target}`).sort();
+
+  test('hang on their owner; one without an owner stands alone', async () => {
+    const g = await build([account(5, 'x', 'ring', { person_id: 1, verification: 'confirmed' }), account(6, 'x', 'gollum')], ['online_account']);
+    expect(edges(g)).toEqual(['person:1>online_account:5']);
+    expect(g.edges[0]).toMatchObject({ type: 'has_account', verification: 'confirmed' });
+    expect(g.nodes.find((n) => n.id === 'online_account:6')).toMatchObject({ label: 'gollum', category: 'X (Twitter)', degree: 0 });
+  });
+
+  test('the same username on two platforms links nobody; the same account and phone do', async () => {
+    const two = [account(5, 'x', 'ring', { person_id: 1 }), account(6, 'instagram', 'ring', { person_id: 2 })];
+    expect((await build(two, ['online_account', 'identifiers'])).nodes.filter((n) => n.type === 'identifier')).toEqual([]);
+    const same = [account(5, 'x', 'Ring', { person_id: 1, linked_phone: '555 123 456' }), account(6, 'x', 'ring', { person_id: 2 })];
+    expect(edges(await build(same, ['online_account', 'identifiers']))).toEqual([
+      'online_account:5>identifier:account:x:ring', 'online_account:5>identifier:phone:555123456', 'online_account:6>identifier:account:x:ring',
+      'person:1>online_account:5', 'person:2>identifier:phone:555123456', 'person:2>online_account:6']);
+    // With account nodes switched off the owners are linked directly.
+    expect(edges(await build(same, ['identifiers']))).toContain('person:1>identifier:account:x:ring');
+  });
 });

@@ -53,6 +53,9 @@ export const DataProvider = ({ children }) => {
   const [cryptoWallets, setCryptoWallets] = useState([]);
   const [cryptoWalletsMeta, setCryptoWalletsMeta] = useState({ total: 0, hasMore: false });
   const cryptoWalletsLoadedRef = useRef(0);
+  // Online accounts are loaded where they're shown; this says when to reload.
+  const [accountsVersion, setAccountsVersion] = useState(0);
+  const accountsChanged = useCallback(() => setAccountsVersion((v) => v + 1), []);
   const [transactions, setTransactions] = useState([]);
   const [transactionsMeta, setTransactionsMeta] = useState({ total: 0, hasMore: false });
   const transactionsLoadedRef = useRef(0);
@@ -245,6 +248,7 @@ export const DataProvider = ({ children }) => {
       customFields, setCustomFields, fetchCustomFields,
       properties, setProperties, fetchProperties, propertiesMeta, loadMoreProperties,
       assets, setAssets, fetchAssets, assetsMeta, loadMoreAssets,
+      accountsVersion, accountsChanged,
       cryptoWallets, setCryptoWallets, fetchCryptoWallets, cryptoWalletsMeta, loadMoreCryptoWallets,
       transactions, setTransactions, fetchTransactions, transactionsMeta, loadMoreTransactions,
       appSettings, brandingKnown, setAppSettings: persistAppSettings, handleAppNameChange,

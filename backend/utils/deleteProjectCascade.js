@@ -9,6 +9,7 @@
 //   - project_members    -> ON DELETE CASCADE
 //   - geocoding_cache     -> project_id ON DELETE CASCADE
 //   - graph_layouts       -> project_id ON DELETE CASCADE
+//   - dismissed_suggestions -> project_id ON DELETE CASCADE
 // `files` rows go here like any other table; the files on disk are removed
 // afterwards by the orphan sweep (services/fileStorage.js), which callers
 // trigger once the transaction has committed.
@@ -31,6 +32,8 @@ const PROJECT_SCOPED_TABLES = [
   'assets',
   'properties',
   'crypto_wallets',
+  'leaked_credentials',
+  'online_accounts',
   'files',
   'todos',
   'people',

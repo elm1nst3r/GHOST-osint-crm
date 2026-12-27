@@ -13,7 +13,10 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { X, Search, Loader2, AlertTriangle, CheckCircle2, ExternalLink, Plus, Info } from 'lucide-react';
-import { toolsAPI, peopleAPI, osintRecordsAPI } from '../../utils/api';
+import { toolsAPI, peopleAPI, osintRecordsAPI, onlineAccountsAPI } from '../../utils/api';
+import { useData } from '../../contexts/DataContext';
+import { useModules } from '../../contexts/ModulesContext';
+import { accountFromEntry } from '../../utils/platforms';
 import {
   inputKindForOsint, operationsFor, operationsForInput, runnableTools, accepts, customSearchTypes, noInputOperations, INPUT_KINDS,
   occurrenceTotals, occurrenceKey, addableValues,
@@ -240,6 +243,11 @@ const ToolRunModal = ({ tools, person = null, initialEntryIndex = null, initialT
     keys.forEach((k) => (all ? next.delete(k) : next.add(k)));
     setPicks(next);
   };
+  const [asAccounts, setAsAccounts] = useState(true);
+  const { accountsChanged } = useData();
+  const { isOn } = useModules();
+  const profileCount = isOn('accounts')
+    ? runs.flatMap((run) => addableOf(run).filter((v) => picks.has(`${run.key}|${v.key}`) && accountFromEntry(v.osintType, v.value))).length : 0;
   const addPicked = async () => {
     const entries = [];
     const records = [];
@@ -277,10 +285,15 @@ const ToolRunModal = ({ tools, person = null, initialEntryIndex = null, initialT
       }
     }
     if ((!entries.length && !records.length) || !target) return;
+    // Profiles on a known platform go to the person's online accounts.
+    const profiles = asAccounts && profileCount ? entries.filter((e) => accountFromEntry(e.type, e.value)) : [];
     setAdding(true);
     try {
       const saved = records.length ? await osintRecordsAPI.add(target.id, records) : null;
       const res = entries.length ? await peopleAPI.addOsint(target.id, entries) : null;
+      const moved = profiles.length
+        ? await onlineAccountsAPI.move(profiles.map(({ type, value }) => ({ person_id: target.id, type, value }))) : null;
+      if (moved) accountsChanged();
       setAddResult({
         ok: true,
         name: formatPersonName(target, t('tools.unnamedPerson')),
@@ -288,7 +301,7 @@ const ToolRunModal = ({ tools, person = null, initialEntryIndex = null, initialT
         records: saved && { added: saved.added, updated: saved.updated, unchanged: saved.unchanged, rejected: saved.rejected?.length || 0 },
       });
       setPicks(new Set());
-      if (person && res) onAdded?.(res.osint_data);
+      if (person && res) onAdded?.(moved ? (await peopleAPI.getById(target.id)).osint_data : res.osint_data);
     } catch (err) {
       setAddResult({ ok: false, message: err.message });
     } finally {
@@ -529,6 +542,11 @@ const ToolRunModal = ({ tools, person = null, initialEntryIndex = null, initialT
               {adding ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
               {t('tools.addPicked', { count: picks.size })}
             </button>
+            {profileCount > 0 && (
+              <label className="flex items-center gap-1.5 text-sm text-gray-700 dark:text-gray-300">
+                <input type="checkbox" checked={asAccounts} onChange={(e) => setAsAccounts(e.target.checked)} />{t('tools.asAccounts', { count: profileCount })}
+              </label>
+            )}
             <span className="text-xs text-gray-500 dark:text-gray-400">{t('tools.addPickedHint')}</span>
             {addResult?.ok && (
               <span className="text-sm text-green-700 dark:text-green-400 flex items-center gap-1">

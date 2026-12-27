@@ -33,6 +33,11 @@ export const UIProvider = ({ children }) => {
   const [editingCryptoWallet, setEditingCryptoWallet] = useState(null);
   const [showAddCryptoWalletForm, setShowAddCryptoWalletForm] = useState(false);
 
+  // Online account dialogs. showAdd… is true, or the owner to start with.
+  const [selectedOnlineAccountForDetail, setSelectedOnlineAccountForDetail] = useState(null);
+  const [editingOnlineAccount, setEditingOnlineAccount] = useState(null);
+  const [showAddOnlineAccountForm, setShowAddOnlineAccountForm] = useState(false);
+
   // Transaction modals
   const [selectedTransactionForDetail, setSelectedTransactionForDetail] = useState(null);
   const [editingTransaction, setEditingTransaction] = useState(null);
@@ -63,6 +68,9 @@ export const UIProvider = ({ children }) => {
       selectedCryptoWalletForDetail, setSelectedCryptoWalletForDetail,
       editingCryptoWallet, setEditingCryptoWallet,
       showAddCryptoWalletForm, setShowAddCryptoWalletForm,
+      selectedOnlineAccountForDetail, setSelectedOnlineAccountForDetail,
+      editingOnlineAccount, setEditingOnlineAccount,
+      showAddOnlineAccountForm, setShowAddOnlineAccountForm,
       selectedTransactionForDetail, setSelectedTransactionForDetail,
       editingTransaction, setEditingTransaction,
       showAddTransactionForm, setShowAddTransactionForm,

@@ -52,7 +52,8 @@ export function LinkDetails({ link, compact = false }) {
 }
 
 // draft: linkDraft() values. Folded until opened, or when there is something.
-export function LinkDetailFields({ draft, onChange, open = false }) {
+// dates: whether to ask from when to when it held; title: the fold's name.
+export function LinkDetailFields({ draft, onChange, open = false, dates = true, title = null }) {
   const { t } = useTranslation();
   const id = useId();
   const problem = linkDraftProblem(draft);
@@ -63,7 +64,7 @@ export function LinkDetailFields({ draft, onChange, open = false }) {
   const field = (key, text, control) => <div><label className={label} htmlFor={`${id}-${key}`}>{text}</label>{control}</div>;
   return (
     <details open={open} className="rounded-lg border border-gray-200 dark:border-slate-700 px-3 py-2">
-      <summary className="cursor-pointer text-sm text-gray-700 dark:text-slate-300">{t('linkDetails.title')}</summary>
+      <summary className="cursor-pointer text-sm text-gray-700 dark:text-slate-300">{title || t('linkDetails.title')}</summary>
       <div className="mt-2 space-y-3">
         <div className="grid grid-cols-2 gap-2">
           {field('status', t('linkDetails.status'), (
@@ -75,14 +76,14 @@ export function LinkDetailFields({ draft, onChange, open = false }) {
           {field('confidence', t('linkDetails.confidence'), (
             <input id={`${id}-confidence`} type="number" min="0" max="100" step="1" value={draft.confidence} onChange={(e) => set({ confidence: e.target.value })} className={input} />
           ))}
-          {field('from', t('linkDetails.from'), (
+          {dates && field('from', t('linkDetails.from'), (
             <input id={`${id}-from`} value={draft.valid_from} onChange={(e) => set({ valid_from: e.target.value })} placeholder="1998-06" maxLength={10} dir="ltr" className={input} />
           ))}
-          {field('to', t('linkDetails.to'), (
+          {dates && field('to', t('linkDetails.to'), (
             <input id={`${id}-to`} value={draft.valid_to} onChange={(e) => set({ valid_to: e.target.value })} placeholder="2011" maxLength={10} dir="ltr" className={input} />
           ))}
         </div>
-        <p className="text-xs text-gray-600 dark:text-slate-400">{t('linkDetails.dateHint')}</p>
+        {dates && <p className="text-xs text-gray-600 dark:text-slate-400">{t('linkDetails.dateHint')}</p>}
         {draft.evidence.map((e, i) => (
           <fieldset key={i} className="space-y-1.5 border-s-2 border-gray-300 dark:border-slate-600 ps-2">
             <legend className="sr-only">{t('linkDetails.evidenceNumber', { number: i + 1 })}</legend>

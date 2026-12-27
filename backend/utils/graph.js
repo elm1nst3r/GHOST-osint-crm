@@ -3,7 +3,7 @@
 // for the graph view and the MCP tools.
 //
 // Nodes: people, businesses, crypto wallets, assets, properties, wireless
-// networks and identifiers (emails, phones, usernames, domains, URLs, IPs
+// networks, online accounts and identifiers (emails, phones, usernames, domains, URLs, IPs
 // from OSINT entries and business contact fields). Ids are "<type>:<id>";
 // identifiers are "identifier:<kind>:<normalised value>".
 //
@@ -19,12 +19,14 @@
 // null = admin). Nothing else from another project appears, and an
 // identifier only comes from entities the caller may see.
 const { identifierOf, businessIdentifiers } = require('./identifiers');
+const { accountIdentity, platformName } = require('./platforms');
 
-const ENTITY_TYPES = ['person', 'business', 'crypto_wallet', 'asset', 'property', 'wireless_network'];
-const OPTIONAL_TYPES = ['asset', 'property', 'wireless_network'];
+const ENTITY_TYPES = ['person', 'business', 'crypto_wallet', 'asset', 'property', 'wireless_network', 'online_account'];
+const OPTIONAL_TYPES = ['asset', 'property', 'wireless_network', 'online_account'];
 const TABLES = {
   person: 'people', business: 'businesses', crypto_wallet: 'crypto_wallets',
   asset: 'assets', property: 'properties', wireless_network: 'wireless_networks',
+  online_account: 'online_accounts',
 };
 const COLUMNS = {
   person: 'id, first_name, patronymic, last_name, aliases, category, status, case_id, project_id, osint_data, created_at, updated_at',
@@ -33,6 +35,7 @@ const COLUMNS = {
   asset: 'id, name, category, status, case_id, project_id, created_at, updated_at',
   property: 'id, name, property_type, owner_person_id, case_id, project_id, created_at, updated_at',
   wireless_network: 'id, ssid, bssid, network_type, person_id, associated_person_ids, associated_business_ids, case_id, project_id, created_at, updated_at',
+  online_account: 'id, platform, username, platform_user_id, url, display_name, status, confidence, verification, person_id, business_id, linked_email, linked_phone, case_id, project_id, created_at, updated_at',
 };
 
 const nodeId = (type, id) => `${type}:${id}`;
@@ -64,6 +67,8 @@ function entityNode(type, row, projectId) {
       return { ...base, label: row.name, category: row.property_type ?? null };
     case 'wireless_network':
       return { ...base, label: row.ssid || row.bssid || `#${row.id}`, category: row.network_type ?? null };
+    case 'online_account':
+      return { ...base, label: row.username || row.display_name || row.platform_user_id || row.url, category: platformName(row.platform) };
     default:
       return { ...base, label: `#${row.id}` };
   }
@@ -108,7 +113,7 @@ async function loadRowsById(db, type, ids) {
 }
 
 // Builds the graph of one project.
-// opts.include: optional types to add (asset, property, wireless_network,
+// opts.include: optional types to add (asset, property, wireless_network, online_account,
 //   transactions, identifiers); people, businesses and wallets always come.
 // opts.identifiers: 'shared' (only identifiers two or more entities have,
 //   the default) or 'all'.
@@ -212,6 +217,12 @@ async function buildProjectGraph(db, projectId, { visible = null, include = [], 
     (w.associated_business_ids || []).forEach((bid) => link({ kind: 'association', source: ref('business', bid), target: me, type: 'uses_network' }));
   }
 
+  // Online accounts: whose they are.
+  const ownerOf = (a) => (a.person_id ? nodeId('person', a.person_id) : a.business_id ? nodeId('business', a.business_id) : null);
+  for (const a of rows.online_account || []) {
+    if (ownerOf(a)) link({ kind: 'account', source: ownerOf(a), target: nodeId('online_account', a.id), type: 'has_account', confidence: a.confidence, verification: a.verification });
+  }
+
   // Transactions between two parties, one edge per direction and pair.
   if (want.has('transactions')) {
     const party = (dir) => `CASE WHEN ${dir}_person_id IS NOT NULL THEN 'person:' || ${dir}_person_id
@@ -265,8 +276,21 @@ async function buildProjectGraph(db, projectId, { visible = null, include = [], 
     const businesses = rows.business.concat(await foreignRows(db, g, 'business'));
     for (const b of businesses) businessIdentifiers(b).forEach((found) => add(nodeId('business', b.id), found));
 
+    // Accounts: the account itself (two records of one account, or an OSINT
+    // entry naming it) and its email and phone. Without account nodes in the
+    // graph, the owner holds them.
+    const accounts = rows.online_account || await loadProjectRows(db, 'online_account', projectId);
+    for (const a of accounts) {
+      const holder = rows.online_account ? nodeId('online_account', a.id) : ownerOf(a);
+      if (!holder) continue;
+      add(holder, { kind: 'account', key: accountIdentity(a), value: `${platformName(a.platform)}: ${a.username || a.platform_user_id || a.url}` });
+      for (const found of [a.linked_email && identifierOf('email', a.linked_email), a.linked_phone && identifierOf('phone', a.linked_phone)]) {
+        if (found) add(holder, found);
+      }
+    }
+
     for (const { node, holders: hs } of holders.values()) {
-      if (identifiers !== 'all' && hs.size < 2) continue;
+      if (hs.size < 2 && (identifiers !== 'all' || [...hs][0].startsWith('online_account:') && node.kind === 'account')) continue;
       g.addNode(node);
       hs.forEach((h) => g.addEdge({ kind: 'identifier', source: h, target: node.id, type: 'identifier', identifier_kind: node.kind }));
     }

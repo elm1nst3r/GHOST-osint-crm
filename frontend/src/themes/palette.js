@@ -86,6 +86,7 @@ function graphVars(v, n, hues) {
     '--graph-node-default': bright('indigo'), '--graph-node-person': bright('blue'), '--graph-node-business': bright('green'),
     '--graph-node-wallet': bright('purple'), '--graph-node-selected': bright('amber'), '--graph-node-hover': bright('rose'),
     '--graph-node-asset': bright('orange'), '--graph-node-property': bright('teal'), '--graph-node-wireless': bright('sky'),
+    '--graph-node-account': bright('indigo'), '--graph-edge-has-account': bright('indigo', 5),
     '--graph-node-identifier': v.dark ? n[3] : n[2],
     '--graph-node-text': v.dark ? n[1] : n[0],
     '--graph-edge-family': bright('emerald'), '--graph-edge-friend': bright('blue'), '--graph-edge-enemy': bright('red'),
