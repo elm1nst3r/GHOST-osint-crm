@@ -96,3 +96,6 @@ cursor/
 
 # Local promo video work (/brag)
 brag-output*/
+
+# Local GitHub statistics
+GITHUB_STATS.local.md

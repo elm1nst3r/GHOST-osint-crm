@@ -20,19 +20,7 @@
 >
 > I'm looking forward to an interesting 2027 with all of you. 👻
 
-> ## 🎉 GHOST 3.0 is here!
->
-> The biggest update yet: GHOST has been rebuilt on a modern foundation, and you'll feel it from the first click.
->
-> - ⚡ **Faster.** The app now downloads about a quarter of what it used to on first load; maps, graphs and reports load the moment you open them, and only your language is downloaded.
-> - 🧭 **Remembers where you were.** Switch sections and come back to the same search, filters, tabs and scroll position.
-> - 📱 **Better on phones and tablets.** Long lists fit their content, and row actions are always within reach on touch screens.
-> - 🛡️ **Safer by design.** A strict content security policy, hardened headers, no third-party CDN requests, and rate limits that survive restarts.
-> - 🌍 **Your language, your formats.** Dates and numbers follow the language you choose, and Russian counts read correctly.
-> - 🍏 **Runs on ARM.** Ready-made images for Apple Silicon Macs, Raspberry Pis and ARM servers.
-> - 🧪 **Tested like never before.** Component tests in a real browser, and screenshot checks of every screen in light, dark, left-to-right and right-to-left.
->
-> Under the hood: React 19 with the React Compiler, Vite, Tailwind CSS 4, React Router 8, i18next 26 and Node.js 26. Upgrading from 2.x? Read the **[3.0 upgrade notes](#upgrading-to-30)** first — it takes a minute and covers the few things that changed for operators.
+> 🎉 **GHOST 3.0 is here:** faster, better on phones and rebuilt on a modern foundation. Upgrading from 2.x? Read the [3.0 upgrade notes](#upgrading-to-30) first.
 
 A full-stack, self-hosted OSINT investigation management system with a modern interface — built for individual investigators, researchers, and hobbyists who want structured case management without spreadsheets. See [Project Status](#-project-status) below for maintenance posture and intended use.
 
