@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🔄 Changed
+
+- **The Middle-earth test data covers the newer features:** online accounts
+  with suggestions to review, family connection types, evidence on links, trade
+  names, and people who have died. A second file, `middle-earth-leaks.json`,
+  adds leaked credentials.
+
+### 🐛 Fixed
+
+- **Two employer links in the test data** ran the wrong way: Frodo is Sam's
+  employer, and Saruman is Gríma's.
+
 ## [3.8.0] - 2026-12-27
 
 ### ✨ Added

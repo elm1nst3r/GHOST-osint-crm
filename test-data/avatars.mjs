@@ -89,6 +89,7 @@ const AVATARS = {
   20: { bg: '#efe1c8', coat: '#f1ede4', collar: '#8a5a3a', hair: '#8a7a6a', hairFront: 'fringe', skin: 'ruddy', wide: true, cheeks: true }, // Barliman
   21: { bg: '#e0d3dc', coat: '#6a2f45', collar: '#c3a35a', hair: '#251c1a', hairBack: 'flowing', hairFront: 'parted', ears: true, hat: 'circlet', hatColour: '#d6d6dc', skin: 'fair' }, // Elrond
   22: { bg: '#e3ecf2', coat: '#f4f6f8', collar: '#d7c58c', hair: '#f0dfa6', hairBack: 'flowing', hairFront: 'parted', ears: true, hat: 'circlet', gem: '#fff6c2', skin: 'fair' }, // Galadriel
+  23: { bg: '#dfe3f0', coat: '#5a6ea3', collar: '#d6d6e6', hair: '#1f1a20', hairBack: 'flowing', hairFront: 'parted', ears: true, hat: 'circlet', hatColour: '#dfe3ee', gem: '#ffffff', skin: 'fair' }, // Arwen
 };
 
 // data: URI with only the characters that must be escaped encoded (smaller

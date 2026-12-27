@@ -1,6 +1,6 @@
 {
-  "version": "1.4",
-  "exportDate": "2026-11-06T00:00:00.000Z",
+  "version": "1.7",
+  "exportDate": "2026-12-27T00:00:00.000Z",
   "description": "GHOST standard test data set: \"Middle-earth\" (Lord of the Rings theme). Fictional; coordinates are New Zealand filming locations. Import into an empty project under Settings → Import / Export.",
   "data": {
     "cases": [
@@ -31,6 +31,48 @@
     ],
     "people": [
       {
+        "id": 23,
+        "first_name": "Arwen",
+        "patronymic": null,
+        "last_name": null,
+        "aliases": [
+          "Undómiel",
+          "Evenstar"
+        ],
+        "date_of_birth": null,
+        "category": "Witness",
+        "status": "Open",
+        "case_id": 3,
+        "case_name": "The Fellowship",
+        "notes": "Daughter of Elrond; married Aragorn at Minas Tirith.",
+        "profile_picture_url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23dfe3f0'/%3E%3Cpath d='M8 64c0-14 10-21 24-21s24 7 24 21z' fill='%235a6ea3'/%3E%3Cpath d='M26 43l6 8 6-8z' fill='%23d6d6e6'/%3E%3Crect x='28' y='36' width='8' height='8' fill='%23f6dfcb'/%3E%3Cpath d='M18 27c0-10 6-16 14-16s14 6 14 16v26h-7V30H25v23h-7z' fill='%231f1a20'/%3E%3Cpath d='M21 27l-6-8 7 4zM43 27l6-8-7 4z' fill='%23f6dfcb'/%3E%3Cellipse cx='32' cy='28' rx='11' ry='12.5' fill='%23f6dfcb'/%3E%3Ccircle cx='27.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Ccircle cx='36.5' cy='29' r='1.3' fill='%232a2522'/%3E%3Cpath d='M29.5 34.5q2.5 1.6 5 0' fill='none' stroke='%238a5a4a' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M20 28c0-10 5-15 12-15s12 5 12 15c-1-5-4-8-9-8l-3 3-1-3c-6 0-10 3-11 8z' fill='%231f1a20'/%3E%3Cpath d='M21 21q11-4 22 0' fill='none' stroke='%23dfe3ee' stroke-width='1.4'/%3E%3Ccircle cx='32' cy='19' r='1.4' fill='%23ffffff'/%3E%3C/svg%3E",
+        "locations": [
+          {
+            "type": "other",
+            "label": "Rivendell",
+            "address": "The Last Homely House",
+            "city": "Rivendell",
+            "country": "Eriador",
+            "latitude": -41.0852,
+            "longitude": 175.1793,
+            "notes": "Her father’s house"
+          },
+          {
+            "type": "primary_residence",
+            "label": "Minas Tirith",
+            "address": "The Citadel, Seventh Circle",
+            "city": "Minas Tirith",
+            "country": "Gondor",
+            "latitude": -41.2014,
+            "longitude": 174.9406
+          }
+        ],
+        "osint_data": [],
+        "deceased": false,
+        "date_of_death": null,
+        "custom_fields": {}
+      },
+      {
         "id": 22,
         "first_name": "Galadriel",
         "patronymic": null,
@@ -58,13 +100,8 @@
           }
         ],
         "osint_data": [],
-        "connections": [
-          {
-            "person_id": 1,
-            "type": "associate",
-            "note": "Gave him the phial"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -95,18 +132,8 @@
           }
         ],
         "osint_data": [],
-        "connections": [
-          {
-            "person_id": 3,
-            "type": "friend",
-            "note": "Host in Rivendell"
-          },
-          {
-            "person_id": 8,
-            "type": "family",
-            "note": "Foster father"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -153,16 +180,8 @@
             "value": "https://prancing-pony.example"
           }
         ],
-        "connections": [
-          {
-            "person_id": 7,
-            "type": "friend"
-          },
-          {
-            "person_id": 19,
-            "type": "enemy"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -223,18 +242,8 @@
             "verified": false
           }
         ],
-        "connections": [
-          {
-            "person_id": 5,
-            "type": "associate",
-            "note": "Passed information to the Black Riders"
-          },
-          {
-            "person_id": 14,
-            "type": "associate",
-            "note": "Later one of Sharkey’s men in the Shire"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -276,18 +285,8 @@
             "notes": "Bag End deed"
           }
         ],
-        "connections": [
-          {
-            "person_id": 14,
-            "type": "associate",
-            "note": "Financed and supplied by Isengard"
-          },
-          {
-            "person_id": 1,
-            "type": "family",
-            "note": "Cousin; bought Bag End"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -318,13 +317,8 @@
           }
         ],
         "osint_data": [],
-        "connections": [
-          {
-            "person_id": 16,
-            "type": "family",
-            "note": "Niece"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -363,7 +357,8 @@
           }
         ],
         "osint_data": [],
-        "connections": [],
+        "deceased": true,
+        "date_of_death": "2026-03-15",
         "custom_fields": {}
       },
       {
@@ -443,18 +438,8 @@
             "verified": false
           }
         ],
-        "connections": [
-          {
-            "person_id": 14,
-            "type": "employer",
-            "note": "Informant at Edoras"
-          },
-          {
-            "person_id": 16,
-            "type": "associate",
-            "note": "Chief counsellor"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -510,13 +495,8 @@
             "notes": "Palantír relay (test range)"
           }
         ],
-        "connections": [
-          {
-            "person_id": 5,
-            "type": "associate",
-            "note": "Communicated by palantír"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -554,14 +534,19 @@
             "longitude": 174.9406
           }
         ],
-        "osint_data": [],
-        "connections": [
+        "osint_data": [
           {
-            "person_id": 1,
-            "type": "family",
-            "note": "Cousin"
+            "type": "Social Media",
+            "value": "https://www.reddit.com/user/peregrin_took_of_tuckborough"
+          },
+          {
+            "type": "Username",
+            "value": "mastodon: pippin@tuckborough.example",
+            "notes": "Breakfast reviews"
           }
         ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -599,19 +584,15 @@
             "longitude": 168.1709
           }
         ],
-        "osint_data": [],
-        "connections": [
+        "osint_data": [
           {
-            "person_id": 13,
-            "type": "family",
-            "note": "Cousins"
-          },
-          {
-            "person_id": 1,
-            "type": "family",
-            "note": "Cousin"
+            "type": "Social Media",
+            "value": "https://x.com/meriadoc_brandybuck",
+            "notes": "Posts about pipe-weed"
           }
         ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -649,17 +630,8 @@
           }
         ],
         "osint_data": [],
-        "connections": [
-          {
-            "person_id": 6,
-            "type": "family",
-            "note": "Brothers"
-          },
-          {
-            "person_id": 8,
-            "type": "associate"
-          }
-        ],
+        "deceased": true,
+        "date_of_death": "2026-02-26",
         "custom_fields": {}
       },
       {
@@ -698,7 +670,8 @@
           }
         ],
         "osint_data": [],
-        "connections": [],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -726,13 +699,8 @@
           }
         ],
         "osint_data": [],
-        "connections": [
-          {
-            "person_id": 10,
-            "type": "friend",
-            "note": "Started as a rivalry"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -783,21 +751,8 @@
             "value": "dunadan@middle-earth.example"
           }
         ],
-        "connections": [
-          {
-            "person_id": 1,
-            "type": "friend",
-            "note": "Guide from Bree"
-          },
-          {
-            "person_id": 7,
-            "type": "associate"
-          },
-          {
-            "person_id": 6,
-            "type": "associate"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -850,22 +805,8 @@
             "value": "+1 555 0107"
           }
         ],
-        "connections": [
-          {
-            "person_id": 1,
-            "type": "friend",
-            "note": "Sent him on the journey"
-          },
-          {
-            "person_id": 3,
-            "type": "friend"
-          },
-          {
-            "person_id": 14,
-            "type": "enemy",
-            "note": "Held prisoner on Orthanc"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -904,7 +845,8 @@
           }
         ],
         "osint_data": [],
-        "connections": [],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -937,13 +879,8 @@
           }
         ],
         "osint_data": [],
-        "connections": [
-          {
-            "person_id": 4,
-            "type": "associate",
-            "note": "Held and questioned in Mordor, then released"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -1024,18 +961,8 @@
             "verified": false
           }
         ],
-        "connections": [
-          {
-            "person_id": 3,
-            "type": "enemy",
-            "note": "Lost the Ring to Bilbo in the Misty Mountains"
-          },
-          {
-            "person_id": 1,
-            "type": "suspect",
-            "note": "Guide into Mordor; tracked the Ring-bearer from Moria"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -1085,13 +1012,8 @@
             "notes": "Memoir draft"
           }
         ],
-        "connections": [
-          {
-            "person_id": 1,
-            "type": "family",
-            "note": "Cousin and adoptive heir"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -1140,13 +1062,8 @@
             "value": "https://bagshot-row-gardens.example"
           }
         ],
-        "connections": [
-          {
-            "person_id": 1,
-            "type": "employer",
-            "note": "Gardener at Bag End"
-          }
-        ],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       },
       {
@@ -1202,7 +1119,8 @@
             "notes": "Used at the Prancing Pony"
           }
         ],
-        "connections": [],
+        "deceased": false,
+        "date_of_death": null,
         "custom_fields": {}
       }
     ],
@@ -1210,6 +1128,10 @@
       {
         "id": 1,
         "name": "Isengard Industries",
+        "trade_names": [
+          "White Hand Works",
+          "Orthanc Supplies"
+        ],
         "type": "Corporation",
         "industry": "Manufacturing",
         "address": "Tower of Orthanc, Ring of Isengard",
@@ -1319,6 +1241,646 @@
         "longitude": 175.6837,
         "status": "active",
         "notes": "Inn at Bywater. Regulars talk too much."
+      },
+      {
+        "id": 5,
+        "name": "Shirriffs of the Shire",
+        "type": "Government",
+        "industry": "Other",
+        "address": "Great Smials",
+        "city": "Tuckborough",
+        "country": "The Shire",
+        "latitude": -37.8749,
+        "longitude": 175.6862,
+        "no_owner": true,
+        "status": "active",
+        "notes": "The Shire’s watch. Taken over by the Chief’s men in 2026.",
+        "employees": [
+          {
+            "name": "Robin Smallburrow",
+            "person_id": null,
+            "role": "Shirriff"
+          }
+        ]
+      }
+    ],
+    "onlineAccounts": [
+      {
+        "id": 1,
+        "url": "https://x.com/frodo_baggins_1976",
+        "person_id": 1,
+        "status": "active",
+        "display_name": "Frodo B.",
+        "created_on": "2019-09",
+        "last_seen": "2025-09-23",
+        "confidence": 90,
+        "verification": "confirmed",
+        "previous_usernames": [
+          {
+            "username": "mr_underhill_of_bree",
+            "until": "2025-09-29"
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Samwise Gamgee",
+            "date": "2026-03",
+            "note": "Showed us the profile",
+            "contradicts": false
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "platform": "mastodon",
+        "username": "frodo.baggins@shire.example",
+        "person_id": 1,
+        "status": "private",
+        "linked_email": "frodo.baggins@middle-earth.example"
+      },
+      {
+        "id": 3,
+        "platform": "bluesky",
+        "username": "frodo-baggins.shire.example",
+        "person_id": 1,
+        "status": "deleted",
+        "last_seen": "2025-09-22",
+        "notes": "Gone the day after the party."
+      },
+      {
+        "id": 4,
+        "url": "https://www.tiktok.com/@samwise.gamgee.potatoes.1988",
+        "person_id": 2,
+        "status": "active",
+        "display_name": "Boil ’em, mash ’em",
+        "notes": "Cooking and gardening."
+      },
+      {
+        "id": 5,
+        "platform": "mastodon",
+        "username": "bilbo@rivendell.example",
+        "person_id": 3,
+        "status": "active",
+        "display_name": "There and Back Again",
+        "first_seen": "2025-10"
+      },
+      {
+        "id": 6,
+        "url": "https://www.reddit.com/user/my_precious_fish_only",
+        "person_id": 4,
+        "status": "suspended",
+        "display_name": "Sméagol",
+        "notes": "Argues with himself in the comments."
+      },
+      {
+        "id": 7,
+        "url": "https://greyhame.example/@gandalf",
+        "platform": "mastodon",
+        "person_id": 7,
+        "status": "active",
+        "display_name": "Never late"
+      },
+      {
+        "id": 8,
+        "url": "https://x.com/strider_of_the_north",
+        "person_id": 8,
+        "status": "active",
+        "last_seen": "2026-03"
+      },
+      {
+        "id": 9,
+        "platform": "mastodon",
+        "username": "saruman.white@isengard.example",
+        "person_id": 14,
+        "status": "active",
+        "display_name": "Saruman of Many Colours",
+        "linked_email": "saruman.white@middle-earth.example"
+      },
+      {
+        "id": 10,
+        "platform": "palantir.example",
+        "username": "orthanc",
+        "person_id": 14,
+        "notes": "Shared line to Barad-dûr."
+      },
+      {
+        "id": 11,
+        "platform": "palantir.example",
+        "username": "orthanc",
+        "person_id": 5,
+        "evidence": [
+          {
+            "source": "Palantír of Orthanc",
+            "date": "2026-03-05",
+            "note": "The Eye answered",
+            "contradicts": false
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "url": "https://x.com/lotho_the_chief_1982",
+        "person_id": 18,
+        "status": "active",
+        "display_name": "The Chief"
+      },
+      {
+        "id": 13,
+        "platform": "mastodon",
+        "username": "office@isengard.example",
+        "business_id": 1,
+        "status": "active",
+        "display_name": "Isengard Industries"
+      },
+      {
+        "id": 14,
+        "platform": "mastodon",
+        "username": "landlord@prancing-pony.example",
+        "business_id": 3,
+        "status": "active",
+        "linked_phone": "+1 555 0120"
+      },
+      {
+        "id": 15,
+        "url": "https://www.snapchat.com/add/frodobaggins1976",
+        "status": "unknown",
+        "first_seen": "2025-09-29",
+        "evidence": [
+          {
+            "source": "Barliman Butterbur",
+            "date": "2025-10-01",
+            "note": "On a phone left at the inn",
+            "contradicts": false
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "platform": "bree-market.example",
+        "username": "pony_dealer",
+        "status": "active",
+        "linked_phone": "+1 555 0119",
+        "display_name": "Cheap ponies"
+      },
+      {
+        "id": 17,
+        "platform": "shire-forum.example",
+        "username": "sharkey",
+        "status": "active",
+        "first_seen": "2026-10"
+      },
+      {
+        "id": 18,
+        "url": "https://lugburz.example/u/7",
+        "display_name": "Lidless Eye",
+        "status": "unknown",
+        "notes": "Never logs off."
+      }
+    ],
+    "relationships": [
+      {
+        "id": 1,
+        "source_type": "person",
+        "source_id": 1,
+        "target_type": "person",
+        "target_id": 3,
+        "relationship_type": "guardian",
+        "note": "Bilbo took him in and made him his heir"
+      },
+      {
+        "id": 2,
+        "source_type": "person",
+        "source_id": 2,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "employer",
+        "note": "Gardener at Bag End"
+      },
+      {
+        "id": 3,
+        "source_type": "person",
+        "source_id": 4,
+        "target_type": "person",
+        "target_id": 3,
+        "relationship_type": "enemy",
+        "note": "Lost the Ring to Bilbo in the Misty Mountains"
+      },
+      {
+        "id": 4,
+        "source_type": "person",
+        "source_id": 4,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "suspect",
+        "note": "Guide into Mordor; tracked the Ring-bearer from Moria"
+      },
+      {
+        "id": 5,
+        "source_type": "person",
+        "source_id": 5,
+        "target_type": "person",
+        "target_id": 4,
+        "relationship_type": "associate",
+        "note": "Held and questioned in Mordor, then released"
+      },
+      {
+        "id": 6,
+        "source_type": "person",
+        "source_id": 7,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "friend",
+        "note": "Sent him on the journey"
+      },
+      {
+        "id": 7,
+        "source_type": "person",
+        "source_id": 7,
+        "target_type": "person",
+        "target_id": 3,
+        "relationship_type": "friend"
+      },
+      {
+        "id": 8,
+        "source_type": "person",
+        "source_id": 7,
+        "target_type": "person",
+        "target_id": 14,
+        "relationship_type": "enemy",
+        "note": "Held prisoner on Orthanc"
+      },
+      {
+        "id": 9,
+        "source_type": "person",
+        "source_id": 8,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "friend",
+        "note": "Guide from Bree"
+      },
+      {
+        "id": 10,
+        "source_type": "person",
+        "source_id": 8,
+        "target_type": "person",
+        "target_id": 7,
+        "relationship_type": "associate"
+      },
+      {
+        "id": 11,
+        "source_type": "person",
+        "source_id": 9,
+        "target_type": "person",
+        "target_id": 10,
+        "relationship_type": "friend",
+        "note": "Started as a rivalry"
+      },
+      {
+        "id": 12,
+        "source_type": "person",
+        "source_id": 11,
+        "target_type": "person",
+        "target_id": 6,
+        "relationship_type": "sibling",
+        "note": "Brothers"
+      },
+      {
+        "id": 13,
+        "source_type": "person",
+        "source_id": 11,
+        "target_type": "person",
+        "target_id": 8,
+        "relationship_type": "associate"
+      },
+      {
+        "id": 14,
+        "source_type": "person",
+        "source_id": 12,
+        "target_type": "person",
+        "target_id": 13,
+        "relationship_type": "family",
+        "note": "Cousins"
+      },
+      {
+        "id": 15,
+        "source_type": "person",
+        "source_id": 12,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "family",
+        "note": "Cousin"
+      },
+      {
+        "id": 16,
+        "source_type": "person",
+        "source_id": 13,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "family",
+        "note": "Cousin"
+      },
+      {
+        "id": 17,
+        "source_type": "person",
+        "source_id": 14,
+        "target_type": "person",
+        "target_id": 5,
+        "relationship_type": "associate",
+        "note": "Communicated by palantír",
+        "confidence": 95,
+        "verification": "confirmed",
+        "valid_from": "2018",
+        "valid_to": "2026-03",
+        "evidence": [
+          {
+            "source": "Gandalf",
+            "date": "2025-10-25",
+            "note": "Told the Council of Elrond what he saw at Orthanc",
+            "contradicts": false
+          },
+          {
+            "source": "Palantír of Orthanc",
+            "date": "2026-03-05",
+            "note": "Pippin looked into it and was seen",
+            "contradicts": false
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "source_type": "person",
+        "source_id": 15,
+        "target_type": "person",
+        "target_id": 14,
+        "relationship_type": "employer",
+        "note": "Informant at Edoras",
+        "confidence": 90,
+        "verification": "confirmed",
+        "valid_from": "2024",
+        "valid_to": "2026-03-02",
+        "evidence": [
+          {
+            "source": "Edoras Court Rolls",
+            "date": "2026-10-30",
+            "note": "Payments from Isengard",
+            "contradicts": false
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "source_type": "person",
+        "source_id": 15,
+        "target_type": "person",
+        "target_id": 16,
+        "relationship_type": "associate",
+        "note": "Chief counsellor"
+      },
+      {
+        "id": 20,
+        "source_type": "person",
+        "source_id": 17,
+        "target_type": "person",
+        "target_id": 16,
+        "relationship_type": "guardian",
+        "note": "Uncle; raised her at Edoras"
+      },
+      {
+        "id": 21,
+        "source_type": "person",
+        "source_id": 17,
+        "target_type": "person",
+        "target_id": 6,
+        "relationship_type": "partner",
+        "note": "Met in the Houses of Healing",
+        "valid_from": "2026-03"
+      },
+      {
+        "id": 22,
+        "source_type": "person",
+        "source_id": 18,
+        "target_type": "person",
+        "target_id": 14,
+        "relationship_type": "associate",
+        "note": "Financed and supplied by Isengard",
+        "confidence": 60,
+        "verification": "disputed",
+        "evidence": [
+          {
+            "source": "Barrels of pipe-weed at Isengard",
+            "date": "2026-03-05",
+            "note": "Longbottom Leaf, found by Merry and Pippin",
+            "contradicts": false
+          },
+          {
+            "source": "Lotho Sackville-Baggins",
+            "date": "2026-09",
+            "note": "Says he never met anyone from Isengard",
+            "contradicts": true
+          }
+        ]
+      },
+      {
+        "id": 23,
+        "source_type": "person",
+        "source_id": 18,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "family",
+        "note": "Cousin; bought Bag End"
+      },
+      {
+        "id": 24,
+        "source_type": "person",
+        "source_id": 19,
+        "target_type": "person",
+        "target_id": 5,
+        "relationship_type": "associate",
+        "note": "Passed information to the Black Riders",
+        "confidence": 40,
+        "verification": "unverified",
+        "evidence": [
+          {
+            "source": "Barliman Butterbur",
+            "date": "2025-09-30",
+            "note": "Saw him talking to a stranger in black",
+            "contradicts": false
+          }
+        ]
+      },
+      {
+        "id": 25,
+        "source_type": "person",
+        "source_id": 19,
+        "target_type": "person",
+        "target_id": 14,
+        "relationship_type": "associate",
+        "note": "Later one of Sharkey’s men in the Shire"
+      },
+      {
+        "id": 26,
+        "source_type": "person",
+        "source_id": 20,
+        "target_type": "person",
+        "target_id": 7,
+        "relationship_type": "friend"
+      },
+      {
+        "id": 27,
+        "source_type": "person",
+        "source_id": 20,
+        "target_type": "person",
+        "target_id": 19,
+        "relationship_type": "enemy"
+      },
+      {
+        "id": 28,
+        "source_type": "person",
+        "source_id": 20,
+        "target_type": "person",
+        "target_id": 8,
+        "relationship_type": "suspect",
+        "note": "Took Strider for a spy",
+        "confidence": 0,
+        "verification": "refuted",
+        "evidence": [
+          {
+            "source": "Gandalf’s letter",
+            "date": "2025-09-29",
+            "note": "Vouches for him: his real name is Aragorn",
+            "contradicts": true
+          }
+        ]
+      },
+      {
+        "id": 29,
+        "source_type": "person",
+        "source_id": 21,
+        "target_type": "person",
+        "target_id": 3,
+        "relationship_type": "friend",
+        "note": "Host in Rivendell"
+      },
+      {
+        "id": 30,
+        "source_type": "person",
+        "source_id": 8,
+        "target_type": "person",
+        "target_id": 21,
+        "relationship_type": "guardian",
+        "note": "Foster father in Rivendell"
+      },
+      {
+        "id": 31,
+        "source_type": "person",
+        "source_id": 23,
+        "target_type": "person",
+        "target_id": 21,
+        "relationship_type": "parent"
+      },
+      {
+        "id": 32,
+        "source_type": "person",
+        "source_id": 8,
+        "target_type": "person",
+        "target_id": 23,
+        "relationship_type": "spouse",
+        "note": "Married at Minas Tirith",
+        "valid_from": "2026-07-01"
+      },
+      {
+        "id": 33,
+        "source_type": "person",
+        "source_id": 22,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "associate",
+        "note": "Gave him the phial"
+      },
+      {
+        "id": 34,
+        "source_type": "person",
+        "source_id": 8,
+        "target_type": "person",
+        "target_id": 6,
+        "relationship_type": "associate"
+      },
+      {
+        "id": 35,
+        "source_type": "business",
+        "source_id": 1,
+        "target_type": "person",
+        "target_id": 14,
+        "relationship_type": "owner"
+      },
+      {
+        "id": 36,
+        "source_type": "business",
+        "source_id": 1,
+        "target_type": "person",
+        "target_id": 15,
+        "relationship_type": "employee",
+        "note": "Agent at Edoras"
+      },
+      {
+        "id": 37,
+        "source_type": "business",
+        "source_id": 1,
+        "target_type": "person",
+        "target_id": 14,
+        "relationship_type": "board_member",
+        "note": "Founder"
+      },
+      {
+        "id": 38,
+        "source_type": "business",
+        "source_id": 2,
+        "target_type": "person",
+        "target_id": 18,
+        "relationship_type": "owner"
+      },
+      {
+        "id": 39,
+        "source_type": "business",
+        "source_id": 2,
+        "target_type": "person",
+        "target_id": 18,
+        "relationship_type": "board_member",
+        "note": "The Chief"
+      },
+      {
+        "id": 40,
+        "source_type": "business",
+        "source_id": 2,
+        "target_type": "person",
+        "target_id": 19,
+        "relationship_type": "employee",
+        "note": "Gatekeeper"
+      },
+      {
+        "id": 41,
+        "source_type": "business",
+        "source_id": 1,
+        "target_type": "business",
+        "target_id": 2,
+        "relationship_type": "owner"
+      },
+      {
+        "id": 42,
+        "source_type": "business",
+        "source_id": 3,
+        "target_type": "person",
+        "target_id": 20,
+        "relationship_type": "owner"
+      },
+      {
+        "id": 43,
+        "source_type": "business",
+        "source_id": 3,
+        "target_type": "person",
+        "target_id": 20,
+        "relationship_type": "board_member",
+        "note": "Landlord"
       }
     ],
     "properties": [
@@ -2046,6 +2608,24 @@
           "PAYMENTS_FROM": "Isengard",
           "BANISHED": "3019-03-02"
         }
+      },
+      {
+        "id": 5,
+        "person_id": 19,
+        "record_source": "Bree Gatekeepers Forum",
+        "occurrences": 1,
+        "tool_name": "Leak index (demo)",
+        "integration_id": "demo-leak-index",
+        "operation": "by-name",
+        "retrieved_at": "2026-10-30T09:15:00.000Z",
+        "query": "Bill Ferny",
+        "data": {
+          "EMAIL": "bill.ferny@middle-earth.example",
+          "LOGIN": "ferny",
+          "PASSWORD": "South-Gate-1418",
+          "LINE": "bill.ferny@middle-earth.example:South-Gate-1418",
+          "LEAKED": "2025-10"
+        }
       }
     ],
     "todos": [
@@ -2068,6 +2648,10 @@
       {
         "text": "Check who has used the Orthanc-Guest network",
         "status": "on_hold"
+      },
+      {
+        "text": "Review the suggestions under Online Accounts: who is Sharkey?",
+        "status": "open"
       }
     ]
   }

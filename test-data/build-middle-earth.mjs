@@ -1,16 +1,21 @@
 // Builds middle-earth.json, GHOST's standard test data set: a Lord of the
-// Rings themed investigation with 22 people, their relationships, places,
-// travel, businesses, properties, assets, transactions, wireless networks,
-// OSINT data, saved integration records and to-dos.
+// Rings themed investigation with 23 people, their relationships and online
+// accounts, places, travel, businesses, properties, assets, transactions,
+// wireless networks, OSINT data, saved integration records and to-dos.
+// middle-earth-leaks.json is the same with leaked credentials, sealed with the
+// passphrase below.
 //
 //   node test-data/build-middle-earth.mjs
 //
 // Import it in GHOST under Settings → Import / Export, into an empty project.
 // Coordinates are New Zealand filming locations, so the map shows real
 // places. Phone numbers use the reserved 555-01xx range and addresses the
-// reserved .example domain; nothing here belongs to a real person.
+// reserved .example domain; nothing here belongs to a real person. Handles on
+// real platforms are longer than the platform allows, so nobody can have them.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { avatarFor } from './avatars.mjs';
 
@@ -76,11 +81,17 @@ const peopleRows = [
   [20, 'Barliman', null, 'Butterbur', [], 58, 'Witness', 'Open', 4, 'Landlord of the Prancing Pony. Forgot to send Gandalf’s letter.'],
   [21, 'Elrond', null, null, ['Lord of Rivendell', 'Half-elven'], null, 'Other', 'Open', null, 'Hosted the Council at Rivendell. No case assigned.'],
   [22, 'Galadriel', null, null, ['Lady of Lórien', 'Lady of the Golden Wood'], null, 'Other', 'Open', null, 'Received the Fellowship in Lothlórien. No case assigned.'],
+  [23, 'Arwen', null, null, ['Undómiel', 'Evenstar'], null, 'Witness', 'Open', 3, 'Daughter of Elrond; married Aragorn at Minas Tirith.'],
 ];
 
-// Ties: [from, to, type, note]. Stored on the first person.
+// Who died, and when if known.
+const deaths = { 11: '2026-02-26', 16: '2026-03-15' };
+
+// Ties: [from, to, type, note, details]. The type says what the second person
+// is to the first: [2, 1, 'employer'] makes Frodo Sam's employer.
+const found = (source, date, note, contradicts = false) => ({ source, date, note, contradicts });
 const ties = [
-  [3, 1, 'family', 'Cousin and adoptive heir'],
+  [1, 3, 'guardian', 'Bilbo took him in and made him his heir'],
   [2, 1, 'employer', 'Gardener at Bag End'],
   [4, 3, 'enemy', 'Lost the Ring to Bilbo in the Misty Mountains'],
   [4, 1, 'suspect', 'Guide into Mordor; tracked the Ring-bearer from Moria'],
@@ -91,23 +102,31 @@ const ties = [
   [8, 1, 'friend', 'Guide from Bree'],
   [8, 7, 'associate'],
   [9, 10, 'friend', 'Started as a rivalry'],
-  [11, 6, 'family', 'Brothers'],
+  [11, 6, 'sibling', 'Brothers'],
   [11, 8, 'associate'],
   [12, 13, 'family', 'Cousins'],
   [12, 1, 'family', 'Cousin'],
   [13, 1, 'family', 'Cousin'],
-  [14, 5, 'associate', 'Communicated by palantír'],
-  [15, 14, 'employer', 'Informant at Edoras'],
+  [14, 5, 'associate', 'Communicated by palantír', { confidence: 95, verification: 'confirmed', valid_from: '2018', valid_to: '2026-03',
+    evidence: [found('Gandalf', '2025-10-25', 'Told the Council of Elrond what he saw at Orthanc'), found('Palantír of Orthanc', '2026-03-05', 'Pippin looked into it and was seen')] }],
+  [15, 14, 'employer', 'Informant at Edoras', { confidence: 90, verification: 'confirmed', valid_from: '2024', valid_to: '2026-03-02',
+    evidence: [found('Edoras Court Rolls', '2026-10-30', 'Payments from Isengard')] }],
   [15, 16, 'associate', 'Chief counsellor'],
-  [17, 16, 'family', 'Niece'],
-  [18, 14, 'associate', 'Financed and supplied by Isengard'],
+  [17, 16, 'guardian', 'Uncle; raised her at Edoras'],
+  [17, 6, 'partner', 'Met in the Houses of Healing', { valid_from: '2026-03' }],
+  [18, 14, 'associate', 'Financed and supplied by Isengard', { confidence: 60, verification: 'disputed',
+    evidence: [found('Barrels of pipe-weed at Isengard', '2026-03-05', 'Longbottom Leaf, found by Merry and Pippin'), found('Lotho Sackville-Baggins', '2026-09', 'Says he never met anyone from Isengard', true)] }],
   [18, 1, 'family', 'Cousin; bought Bag End'],
-  [19, 5, 'associate', 'Passed information to the Black Riders'],
+  [19, 5, 'associate', 'Passed information to the Black Riders', { confidence: 40, verification: 'unverified',
+    evidence: [found('Barliman Butterbur', '2025-09-30', 'Saw him talking to a stranger in black')] }],
   [19, 14, 'associate', 'Later one of Sharkey’s men in the Shire'],
   [20, 7, 'friend'],
   [20, 19, 'enemy'],
+  [20, 8, 'suspect', 'Took Strider for a spy', { confidence: 0, verification: 'refuted', evidence: [found('Gandalf’s letter', '2025-09-29', 'Vouches for him: his real name is Aragorn', true)] }],
   [21, 3, 'friend', 'Host in Rivendell'],
-  [21, 8, 'family', 'Foster father'],
+  [8, 21, 'guardian', 'Foster father in Rivendell'],
+  [23, 21, 'parent'],
+  [8, 23, 'spouse', 'Married at Minas Tirith', { valid_from: '2026-07-01' }],
   [22, 1, 'associate', 'Gave him the phial'],
   [8, 6, 'associate'],
 ];
@@ -135,6 +154,7 @@ const locations = {
   20: [loc('bree', 'work'), loc('bree', 'primary_residence')],
   21: [loc('rivendell', 'primary_residence')],
   22: [loc('lorien', 'primary_residence')],
+  23: [loc('rivendell', 'other', 'Her father’s house'), loc('minasTirith', 'primary_residence')],
 };
 
 const ex = (s) => `${s}@middle-earth.example`;
@@ -149,6 +169,9 @@ const osint = {
   4: [{ type: 'Other', value: 'Fish, raw', notes: 'Diet; useful for tracking near rivers' }],
   7: [{ type: 'Email', value: ex('mithrandir') }, { type: 'Phone', value: '+1 555 0107' }],
   8: [{ type: 'Username', value: 'strider', notes: 'Ranger name' }, { type: 'Email', value: ex('dunadan') }],
+  // Profiles still kept the old way: GHOST offers to move them to accounts.
+  12: [{ type: 'Social Media', value: 'https://x.com/meriadoc_brandybuck', notes: 'Posts about pipe-weed' }],
+  13: [{ type: 'Social Media', value: 'https://www.reddit.com/user/peregrin_took_of_tuckborough' }, { type: 'Username', value: 'mastodon: pippin@tuckborough.example', notes: 'Breakfast reviews' }],
   14: [
     { type: 'Email', value: ex('saruman.white') },
     { type: 'Website', value: 'https://isengard-industries.example' },
@@ -172,6 +195,9 @@ const osintRecords = [
     data: { FULL_NAME: 'Bill Ferny', PHONE: '+1 555 0119', ADDRESS: { street: 'Bree-hill', town: 'Bree' }, OCCUPATION: null, SOLD: { item: 'pony', price: 12, currency: 'silver pennies', buyer: 'Barliman Butterbur' } } },
   { id: 4, person_id: 15, record_source: 'Edoras Court Rolls', occurrences: 1, ...leakSource, query: 'Gríma',
     data: { FULL_NAME: 'Gríma son of Gálmód', ROLE: 'Counsellor', EMAIL: ex('grima'), PAYMENTS_FROM: 'Isengard', BANISHED: '3019-03-02' } },
+  // Has a password, in two places: move it to the leaked credentials.
+  { id: 5, person_id: 19, record_source: 'Bree Gatekeepers Forum', occurrences: 1, ...leakSource, query: 'Bill Ferny',
+    data: { EMAIL: ex('bill.ferny'), LOGIN: 'ferny', PASSWORD: 'South-Gate-1418', LINE: `${ex('bill.ferny')}:South-Gate-1418`, LEAKED: '2025-10' } },
 ];
 const fromRecord = (recordId, recordPath) => {
   const r = osintRecords.find((x) => x.id === recordId);
@@ -197,13 +223,14 @@ const people = peopleRows.map(([id, first, patronymic, last, aliases, age, categ
   profile_picture_url: avatarFor(id),
   locations: locations[id] || [],
   osint_data: osint[id] || [],
-  connections: ties.filter(([a]) => a === id).map(([, b, type, note]) => ({ person_id: b, type, ...(note ? { note } : {}) })),
+  deceased: id in deaths,
+  date_of_death: deaths[id] || null,
   custom_fields: {},
 }));
 
 // ── Businesses (with an ownership chain: Isengard owns the Shire holding) ────
 const businesses = [
-  { id: 1, name: 'Isengard Industries', type: 'Corporation', industry: 'Manufacturing', ...addr(P.isengard), website: 'https://isengard-industries.example', email: ex('orders'),
+  { id: 1, name: 'Isengard Industries', trade_names: ['White Hand Works', 'Orthanc Supplies'], type: 'Corporation', industry: 'Manufacturing', ...addr(P.isengard), website: 'https://isengard-industries.example', email: ex('orders'),
     owner_person_id: 14, status: 'active', notes: 'Furnaces fed from Fangorn. Arms for the Uruk-hai.',
     employees: [
       { name: 'Gríma Wormtongue', person_id: 15, role: 'Agent at Edoras', is_decision_maker: false },
@@ -216,8 +243,69 @@ const businesses = [
   { id: 3, name: 'The Prancing Pony', type: 'Sole Proprietorship', industry: 'Other', ...addr(P.bree), phone: '+1 555 0120', website: 'https://prancing-pony.example', owner_person_id: 20, status: 'active',
     notes: 'Inn at Bree.', employees: [{ name: 'Barliman Butterbur', person_id: 20, role: 'Landlord', is_decision_maker: true }, { name: 'Nob', person_id: null, role: 'Hobbit servant' }, { name: 'Bob', person_id: null, role: 'Stable hand' }] },
   { id: 4, name: 'The Green Dragon', type: 'Partnership', industry: 'Other', ...addr(P.bywater), status: 'active', notes: 'Inn at Bywater. Regulars talk too much.' },
+  { id: 5, name: 'Shirriffs of the Shire', type: 'Government', industry: 'Other', ...addr(P.tuckborough), no_owner: true, status: 'active', notes: 'The Shire’s watch. Taken over by the Chief’s men in 2026.',
+    employees: [{ name: 'Robin Smallburrow', person_id: null, role: 'Shirriff' }] },
 ];
 function addr(p) { return { address: p.address, city: p.city, country: p.country, latitude: p.latitude, longitude: p.longitude }; }
+
+// Every link: the ties above, then owners and employees of the businesses.
+const links = [
+  ...ties.map(([a, b, type, note, details]) => ['person', a, 'person', b, type, note, details]),
+  ...businesses.flatMap((b) => [
+    ...(b.owner_person_id ? [['business', b.id, 'person', b.owner_person_id, 'owner']] : []),
+    ...(b.employees || []).filter((e) => e.person_id).map((e) => ['business', b.id, 'person', e.person_id, e.is_decision_maker ? 'board_member' : 'employee', e.role]),
+    // The one type that runs from the owner to what it owns.
+    ...(b.owner_business_id ? [['business', b.owner_business_id, 'business', b.id, 'owner']] : []),
+  ]),
+];
+const relationships = links.map(([source_type, source_id, target_type, target_id, relationship_type, note, details], i) => ({
+  id: i + 1, source_type, source_id, target_type, target_id, relationship_type, ...(note ? { note } : {}), ...details,
+}));
+
+// ── Online accounts ─────────────────────────────────────────────────────────
+const seen = (source, date, note) => ({ evidence: [found(source, date, note)] });
+const onlineAccounts = [
+  // Frodo: one stem, his birth year, different separators.
+  { url: 'https://x.com/frodo_baggins_1976', person_id: 1, status: 'active', display_name: 'Frodo B.', created_on: '2019-09', last_seen: '2025-09-23', confidence: 90, verification: 'confirmed',
+    previous_usernames: [{ username: 'mr_underhill_of_bree', until: '2025-09-29' }], ...seen('Samwise Gamgee', '2026-03', 'Showed us the profile') },
+  { platform: 'mastodon', username: 'frodo.baggins@shire.example', person_id: 1, status: 'private', linked_email: ex('frodo.baggins') },
+  { platform: 'bluesky', username: 'frodo-baggins.shire.example', person_id: 1, status: 'deleted', last_seen: '2025-09-22', notes: 'Gone the day after the party.' },
+  { url: 'https://www.tiktok.com/@samwise.gamgee.potatoes.1988', person_id: 2, status: 'active', display_name: 'Boil ’em, mash ’em', notes: 'Cooking and gardening.' },
+  { platform: 'mastodon', username: 'bilbo@rivendell.example', person_id: 3, status: 'active', display_name: 'There and Back Again', first_seen: '2025-10' },
+  { url: 'https://www.reddit.com/user/my_precious_fish_only', person_id: 4, status: 'suspended', display_name: 'Sméagol', notes: 'Argues with himself in the comments.' },
+  { url: 'https://greyhame.example/@gandalf', platform: 'mastodon', person_id: 7, status: 'active', display_name: 'Never late' },
+  { url: 'https://x.com/strider_of_the_north', person_id: 8, status: 'active', last_seen: '2026-03' },
+  { platform: 'mastodon', username: 'saruman.white@isengard.example', person_id: 14, status: 'active', display_name: 'Saruman of Many Colours', linked_email: ex('saruman.white') },
+  // The same account under two people: linked in the graph.
+  { platform: 'palantir.example', username: 'orthanc', person_id: 14, notes: 'Shared line to Barad-dûr.' },
+  { platform: 'palantir.example', username: 'orthanc', person_id: 5, ...seen('Palantír of Orthanc', '2026-03-05', 'The Eye answered') },
+  { url: 'https://x.com/lotho_the_chief_1982', person_id: 18, status: 'active', display_name: 'The Chief' },
+  { platform: 'mastodon', username: 'office@isengard.example', business_id: 1, status: 'active', display_name: 'Isengard Industries' },
+  { platform: 'mastodon', username: 'landlord@prancing-pony.example', business_id: 3, status: 'active', linked_phone: '+1 555 0120' },
+  // Nobody's yet. The first three lead to suggestions: Frodo by username,
+  // Bill Ferny by phone number, Saruman by alias.
+  { url: 'https://www.snapchat.com/add/frodobaggins1976', status: 'unknown', first_seen: '2025-09-29', ...seen('Barliman Butterbur', '2025-10-01', 'On a phone left at the inn') },
+  { platform: 'bree-market.example', username: 'pony_dealer', status: 'active', linked_phone: '+1 555 0119', display_name: 'Cheap ponies' },
+  { platform: 'shire-forum.example', username: 'sharkey', status: 'active', first_seen: '2026-10' },
+  { url: 'https://lugburz.example/u/7', display_name: 'Lidless Eye', status: 'unknown', notes: 'Never logs off.' },
+].map((a, i) => ({ id: i + 1, ...a }));
+
+// ── Leaked credentials (only in middle-earth-leaks.json) ────────────────────
+const LEAKS_PASSPHRASE = 'speak friend and enter';
+const accountId = (username) => onlineAccounts.find((a) => a.username === username).id;
+const leaks = [
+  { person_id: 1, login: ex('frodo.baggins'), service: 'prancing-pony.example', leak_name: 'Prancing Pony guest book', leak_date: '2025-09-29', found_in: 'Bill Ferny', found_on: '2025-10-01', kind: 'password', secret: 'Underhill!3018', verification: 'confirmed' },
+  { person_id: 1, account_id: accountId('frodo.baggins@shire.example'), login: 'frodo.baggins@shire.example', service: 'shire.example', leak_name: 'Shire census', leak_date: '2024', kind: 'password', secret: 'Underhill!3018' },
+  // One uncommon password: GHOST suggests that sharkey is Saruman.
+  { person_id: 14, account_id: accountId('saruman.white@isengard.example'), login: ex('saruman.white'), service: 'isengard-industries.example', leak_name: 'Flood of Isengard', leak_date: '2026-03-03', kind: 'password', secret: 'Many-Colours#White' },
+  { login: 'sharkey', service: 'shire-forum.example', leak_name: 'Shire forum', leak_date: '2026-11', found_in: 'Meriadoc Brandybuck', kind: 'password', secret: 'Many-Colours#White' },
+  // A common one, which says nothing about who they are.
+  { person_id: 18, login: ex('the.chief'), service: 'shire-forum.example', leak_name: 'Shire forum', leak_date: '2026-11', kind: 'password', secret: 'password123' },
+  { person_id: 20, login: ex('butterbur'), service: 'bree-market.example', leak_name: 'Bree market', leak_date: '2025', kind: 'password', secret: 'password123', notes: 'Has been told to change it.' },
+  { person_id: 15, login: ex('grima'), service: 'edoras.example', leak_name: 'Golden Hall mail server', leak_date: '2026-03-02', kind: 'hash', hash_type: 'sha1', secret: crypto.createHash('sha1').update('Shieldmaiden-of-Rohan').digest('hex') },
+  { person_id: 13, login: 'pippin@tuckborough.example', service: 'palantir.example', leak_name: 'Palantír exposure', leak_date: '2026-03-05', kind: 'none', verification: 'unverified' },
+  { business_id: 1, login: ex('orders'), service: 'uruk-supplies.example', leak_name: 'Flood of Isengard', leak_date: '2026-03-03', kind: 'password', secret: 'Fangorn-burns-3019' },
+].map((l, i) => ({ id: i + 1, ...l }));
 
 // ── Properties ──────────────────────────────────────────────────────────────
 const properties = [
@@ -294,16 +382,32 @@ const todos = [
   { text: 'Trace the funding from Isengard Industries to Sackville-Baggins Holdings', status: 'attention' },
   { text: 'Interview Barliman Butterbur about Gandalf’s letter', status: 'done' },
   { text: 'Check who has used the Orthanc-Guest network', status: 'on_hold' },
+  { text: 'Review the suggestions under Online Accounts: who is Sharkey?', status: 'open' },
 ];
 
 const out = {
-  version: '1.4',
-  exportDate: '2026-11-06T00:00:00.000Z',
+  version: '1.7',
+  exportDate: '2026-12-27T00:00:00.000Z',
   description: 'GHOST standard test data set: "Middle-earth" (Lord of the Rings theme). Fictional; coordinates are New Zealand filming locations. Import into an empty project under Settings → Import / Export.',
   // People in reverse: GHOST lists the newest first, so Frodo comes out on top.
-  data: { cases, people: [...people].reverse(), businesses, properties, assets, transactions, travelHistory, wirelessNetworks, osintRecords, todos },
+  data: { cases, people: [...people].reverse(), businesses, onlineAccounts, relationships, properties, assets, transactions, travelHistory, wirelessNetworks, osintRecords, todos },
 };
 fs.writeFileSync(path.join(HERE, 'middle-earth.json'), `${JSON.stringify(out, null, 2)}\n`);
-console.log(`middle-earth.json: ${people.length} people, ${ties.length} ties, ${businesses.length} businesses, ${properties.length} properties, `
+
+// Sealing the same data gives different bytes each time, so an unchanged block
+// is kept as it is.
+const { encryptWithPassphrase, decryptWithPassphrase } = createRequire(import.meta.url)('../backend/utils/secretBox');
+const leaksFile = path.join(HERE, 'middle-earth-leaks.json');
+const plain = JSON.stringify(leaks);
+let sealed = null;
+try {
+  const old = JSON.parse(fs.readFileSync(leaksFile, 'utf8')).leakedCredentials.sealed;
+  if (decryptWithPassphrase(LEAKS_PASSPHRASE, old) === plain) sealed = old;
+} catch { /* no file yet */ }
+sealed ||= encryptWithPassphrase(LEAKS_PASSPHRASE, plain);
+fs.writeFileSync(leaksFile, `${JSON.stringify({ ...out, leakedCredentials: { count: leaks.length, unreadable: 0, sealed } }, null, 2)}\n`);
+
+console.log(`middle-earth.json: ${people.length} people, ${relationships.length} links, ${onlineAccounts.length} online accounts, ${businesses.length} businesses, ${properties.length} properties, `
   + `${assets.length} assets, ${transactions.length} transactions, ${travelHistory.length} travel legs, ${wirelessNetworks.length} networks, `
-  + `${osintRecords.length} saved records, ${todos.length} to-dos`);
+  + `${osintRecords.length} saved records, ${todos.length} to-dos\n`
+  + `middle-earth-leaks.json: the same, and ${leaks.length} leaked credentials (passphrase: ${LEAKS_PASSPHRASE})`);
