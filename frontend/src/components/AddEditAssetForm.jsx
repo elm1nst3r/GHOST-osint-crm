@@ -87,7 +87,7 @@ const AddEditAssetForm = ({ asset, onClose }) => {
     setError('');
     const payload = {
       ...form,
-      estimated_value: form.estimated_value === '' ? null : parseFloat(form.estimated_value),
+      estimated_value: String(form.estimated_value ?? '').trim() || null,
       latitude: form.latitude === '' ? null : parseFloat(form.latitude),
       longitude: form.longitude === '' ? null : parseFloat(form.longitude),
       location_person_id: form.location_person_id || null,
@@ -123,7 +123,7 @@ const AddEditAssetForm = ({ asset, onClose }) => {
       await fetchAssets(0);
       onClose();
     } catch (err) {
-      setError(err.message || t('assetForm.errorSaveAsset'));
+      setError(err.fields?.estimated_value ? t('common.amountInvalid') : err.message || t('assetForm.errorSaveAsset'));
     } finally {
       setSaving(false);
     }
@@ -155,7 +155,7 @@ const AddEditAssetForm = ({ asset, onClose }) => {
             </div>
             <div><label className={labelClass}>{t('assetForm.identifierLabel')}</label><input className={inputClass} value={form.identifier} onChange={e => update('identifier', e.target.value)} /></div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-              <div><label className={labelClass}>{t('assetForm.estValue')}</label><input className={inputClass} value={form.estimated_value} onChange={e => update('estimated_value', e.target.value)} /></div>
+              <div><label className={labelClass}>{t('assetForm.estValue')}</label><input className={inputClass} inputMode="decimal" value={form.estimated_value} onChange={e => update('estimated_value', e.target.value)} /></div>
               <div><label className={labelClass}>{t('assetForm.currency')}</label><input className={inputClass} value={form.currency} onChange={e => update('currency', e.target.value)} placeholder={t('assetForm.currencyPlaceholder')} /></div>
             </div>
             <div className="col-span-2"><label className={labelClass}>{t('assetForm.description')}</label><textarea className={inputClass} rows={2} value={form.description} onChange={e => update('description', e.target.value)} /></div>

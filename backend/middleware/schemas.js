@@ -28,6 +28,7 @@ function validate(schema) {
 //   optStr — string | null, '' allowed
 //   optNum — number | numeric string (coerced) | '' → null | null
 //   optId  — positive integer flavour of optNum
+//   optAmount — money or coins; text stays text, so no decimal is lost
 
 const optStr = (max) => z.union([z.string().max(max), z.null()]).optional();
 
@@ -42,6 +43,17 @@ const optNum = (inner) =>
     .optional();
 
 const optId = () => optNum(z.number().int().positive());
+
+const AMOUNT = 'Enter a number like 1250 or 0.005: no thousands separators, at most 30 decimals';
+const optAmount = () =>
+  z
+    .union([
+      z.number().nonnegative().lt(1e30),
+      z.string().trim().regex(/^(?=\.?\d)\d{0,30}(\.\d{0,30})?(e-?\d)?$/i, AMOUNT),
+      z.literal('').transform(() => null),
+      z.null(),
+    ], { error: AMOUNT })
+    .optional();
 
 // Required id: same coercion as optId (numeric string, number), but rejects
 // null/''/undefined — for project_id, which is a NOT NULL FK on every
@@ -608,7 +620,7 @@ const assetBaseFields = {
     .optional()
     .default('with_holder'),
   status: optStr(100),
-  estimated_value: optNum(z.number().nonnegative()),
+  estimated_value: optAmount(),
   currency: optStr(10),
   latitude: optNum(z.number().min(-90).max(90)),
   longitude: optNum(z.number().min(-180).max(180)),
@@ -787,7 +799,7 @@ const FileUpdateSchema = z.object({
 const TransactionCreateSchema = z.object({
   transaction_type: z.string().min(1, 'transaction_type is required'),
   occurred_on: dateString,
-  value: optNum(z.number().nonnegative()),
+  value: optAmount(),
   currency: optStr(10),
   notes: optStr(1000),
   // Investigator-defined labels (e.g. 'city-council-conflict-of-interest') for

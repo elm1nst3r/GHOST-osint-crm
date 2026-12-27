@@ -4,6 +4,7 @@ import i18n from '../i18n';
 import { formatPersonName } from './personName';
 import { recordSections } from './recordNormalize';
 import { platformName } from './platforms';
+import { formatMoney } from './transactionFormat';
 import { accountName, ownerName } from './onlineAccounts';
 import { leakFound, leakOrigin } from './leakedCredentials';
 import { formatDate as formatLocalDate, formatDateTime as formatLocalDateTime, formatNumber, formatDay as formatLocalDay } from './format';
@@ -684,13 +685,6 @@ export const downloadWord = async (data, options) => {
 
 // ── Entity Ledger report (issue #43) ────────────────────────────────────────
 
-const money = (v, currency) => {
-  if (v === null || v === undefined) return '—';
-  const n = Number(v);
-  if (isNaN(n)) return '—';
-  const f = formatNumber(n, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  return currency ? `${f} ${currency}` : f;
-};
 const pretty = (t) => (t || '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 
 export const generateLedgerMarkdown = (ledger) => {
@@ -703,15 +697,15 @@ export const generateLedgerMarkdown = (ledger) => {
 
   md += `## ${t('ledgerSummary')}\n\n`;
   md += `| ${t('colMetric')} | ${t('colValue')} |\n|--------|-------|\n`;
-  md += `| ${t('valueIn')} | ${summary.value_in != null ? money(summary.value_in) : t('mixedCurrencies')} |\n`;
-  md += `| ${t('valueOut')} | ${summary.value_out != null ? money(summary.value_out) : t('mixedCurrencies')} |\n`;
-  md += `| ${t('net')} | ${summary.net != null ? money(summary.net) : t('seePerCurrency')} |\n`;
+  md += `| ${t('valueIn')} | ${summary.value_in != null ? formatMoney(summary.value_in) : t('mixedCurrencies')} |\n`;
+  md += `| ${t('valueOut')} | ${summary.value_out != null ? formatMoney(summary.value_out) : t('mixedCurrencies')} |\n`;
+  md += `| ${t('net')} | ${summary.net != null ? formatMoney(summary.net) : t('seePerCurrency')} |\n`;
   md += `| ${t('distinctCounterparties')} | ${summary.distinct_counterparties} |\n\n`;
 
   if (summary.by_currency && summary.by_currency.length) {
     md += `### ${t('perCurrency')}\n\n| ${t('colCurrency')} | ${t('colIn')} | ${t('colOut')} | ${t('colNet')} |\n|----------|----|----|-----|\n`;
     summary.by_currency.forEach(c => {
-      md += `| ${c.currency || t('unspecified')} | ${money(c.value_in)} | ${money(c.value_out)} | ${money(c.net)} |\n`;
+      md += `| ${c.currency || t('unspecified')} | ${formatMoney(c.value_in)} | ${formatMoney(c.value_out)} | ${formatMoney(c.net)} |\n`;
     });
     md += `\n`;
   }
@@ -732,7 +726,7 @@ export const generateLedgerMarkdown = (ledger) => {
   md += `| ${t('colDate')} | ${t('colType')} | ${t('colRole')} | ${t('colCounterparty')} | ${t('colSubject')} | ${t('colDirection')} | ${t('colValue')} |\n`;
   md += `|------|------|------|--------------|---------|-----------|-------|\n`;
   entries.forEach(e => {
-    md += `| ${formatDate(e.occurred_on)} | ${pretty(e.transaction_type)} | ${pretty(e.role)} | ${e.counterparty?.label || '—'} | ${e.subject?.label || '—'} | ${e.value_direction} | ${e.value != null ? money(e.value, e.currency) : '—'} |\n`;
+    md += `| ${formatDate(e.occurred_on)} | ${pretty(e.transaction_type)} | ${pretty(e.role)} | ${e.counterparty?.label || '—'} | ${e.subject?.label || '—'} | ${e.value_direction} | ${e.value != null ? formatMoney(e.value, e.currency) : '—'} |\n`;
   });
   md += `\n---\n*${t('endOfLedgerReport')}*`;
   return md;
@@ -753,9 +747,9 @@ export const downloadLedgerWord = async (ledger) => {
   children.push(blank());
 
   children.push(p(t('ledgerSummaryHeading'), HeadingLevel.HEADING_1));
-  children.push(p(`${t('valueIn')}: ${summary.value_in != null ? money(summary.value_in) : t('mixedCurrencies')}`));
-  children.push(p(`${t('valueOut')}: ${summary.value_out != null ? money(summary.value_out) : t('mixedCurrencies')}`));
-  children.push(p(`${t('net')}: ${summary.net != null ? money(summary.net) : t('seePerCurrency')}`));
+  children.push(p(`${t('valueIn')}: ${summary.value_in != null ? formatMoney(summary.value_in) : t('mixedCurrencies')}`));
+  children.push(p(`${t('valueOut')}: ${summary.value_out != null ? formatMoney(summary.value_out) : t('mixedCurrencies')}`));
+  children.push(p(`${t('net')}: ${summary.net != null ? formatMoney(summary.net) : t('seePerCurrency')}`));
   children.push(p(`${t('distinctCounterparties')}: ${summary.distinct_counterparties}`));
   children.push(blank());
 
@@ -769,7 +763,7 @@ export const downloadLedgerWord = async (ledger) => {
   entries.forEach(e => {
     children.push(p(`${formatDate(e.occurred_on)} — ${pretty(e.transaction_type)} (${pretty(e.role)})`, HeadingLevel.HEADING_2));
     children.push(p(`${t('counterpartyLabel')}: ${e.counterparty?.label || '—'} | ${t('subjectLabel')}: ${e.subject?.label || '—'}`));
-    children.push(p(`${t('directionLabel')}: ${e.value_direction} | ${t('colValue')}: ${e.value != null ? money(e.value, e.currency) : '—'}`));
+    children.push(p(`${t('directionLabel')}: ${e.value_direction} | ${t('colValue')}: ${e.value != null ? formatMoney(e.value, e.currency) : '—'}`));
     children.push(blank());
   });
 

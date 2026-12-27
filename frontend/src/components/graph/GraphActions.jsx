@@ -13,6 +13,7 @@ import {
 import { nodeLabel, linksOf, edgeEditable, edgeManagedBy } from '../../utils/graphElements';
 import { relationshipsAPI, transactionsAPI } from '../../utils/api';
 import { formatDate, formatNumber } from '../../utils/format';
+import { formatMoney } from '../../utils/transactionFormat';
 import { optionLabel } from '../../utils/optionLabels';
 import { hasLinkDetails, linkDraft, linkDraftProblem, linkPayload } from '../../utils/linkDetails';
 import { LinkDetails, LinkDetailFields } from '../links/LinkDetails';
@@ -273,7 +274,7 @@ function EdgeTransactions({ edge }) {
               <button type="button" onClick={() => setSelectedTransactionForDetail(r)}
                 className="w-full flex items-center justify-between gap-x-2 px-1.5 py-1 rounded-md text-start text-sm hover:bg-slate-100 dark:hover:bg-slate-700/60">
                 <span className="text-slate-700 dark:text-slate-300">{formatDate(r.occurred_on)} · {r.transaction_type}</span>
-                {r.value != null && <span className="tabular-nums text-slate-500 dark:text-slate-400">{formatNumber(Number(r.value))} {r.currency || ''}</span>}
+                {r.value != null && <span className="tabular-nums text-slate-500 dark:text-slate-400">{formatMoney(r.value, r.currency)}</span>}
               </button>
             </li>
           ))}
