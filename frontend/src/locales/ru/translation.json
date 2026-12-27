@@ -36,6 +36,7 @@
     "expandSidebar": "Развернуть меню"
   },
   "common": {
+    "amountInvalid": "Enter the value as a number like 1250 or 0.005, without thousands separators.",
     "loading": "Загрузка...",
     "loadingEllipsis": "Загрузка…",
     "loadMoreRemaining": "Загрузить больше ({{count}} осталось)",
