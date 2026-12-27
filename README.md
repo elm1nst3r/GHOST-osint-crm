@@ -10,6 +10,16 @@
 
 > *"Because Excel sheets are for accountants, not investigators"*
 
+<img width="1200" alt="1,000 stars on GitHub. Thank you for spotting a GHOST." src="docs/images/1000-stars.svg" />
+
+> ## ⭐ 1,000 stars. Thank you!
+>
+> Over the past year, GHOST has reached 1,000 stars and grown a small community. We're a rather quiet bunch, but what else would I expect from OSINT-savvy people who keep their OPSEC tight? 🤫
+>
+> So to everyone who has downloaded GHOST or spread the word about it: thank you for your support. And a very big thank you to all the contributors, and to everyone who has raised an issue or suggested a feature. **THANK YOU!**
+>
+> I'm looking forward to an interesting 2027 with all of you. 👻
+
 > ## 🎉 GHOST 3.0 is here!
 >
 > The biggest update yet: GHOST has been rebuilt on a modern foundation, and you'll feel it from the first click.
