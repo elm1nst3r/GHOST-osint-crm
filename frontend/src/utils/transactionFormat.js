@@ -6,7 +6,9 @@ export const formatMoney = (value, currency) => {
   if (value === null || value === undefined || value === '') return '—';
   const num = Number(value);
   if (isNaN(num)) return '—';
-  const formatted = formatNumber(num, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  // Two decimals or more, as many as there are: 0.005 BTC isn't 0.01. As text,
+  // so the digits a number can't hold are shown too.
+  const formatted = formatNumber(String(value), { minimumFractionDigits: 2, maximumFractionDigits: 30 });
   return currency ? `${formatted} ${currency}` : formatted;
 };
 

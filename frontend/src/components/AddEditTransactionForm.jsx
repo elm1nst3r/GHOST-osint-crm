@@ -135,7 +135,7 @@ const AddEditTransactionForm = ({ transaction, onClose }) => {
       subject_property_id: subjectKind === 'property' ? subjectId || null : null,
       item_label: subjectKind === 'item' ? itemLabel || null : null,
       item_category: subjectKind === 'item' ? itemCategory || null : null,
-      value: value === '' ? null : parseFloat(value),
+      value: String(value).trim() || null, // as text: exact, and the server refuses "1,5"
       currency: currency || null,
       occurred_on: occurredOn || null,
       location_business_id: locationKind === 'business' ? locationId || null : null,
@@ -158,7 +158,7 @@ const AddEditTransactionForm = ({ transaction, onClose }) => {
       await fetchTransactions(0);
       onClose();
     } catch (err) {
-      setError(err.message || t('transactionForm.errorSaveTransaction'));
+      setError(err.fields?.value ? t('common.amountInvalid') : err.message || t('transactionForm.errorSaveTransaction'));
     } finally {
       setSaving(false);
     }
@@ -232,7 +232,7 @@ const AddEditTransactionForm = ({ transaction, onClose }) => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label className={labelClass}>{t('transactionForm.value')}</label><input className={inputClass} value={value} onChange={e => setValue(e.target.value)} placeholder={t('transactionForm.valuePlaceholder')} /></div>
+            <div><label className={labelClass}>{t('transactionForm.value')}</label><input className={inputClass} value={value} onChange={e => setValue(e.target.value)} inputMode="decimal" placeholder={t('transactionForm.valuePlaceholder')} /></div>
             <div><label className={labelClass}>{t('transactionForm.currency')}</label><input className={inputClass} value={currency} onChange={e => setCurrency(e.target.value)} placeholder={t('transactionForm.currencyPlaceholder')} /></div>
           </div>
 

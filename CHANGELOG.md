@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🐛 Fixed
+
+- **Amounts keep all their decimals:** transaction values and asset estimates
+  were rounded to two decimals, so 0.004 BTC was saved as 0. Forms, ledgers,
+  the graph, the map and reports now show the exact amount, and an amount like
+  "1,5" is refused instead of being saved as 1. Amounts rounded before this
+  update can't be recovered. The database is updated on the first start.
+
 ### 🔄 Changed
 
 - **The Middle-earth test data has crypto wallets:** ten on five networks, with

@@ -2,6 +2,8 @@
 // Shared helpers for the transaction-tracking feature (issue #43):
 // resolved party/subject/location decoration, geocoding, and a custody resolver.
 
+const { toUnits, fromUnits } = require('./amounts');
+
 // SELECT fragment for transactions with all label/coordinate joins.
 // Append a WHERE / ORDER BY clause when using it.
 // The transaction row plus the names (and venue positions) of what it points
@@ -215,7 +217,7 @@ function deriveLedger(kind, id, rawRows) {
   const byCurrencyMap = new Map();
   const ensureCurrency = (cur) => {
     const c = cur || 'UNSPEC';
-    if (!byCurrencyMap.has(c)) byCurrencyMap.set(c, { currency: cur || null, value_in: 0, value_out: 0, net: 0 });
+    if (!byCurrencyMap.has(c)) byCurrencyMap.set(c, { currency: cur || null, in: 0n, out: 0n });
     return byCurrencyMap.get(c);
   };
 
@@ -242,12 +244,12 @@ function deriveLedger(kind, id, rawRows) {
 
     if (isTo) {
       pushEntry('received', 'in', t.resolved_from, value);
-      if (value != null) ensureCurrency(t.currency).value_in += value;
+      if (value != null) ensureCurrency(t.currency).in += toUnits(t.value);
       if (raw.subject_asset_id) pushEntry('acquired_custody', 'in', t.resolved_from, null);
     }
     if (isFrom) {
       pushEntry('gave', 'out', t.resolved_to, value);
-      if (value != null) ensureCurrency(t.currency).value_out += value;
+      if (value != null) ensureCurrency(t.currency).out += toUnits(t.value);
       if (raw.subject_asset_id) pushEntry('released_custody', 'out', t.resolved_to, null);
     }
     if (isSubject) pushEntry('subject', 'neutral', t.resolved_from || t.resolved_to, value);
@@ -260,7 +262,9 @@ function deriveLedger(kind, id, rawRows) {
     return da < db ? -1 : 1;
   });
 
-  const byCurrency = Array.from(byCurrencyMap.values()).map(c => ({ ...c, net: c.value_in - c.value_out }));
+  const byCurrency = Array.from(byCurrencyMap.values()).map(c => ({
+    currency: c.currency, value_in: fromUnits(c.in), value_out: fromUnits(c.out), net: fromUnits(c.in - c.out),
+  }));
   const totalIn = byCurrency.reduce((s, c) => s + c.value_in, 0);
   const totalOut = byCurrency.reduce((s, c) => s + c.value_out, 0);
   const singleCurrency = byCurrency.length <= 1;

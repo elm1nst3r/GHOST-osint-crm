@@ -26,6 +26,7 @@ import AddLocationModal from './map/AddLocationModal';
 import MapLegend from './map/MapLegend';
 import { useModules } from '../contexts/ModulesContext';
 import MapStats from './map/MapStats';
+import { formatMoney } from '../utils/transactionFormat';
 
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
@@ -593,7 +594,7 @@ const GlobalMap = () => {
                         <h3 className="font-semibold text-blue-600 dark:text-blue-400 flex items-center capitalize"><Receipt className="w-4 h-4 me-2" />{(marker.txType || '').replace(/_/g, ' ')}</h3>
                         <p className="text-sm text-gray-800 dark:text-gray-200 mt-1">{marker.fromLabel || t('globalMap.popup.noHolder')} {forwardArrow()} {marker.toLabel || t('globalMap.popup.noHolder')}</p>
                         {marker.subjectLabel && <p className="text-xs text-gray-600 dark:text-gray-400">{t('globalMap.popup.subjectLabel', { label: marker.subjectLabel })}</p>}
-                        {marker.value != null && <p className="text-xs text-gray-600 dark:text-gray-400">{t('globalMap.popup.valueLabel', { value: marker.value, currency: marker.currency || '' })}</p>}
+                        {marker.value != null && <p className="text-xs text-gray-600 dark:text-gray-400">{t('globalMap.popup.valueLabel', { value: formatMoney(marker.value), currency: marker.currency || '' })}</p>}
                         {marker.locLabel && <p className="text-xs text-gray-500 dark:text-gray-400">{marker.locLabel}</p>}
                       </div>
                     ) : marker.type === 'wireless_network' ? (

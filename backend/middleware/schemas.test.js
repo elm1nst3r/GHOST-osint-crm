@@ -52,7 +52,7 @@ describe('schemas — form-shaped payloads', () => {
   test('numeric strings are coerced, garbage strings are rejected', () => {
     const ok = TransactionUpdateSchema.safeParse({ transaction_type: 'gift', value: '150.50' });
     expect(ok.success).toBe(true);
-    expect(ok.data.value).toBe(150.5);
+    expect(ok.data.value).toBe('150.50');
 
     const bad = TransactionUpdateSchema.safeParse({ transaction_type: 'gift', value: 'lots' });
     expect(bad.success).toBe(false);
