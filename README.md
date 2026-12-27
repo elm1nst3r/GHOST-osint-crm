@@ -455,7 +455,7 @@ GHOST-osint-crm/
 ## 🎮 Usage Guide
 
 ### Trying it out with test data
-[`test-data/middle-earth.json`](test-data/) is a ready-made investigation themed on *The Lord of the Rings*: 23 people with relationships, online accounts, locations on the map, travel, businesses, properties, assets, transactions, wireless networks and saved records. Create an empty project, then import the file under **Settings → Import / Export**. [`middle-earth-leaks.json`](test-data/README.md#leaked-credentials) adds leaked credentials to try.
+[`test-data/middle-earth.json`](test-data/) is a ready-made investigation themed on *The Lord of the Rings*: 23 people with relationships, online accounts, crypto wallets, locations on the map, travel, businesses, properties, assets, transactions, wireless networks and saved records. Create an empty project, then import the file under **Settings → Import / Export**. [`middle-earth-leaks.json`](test-data/README.md#leaked-credentials) adds leaked credentials to try.
 
 To bring in data from your own scripts or another tool, write a file in the [import format](docs/import-format.md).
 

@@ -1,6 +1,6 @@
 // Builds middle-earth.json, GHOST's standard test data set: a Lord of the
-// Rings themed investigation with 23 people, their relationships and online
-// accounts, places, travel, businesses, properties, assets, transactions,
+// Rings themed investigation with 23 people, their relationships, online
+// accounts and crypto wallets, places, travel, businesses, properties, assets, transactions,
 // wireless networks, OSINT data, saved integration records and to-dos.
 // middle-earth-leaks.json is the same with leaked credentials, sealed with the
 // passphrase below.
@@ -18,6 +18,7 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { avatarFor } from './avatars.mjs';
+import { walletFor, legacyBitcoin, txHash } from './wallets.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const THIS_YEAR = 2026;
@@ -248,7 +249,26 @@ const businesses = [
 ];
 function addr(p) { return { address: p.address, city: p.city, country: p.country, latitude: p.latitude, longitude: p.longitude }; }
 
-// Every link: the ties above, then owners and employees of the businesses.
+// ── Crypto wallets ──────────────────────────────────────────────────────────
+// owner: ['person' | 'business', id, note, details]
+const wallets = [
+  { ...walletFor('ethereum', 'Orthanc treasury'), label: 'Orthanc treasury', tags: ['suspicious'], case_name: 'Isengard Industries', notes: 'Pays for the Shire purchases.', owner: ['business', 1] },
+  { ...walletFor('ethereum', 'Southfarthing Mixer'), label: 'Southfarthing Mixer', tags: ['mixer', 'suspicious'], case_name: 'Isengard Industries', notes: 'Coins go in at Isengard and come out in the Shire two days later, one per cent lighter.' },
+  { ...walletFor('ethereum', 'The Chief’s purse'), label: 'The Chief’s purse', tags: ['suspicious'], case_name: 'Scouring of the Shire', owner: ['person', 18, null, { confidence: 70, verification: 'unverified', evidence: [found('Farmer Cotton', '2026-10-31', 'Saw it open on his screen')] }] },
+  { ...walletFor('tron', 'White Hand pay-outs'), label: 'White Hand pay-outs', tags: ['suspicious'], case_name: 'Isengard Industries', owner: ['person', 14] },
+  { ...walletFor('tron', 'Gríma'), label: 'Gríma’s retainer', tags: ['suspicious'], case_name: 'Isengard Industries', owner: ['person', 15, null, { confidence: 90, verification: 'confirmed' }] },
+  { ...walletFor('bitcoin', 'Bilbo', legacyBitcoin('Bilbo')), label: 'Bilbo’s savings', tags: [], case_name: 'The One Ring', notes: 'An old address, like its owner.', owner: ['person', 3] },
+  { ...walletFor('bitcoin', 'Frodo'), label: 'Walking-party fund', tags: [], case_name: 'The One Ring', owner: ['person', 1] },
+  { ...walletFor('litecoin', 'Bill Ferny'), label: 'Pony deals', tags: ['scam'], case_name: 'Scouring of the Shire', owner: ['person', 19] },
+  { ...walletFor('dogecoin', 'Sméagol'), label: 'Fish money', tags: [], case_name: 'The One Ring', notes: 'We wants it.', owner: ['person', 4] },
+  // Ethereum's burn address: the only real one, so its explorer page has history.
+  { ...walletFor('ethereum', null, '0x000000000000000000000000000000000000dEaD'), label: 'The Cracks of Doom', tags: [], case_name: 'The One Ring', notes: 'A burn address: what goes in never comes out.' },
+].map((w, i) => ({ id: i + 1, ...w }));
+const walletId = (label) => wallets.find((w) => w.label === label).id;
+const cryptoWallets = wallets.map(({ owner, ...w }) => ({ ...w, status: 'active' }));
+
+// Every link: the ties above, then owners and employees of the businesses,
+// and owners of the wallets.
 const links = [
   ...ties.map(([a, b, type, note, details]) => ['person', a, 'person', b, type, note, details]),
   ...businesses.flatMap((b) => [
@@ -257,6 +277,7 @@ const links = [
     // The one type that runs from the owner to what it owns.
     ...(b.owner_business_id ? [['business', b.owner_business_id, 'business', b.id, 'owner']] : []),
   ]),
+  ...wallets.filter((w) => w.owner).map((w) => ['crypto_wallet', w.id, w.owner[0], w.owner[1], 'owner', w.owner[2], w.owner[3]]),
 ];
 const relationships = links.map(([source_type, source_id, target_type, target_id, relationship_type, note, details], i) => ({
   id: i + 1, source_type, source_id, target_type, target_id, relationship_type, ...(note ? { note } : {}), ...details,
@@ -341,6 +362,17 @@ const transactions = [
   { transaction_type: 'gift', item_label: 'Phial of Galadriel', item_category: 'physical_good', subject_asset_id: 7, from_person_id: 22, to_person_id: 1, occurred_on: '2026-02-16', ...addr(P.lorien), location_name: 'Lothlórien', case_name: 'The One Ring' },
   { transaction_type: 'transfer', item_label: 'Phial of Galadriel', item_category: 'physical_good', subject_asset_id: 7, from_person_id: 1, to_person_id: 2, occurred_on: '2026-03-13', ...addr(P.mountDoom), location_name: 'Cirith Ungol', case_name: 'The One Ring', notes: 'Taken by Sam when he believed Frodo dead.' },
   { transaction_type: 'seized', item_label: 'Palantír of Orthanc', item_category: 'physical_good', subject_asset_id: 5, from_person_id: 14, to_person_id: 8, occurred_on: '2026-03-05', ...addr(P.isengard), location_name: 'Isengard', case_name: 'Isengard Industries' },
+  // Follow the money: the treasury, the mixer, the Chief.
+  ...[
+    ['ethereum', 'Shire purchases, first half', { from_wallet_id: walletId('Orthanc treasury'), to_wallet_id: walletId('Southfarthing Mixer') }, 40, 'ETH', '2025-07-01', 'Isengard Industries', ['follow-the-money']],
+    ['ethereum', 'Out of the mixer', { from_wallet_id: walletId('Southfarthing Mixer'), to_wallet_id: walletId('The Chief’s purse') }, 39.6, 'ETH', '2025-07-03', 'Scouring of the Shire', ['follow-the-money']],
+    ['tron', 'Counsel at Edoras, autumn', { from_wallet_id: walletId('White Hand pay-outs'), to_wallet_id: walletId('Gríma’s retainer') }, 500, 'USDT', '2025-10-01', 'Isengard Industries', ['bribery']],
+    ['bitcoin', 'For the road', { from_wallet_id: walletId('Bilbo’s savings'), to_wallet_id: walletId('Walking-party fund') }, 0.11, 'BTC', '2025-09-22', 'The One Ring', []],
+    ['litecoin', 'Information', { from_external: 'Stranger in black', to_wallet_id: walletId('Pony deals') }, 30, 'LTC', '2025-09-29', 'Scouring of the Shire', []],
+    ['ethereum', 'Cast into the fire', { from_person_id: 1, to_wallet_id: walletId('The Cracks of Doom') }, 1, 'ETH', '2026-03-25', 'The One Ring', []],
+  ].map(([network, item_label, parties, value, currency, occurred_on, case_name, tags]) => ({
+    transaction_type: 'transfer', item_label, item_category: 'other', ...parties, value, currency, occurred_on, case_name, tags, tx_hash: txHash(network, item_label),
+  })),
 ];
 
 // ── Travel: the Ring-bearer's route, and two others ──────────────────────────
@@ -390,7 +422,7 @@ const out = {
   exportDate: '2026-12-27T00:00:00.000Z',
   description: 'GHOST standard test data set: "Middle-earth" (Lord of the Rings theme). Fictional; coordinates are New Zealand filming locations. Import into an empty project under Settings → Import / Export.',
   // People in reverse: GHOST lists the newest first, so Frodo comes out on top.
-  data: { cases, people: [...people].reverse(), businesses, onlineAccounts, relationships, properties, assets, transactions, travelHistory, wirelessNetworks, osintRecords, todos },
+  data: { cases, people: [...people].reverse(), businesses, onlineAccounts, cryptoWallets, relationships, properties, assets, transactions, travelHistory, wirelessNetworks, osintRecords, todos },
 };
 fs.writeFileSync(path.join(HERE, 'middle-earth.json'), `${JSON.stringify(out, null, 2)}\n`);
 
@@ -407,7 +439,7 @@ try {
 sealed ||= encryptWithPassphrase(LEAKS_PASSPHRASE, plain);
 fs.writeFileSync(leaksFile, `${JSON.stringify({ ...out, leakedCredentials: { count: leaks.length, unreadable: 0, sealed } }, null, 2)}\n`);
 
-console.log(`middle-earth.json: ${people.length} people, ${relationships.length} links, ${onlineAccounts.length} online accounts, ${businesses.length} businesses, ${properties.length} properties, `
+console.log(`middle-earth.json: ${people.length} people, ${relationships.length} links, ${onlineAccounts.length} online accounts, ${cryptoWallets.length} crypto wallets, ${businesses.length} businesses, ${properties.length} properties, `
   + `${assets.length} assets, ${transactions.length} transactions, ${travelHistory.length} travel legs, ${wirelessNetworks.length} networks, `
   + `${osintRecords.length} saved records, ${todos.length} to-dos\n`
   + `middle-earth-leaks.json: the same, and ${leaks.length} leaked credentials (passphrase: ${LEAKS_PASSPHRASE})`);

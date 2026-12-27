@@ -1437,6 +1437,126 @@
         "notes": "Never logs off."
       }
     ],
+    "cryptoWallets": [
+      {
+        "id": 1,
+        "address": "0x0bc5cfaf565b2bd4f422425a27be19dc5f656d62",
+        "network": "ethereum",
+        "external_reference_url": "https://etherscan.io/address/0x0bc5cfaf565b2bd4f422425a27be19dc5f656d62",
+        "label": "Orthanc treasury",
+        "tags": [
+          "suspicious"
+        ],
+        "case_name": "Isengard Industries",
+        "notes": "Pays for the Shire purchases.",
+        "status": "active"
+      },
+      {
+        "id": 2,
+        "address": "0xaa7e25e3aff1954c5b1c4a812d073e9cee9e0669",
+        "network": "ethereum",
+        "external_reference_url": "https://etherscan.io/address/0xaa7e25e3aff1954c5b1c4a812d073e9cee9e0669",
+        "label": "Southfarthing Mixer",
+        "tags": [
+          "mixer",
+          "suspicious"
+        ],
+        "case_name": "Isengard Industries",
+        "notes": "Coins go in at Isengard and come out in the Shire two days later, one per cent lighter.",
+        "status": "active"
+      },
+      {
+        "id": 3,
+        "address": "0x32353a2effb997c56173b2599d169b14a8e3a127",
+        "network": "ethereum",
+        "external_reference_url": "https://etherscan.io/address/0x32353a2effb997c56173b2599d169b14a8e3a127",
+        "label": "The Chief’s purse",
+        "tags": [
+          "suspicious"
+        ],
+        "case_name": "Scouring of the Shire",
+        "status": "active"
+      },
+      {
+        "id": 4,
+        "address": "TCC8SHVWdGhGLq4t38MWG4BUWearrTVtre",
+        "network": "tron",
+        "external_reference_url": "https://tronscan.org/#/address/TCC8SHVWdGhGLq4t38MWG4BUWearrTVtre",
+        "label": "White Hand pay-outs",
+        "tags": [
+          "suspicious"
+        ],
+        "case_name": "Isengard Industries",
+        "status": "active"
+      },
+      {
+        "id": 5,
+        "address": "TJQZd4JA3KNng37tRPizUhwWRWaXXJMZqb",
+        "network": "tron",
+        "external_reference_url": "https://tronscan.org/#/address/TJQZd4JA3KNng37tRPizUhwWRWaXXJMZqb",
+        "label": "Gríma’s retainer",
+        "tags": [
+          "suspicious"
+        ],
+        "case_name": "Isengard Industries",
+        "status": "active"
+      },
+      {
+        "id": 6,
+        "address": "1DXkqSBM8aNb6iiku3HQJhNsQnkbPQYdvJ",
+        "network": "bitcoin",
+        "external_reference_url": "https://mempool.space/address/1DXkqSBM8aNb6iiku3HQJhNsQnkbPQYdvJ",
+        "label": "Bilbo’s savings",
+        "tags": [],
+        "case_name": "The One Ring",
+        "notes": "An old address, like its owner.",
+        "status": "active"
+      },
+      {
+        "id": 7,
+        "address": "bc1qqyx077fg2p2tt3ft093zpmxddmwvwtkqd8t279",
+        "network": "bitcoin",
+        "external_reference_url": "https://mempool.space/address/bc1qqyx077fg2p2tt3ft093zpmxddmwvwtkqd8t279",
+        "label": "Walking-party fund",
+        "tags": [],
+        "case_name": "The One Ring",
+        "status": "active"
+      },
+      {
+        "id": 8,
+        "address": "LanHo7xQah5gooGC5WKcKpRMco96zYNixF",
+        "network": "litecoin",
+        "external_reference_url": "https://blockchair.com/litecoin/address/LanHo7xQah5gooGC5WKcKpRMco96zYNixF",
+        "label": "Pony deals",
+        "tags": [
+          "scam"
+        ],
+        "case_name": "Scouring of the Shire",
+        "status": "active"
+      },
+      {
+        "id": 9,
+        "address": "DRd7awkCoqBu4p2Qwn1pHNHe2ScxqenkfH",
+        "network": "dogecoin",
+        "external_reference_url": "https://blockchair.com/dogecoin/address/DRd7awkCoqBu4p2Qwn1pHNHe2ScxqenkfH",
+        "label": "Fish money",
+        "tags": [],
+        "case_name": "The One Ring",
+        "notes": "We wants it.",
+        "status": "active"
+      },
+      {
+        "id": 10,
+        "address": "0x000000000000000000000000000000000000dEaD",
+        "network": "ethereum",
+        "external_reference_url": "https://etherscan.io/address/0x000000000000000000000000000000000000dEaD",
+        "label": "The Cracks of Doom",
+        "tags": [],
+        "case_name": "The One Ring",
+        "notes": "A burn address: what goes in never comes out.",
+        "status": "active"
+      }
+    ],
     "relationships": [
       {
         "id": 1,
@@ -1881,6 +2001,82 @@
         "target_id": 20,
         "relationship_type": "board_member",
         "note": "Landlord"
+      },
+      {
+        "id": 44,
+        "source_type": "crypto_wallet",
+        "source_id": 1,
+        "target_type": "business",
+        "target_id": 1,
+        "relationship_type": "owner"
+      },
+      {
+        "id": 45,
+        "source_type": "crypto_wallet",
+        "source_id": 3,
+        "target_type": "person",
+        "target_id": 18,
+        "relationship_type": "owner",
+        "confidence": 70,
+        "verification": "unverified",
+        "evidence": [
+          {
+            "source": "Farmer Cotton",
+            "date": "2026-10-31",
+            "note": "Saw it open on his screen",
+            "contradicts": false
+          }
+        ]
+      },
+      {
+        "id": 46,
+        "source_type": "crypto_wallet",
+        "source_id": 4,
+        "target_type": "person",
+        "target_id": 14,
+        "relationship_type": "owner"
+      },
+      {
+        "id": 47,
+        "source_type": "crypto_wallet",
+        "source_id": 5,
+        "target_type": "person",
+        "target_id": 15,
+        "relationship_type": "owner",
+        "confidence": 90,
+        "verification": "confirmed"
+      },
+      {
+        "id": 48,
+        "source_type": "crypto_wallet",
+        "source_id": 6,
+        "target_type": "person",
+        "target_id": 3,
+        "relationship_type": "owner"
+      },
+      {
+        "id": 49,
+        "source_type": "crypto_wallet",
+        "source_id": 7,
+        "target_type": "person",
+        "target_id": 1,
+        "relationship_type": "owner"
+      },
+      {
+        "id": 50,
+        "source_type": "crypto_wallet",
+        "source_id": 8,
+        "target_type": "person",
+        "target_id": 19,
+        "relationship_type": "owner"
+      },
+      {
+        "id": 51,
+        "source_type": "crypto_wallet",
+        "source_id": 9,
+        "target_type": "person",
+        "target_id": 4,
+        "relationship_type": "owner"
       }
     ],
     "properties": [
@@ -2239,6 +2435,90 @@
         "longitude": 175.0812,
         "location_name": "Isengard",
         "case_name": "Isengard Industries"
+      },
+      {
+        "transaction_type": "transfer",
+        "item_label": "Shire purchases, first half",
+        "item_category": "other",
+        "from_wallet_id": 1,
+        "to_wallet_id": 2,
+        "value": 40,
+        "currency": "ETH",
+        "occurred_on": "2025-07-01",
+        "case_name": "Isengard Industries",
+        "tags": [
+          "follow-the-money"
+        ],
+        "tx_hash": "0xd597e3ea922d1846454746d96a6dc992421cab0be62e4b6a12d9f11df97e71f4"
+      },
+      {
+        "transaction_type": "transfer",
+        "item_label": "Out of the mixer",
+        "item_category": "other",
+        "from_wallet_id": 2,
+        "to_wallet_id": 3,
+        "value": 39.6,
+        "currency": "ETH",
+        "occurred_on": "2025-07-03",
+        "case_name": "Scouring of the Shire",
+        "tags": [
+          "follow-the-money"
+        ],
+        "tx_hash": "0xc5674b6031bc53e8a663050350a43b40303be8a2f19555b4cd48027f16b65e62"
+      },
+      {
+        "transaction_type": "transfer",
+        "item_label": "Counsel at Edoras, autumn",
+        "item_category": "other",
+        "from_wallet_id": 4,
+        "to_wallet_id": 5,
+        "value": 500,
+        "currency": "USDT",
+        "occurred_on": "2025-10-01",
+        "case_name": "Isengard Industries",
+        "tags": [
+          "bribery"
+        ],
+        "tx_hash": "2fbd955c077f22516208b73fc19ed2a86a95da96f71e86b1fcf8074e7039b8d2"
+      },
+      {
+        "transaction_type": "transfer",
+        "item_label": "For the road",
+        "item_category": "other",
+        "from_wallet_id": 6,
+        "to_wallet_id": 7,
+        "value": 0.11,
+        "currency": "BTC",
+        "occurred_on": "2025-09-22",
+        "case_name": "The One Ring",
+        "tags": [],
+        "tx_hash": "2d6bd0ff16204e2af03514ef893f791bdbf0abe05c295cdf00d3f99c51a288bd"
+      },
+      {
+        "transaction_type": "transfer",
+        "item_label": "Information",
+        "item_category": "other",
+        "from_external": "Stranger in black",
+        "to_wallet_id": 8,
+        "value": 30,
+        "currency": "LTC",
+        "occurred_on": "2025-09-29",
+        "case_name": "Scouring of the Shire",
+        "tags": [],
+        "tx_hash": "ab3d6ae684ffbe4e7967929c178a1156e2815aedcb56a8e313f438975febd767"
+      },
+      {
+        "transaction_type": "transfer",
+        "item_label": "Cast into the fire",
+        "item_category": "other",
+        "from_person_id": 1,
+        "to_wallet_id": 10,
+        "value": 1,
+        "currency": "ETH",
+        "occurred_on": "2026-03-25",
+        "case_name": "The One Ring",
+        "tags": [],
+        "tx_hash": "0xde0892ad8b0fc2e73df4fed562efbf1cd51ccfb84b1ba57bacb27feb6f0b273e"
       }
     ],
     "travelHistory": [

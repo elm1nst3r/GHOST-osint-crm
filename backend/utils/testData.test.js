@@ -14,7 +14,7 @@ const dir = path.join(__dirname, '..', '..', 'test-data');
   const ids = (rows) => Object.fromEntries(rows.map((r) => [r.id, r.id + 100]));
 
   test('every link and account is valid and points at someone in the file', () => {
-    const maps = { person: ids(base.data.people), business: ids(base.data.businesses), crypto_wallet: {} };
+    const maps = { person: ids(base.data.people), business: ids(base.data.businesses), crypto_wallet: ids(base.data.cryptoWallets) };
     for (const link of base.data.relationships) {
       expect(remapRelationship(link, maps).ok).toBe(true);
       expect(LinkDetailsSchema.safeParse(link).error).toBeUndefined();
@@ -26,6 +26,13 @@ const dir = path.join(__dirname, '..', '..', 'test-data');
       if (account.person_id) expect(maps.person[account.person_id]).toBeDefined();
       if (account.business_id) expect(maps.business[account.business_id]).toBeDefined();
     }
+  });
+
+  test('every wallet in a transaction is in the file', () => {
+    const wallets = ids(base.data.cryptoWallets);
+    const used = base.data.transactions.flatMap((t) => [t.from_wallet_id, t.to_wallet_id]).filter(Boolean);
+    expect(used.length).toBeGreaterThan(0);
+    for (const id of used) expect(wallets[id]).toBeDefined();
   });
 
   test('the file with leaks is the same file, and opens with the documented passphrase', () => {

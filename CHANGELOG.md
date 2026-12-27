@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🔄 Changed
+
+- **The Middle-earth test data has crypto wallets:** ten on five networks, with
+  owners, explorer links and transactions to follow. The addresses are valid,
+  but nobody has a key to them.
+
 ## [3.8.1] - 2026-12-27
 
 ### ✨ Added

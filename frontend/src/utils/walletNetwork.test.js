@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import testData from '../../../test-data/middle-earth.json';
 import en from '../locales/en/translation.json';
 import { CRYPTO_WALLET_NETWORKS } from './constants';
 import { networksForAddress } from './walletNetwork';
@@ -37,4 +38,10 @@ describe('the network an address is on', () => {
     for (const { value, label } of CRYPTO_WALLET_NETWORKS) expect(en.dataModel.optionLabels.crypto_wallet_network[value]).toBe(label);
     expect(CRYPTO_WALLET_NETWORKS.at(-1).value).toBe('other');
   });
+});
+
+test('the wallets in the test data are on the network they say', () => {
+  const { data } = testData;
+  expect(data.cryptoWallets.length).toBeGreaterThan(0);
+  for (const w of data.cryptoWallets) expect(networksForAddress(w.address)).toContain(w.network);
 });
