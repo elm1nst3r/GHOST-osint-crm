@@ -20,7 +20,9 @@
 >
 > I'm looking forward to an interesting 2027 with all of you. 👻
 
-> 🎉 **GHOST 3.0 is here:** faster, better on phones and rebuilt on a modern foundation. Upgrading from 2.x? Read the [3.0 upgrade notes](#upgrading-to-30) first.
+> ## 🎉 GHOST 3.0 is here!
+>
+> The biggest update yet: faster, better on phones and rebuilt on a modern foundation. Upgrading from 2.x? Read the [3.0 upgrade notes](#upgrading-to-30) first.
 
 A full-stack, self-hosted OSINT investigation management system with a modern interface — built for individual investigators, researchers, and hobbyists who want structured case management without spreadsheets. See [Project Status](#-project-status) below for maintenance posture and intended use.
 
