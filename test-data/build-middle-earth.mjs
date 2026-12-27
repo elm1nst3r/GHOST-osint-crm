@@ -81,7 +81,7 @@ const peopleRows = [
 // Ties: [from, to, type, note]. Stored on the first person.
 const ties = [
   [3, 1, 'family', 'Cousin and adoptive heir'],
-  [2, 1, 'employee', 'Gardener at Bag End'],
+  [2, 1, 'employer', 'Gardener at Bag End'],
   [4, 3, 'enemy', 'Lost the Ring to Bilbo in the Misty Mountains'],
   [4, 1, 'suspect', 'Guide into Mordor; tracked the Ring-bearer from Moria'],
   [5, 4, 'associate', 'Held and questioned in Mordor, then released'],
@@ -97,7 +97,7 @@ const ties = [
   [12, 1, 'family', 'Cousin'],
   [13, 1, 'family', 'Cousin'],
   [14, 5, 'associate', 'Communicated by palantír'],
-  [15, 14, 'employee', 'Informant at Edoras'],
+  [15, 14, 'employer', 'Informant at Edoras'],
   [15, 16, 'associate', 'Chief counsellor'],
   [17, 16, 'family', 'Niece'],
   [18, 14, 'associate', 'Financed and supplied by Isengard'],

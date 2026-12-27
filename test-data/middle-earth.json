@@ -446,7 +446,7 @@
         "connections": [
           {
             "person_id": 14,
-            "type": "employee",
+            "type": "employer",
             "note": "Informant at Edoras"
           },
           {
@@ -1143,7 +1143,7 @@
         "connections": [
           {
             "person_id": 1,
-            "type": "employee",
+            "type": "employer",
             "note": "Gardener at Bag End"
           }
         ],
