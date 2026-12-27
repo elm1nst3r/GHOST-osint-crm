@@ -6,7 +6,7 @@
 // Dashboard, Cases, People, Businesses and Settings are always on.
 const SWITCHABLE_MODULES = [
   'transactions', 'assets', 'properties', 'crypto-wallets',
-  'relationships', 'map', 'wireless',
+  'relationships', 'map', 'wireless', 'accounts',
   'tools', 'files',
 ];
 const DISABLED_MODULES_KEY = 'disabled_modules';

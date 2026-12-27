@@ -260,6 +260,12 @@ const wirelessNetworksRoutes = require('./routes/wirelessNetworks');
 const propertiesRoutes = require('./routes/properties');
 const assetsRoutes = require('./routes/assets');
 const cryptoWalletsRoutes = require('./routes/cryptoWallets');
+const onlineAccountsRoutes = require('./routes/onlineAccounts');
+const usernamesRoutes = require('./routes/usernames');
+const leakedCredentialsRoutes = require('./routes/leakedCredentials');
+const { validate, ExportWithLeaksSchema, LeakedCredentialUpdateSchema } = require('./middleware/schemas');
+const { FIELDS: LEAK_FIELDS, leaksVisible, leakRow, insertLeak, openLeak } = require('./utils/leakedCredentials');
+const { encryptWithPassphrase, decryptWithPassphrase } = require('./utils/secretBox');
 const transactionsRoutes = require('./routes/transactions');
 const ledgerRoutes = require('./routes/ledger');
 const graphRoutes = require('./routes/graph');
@@ -303,6 +309,9 @@ app.use('/api/wireless-networks', wirelessNetworksRoutes);
 app.use('/api/properties', propertiesRoutes);
 app.use('/api/assets', assetsRoutes);
 app.use('/api/crypto-wallets', cryptoWalletsRoutes);
+app.use('/api/online-accounts', onlineAccountsRoutes);
+app.use('/api/usernames', usernamesRoutes);
+app.use('/api/leaked-credentials', leakedCredentialsRoutes);
 app.use('/api/transactions', transactionsRoutes);
 app.use('/api', ledgerRoutes);
 app.use('/api/graph', graphRoutes);
@@ -369,73 +378,120 @@ app.post('/api/upload/logo', requireAdmin, logoUpload.single('appLogo'), (req, r
 // belong to the instance), uploaded files' contents (back up the files_data
 // volume), scratchpad notes (private), API keys. For a full backup use
 // pg_dump plus the files_data volume.
+//
+// Leaked credentials are left out here; POST /api/export adds them, encrypted
+// with a passphrase.
+async function buildExport(projectId) {
+  const scoped = (table) => (projectId
+    ? pool.query(`SELECT * FROM ${table} WHERE project_id = $1 ORDER BY id`, [projectId])
+    : pool.query(`SELECT * FROM ${table} ORDER BY id`));
+  const [
+    people, todos, customFields, modelOptions, cases, travelHistory, businesses, properties,
+    assets, transactions, wirelessNetworks, osintRecords, cryptoWallets, relationships, projects, tools, onlineAccounts,
+  ] = await Promise.all([
+    scoped('people'),
+    scoped('todos'),
+    pool.query('SELECT * FROM custom_person_fields ORDER BY id'),
+    pool.query('SELECT * FROM model_options ORDER BY id'),
+    scoped('cases'),
+    scoped('travel_history'),
+    scoped('businesses'),
+    scoped('properties'),
+    scoped('assets'),
+    scoped('transactions'),
+    scoped('wireless_networks'),
+    projectId
+      ? pool.query('SELECT r.* FROM osint_records r JOIN people p ON p.id = r.person_id WHERE p.project_id = $1 ORDER BY r.id', [projectId])
+      : pool.query('SELECT * FROM osint_records ORDER BY id'),
+    scoped('crypto_wallets'),
+    scoped('relationships'),
+    pool.query(`SELECT id, name, description, status, allow_cross_linking, icon, created_at FROM projects
+                ${projectId ? 'WHERE id = $1' : ''} ORDER BY id`, projectId ? [projectId] : []),
+    // Tools belong to the instance, not to a project: whole-instance exports only.
+    projectId ? { rows: [] } : pool.query('SELECT * FROM tools ORDER BY id'),
+    scoped('online_accounts'),
+  ]);
+
+  return {
+    version: '1.7',
+    exportDate: new Date().toISOString(),
+    scope: projectId ? 'project' : 'all',
+    data: {
+      projects: projects.rows,
+      people: people.rows,
+      businesses: businesses.rows,
+      cryptoWallets: cryptoWallets.rows,
+      onlineAccounts: onlineAccounts.rows,
+      relationships: relationships.rows,
+      properties: properties.rows,
+      assets: assets.rows,
+      transactions: transactions.rows,
+      wirelessNetworks: wirelessNetworks.rows,
+      osintRecords: osintRecords.rows,
+      tools: tools.rows,
+      todos: todos.rows,
+      customFields: customFields.rows,
+      modelOptions: modelOptions.rows,
+      cases: cases.rows,
+      travelHistory: travelHistory.rows,
+    },
+  };
+}
+
+// → the project's id, null for the whole instance; throws with a statusCode.
+async function exportScope(value) {
+  if (value == null) return null;
+  const projectId = parseInt(value, 10);
+  if (!(projectId > 0)) throw Object.assign(new Error('project_id must be a project id'), { statusCode: 400 });
+  if (!(await pool.query('SELECT 1 FROM projects WHERE id = $1', [projectId])).rows.length) throw Object.assign(new Error('Project not found'), { statusCode: 404 });
+  return projectId;
+}
+
+function sendExport(res, projectId, exportData) {
+  res.setHeader('Content-Type', 'application/json');
+  res.setHeader('Content-Disposition',
+    `attachment; filename="osint-crm-export-${projectId ? `project-${projectId}-` : ''}${Date.now()}.json"`);
+  res.json(exportData);
+}
+
+function exportFailed(res, err) {
+  if (err.statusCode) return res.status(err.statusCode).json({ error: err.message });
+  console.error('Error exporting data:', err);
+  return res.status(500).json({ error: 'Failed to export data' });
+}
+
 app.get('/api/export', requireAdmin, async (req, res) => {
   try {
-    const projectId = req.query.project_id != null ? parseInt(req.query.project_id, 10) : null;
-    if (req.query.project_id != null && !(projectId > 0)) return res.status(400).json({ error: 'project_id must be a project id' });
-    if (projectId && !(await pool.query('SELECT 1 FROM projects WHERE id = $1', [projectId])).rows.length) {
-      return res.status(404).json({ error: 'Project not found' });
-    }
-    const scoped = (table) => (projectId
-      ? pool.query(`SELECT * FROM ${table} WHERE project_id = $1 ORDER BY id`, [projectId])
-      : pool.query(`SELECT * FROM ${table} ORDER BY id`));
-    const [
-      people, todos, customFields, modelOptions, cases, travelHistory, businesses, properties,
-      assets, transactions, wirelessNetworks, osintRecords, cryptoWallets, relationships, projects, tools,
-    ] = await Promise.all([
-      scoped('people'),
-      scoped('todos'),
-      pool.query('SELECT * FROM custom_person_fields ORDER BY id'),
-      pool.query('SELECT * FROM model_options ORDER BY id'),
-      scoped('cases'),
-      scoped('travel_history'),
-      scoped('businesses'),
-      scoped('properties'),
-      scoped('assets'),
-      scoped('transactions'),
-      scoped('wireless_networks'),
-      projectId
-        ? pool.query('SELECT r.* FROM osint_records r JOIN people p ON p.id = r.person_id WHERE p.project_id = $1 ORDER BY r.id', [projectId])
-        : pool.query('SELECT * FROM osint_records ORDER BY id'),
-      scoped('crypto_wallets'),
-      scoped('relationships'),
-      pool.query(`SELECT id, name, description, status, allow_cross_linking, icon, created_at FROM projects
-                  ${projectId ? 'WHERE id = $1' : ''} ORDER BY id`, projectId ? [projectId] : []),
-      // Tools belong to the instance, not to a project: whole-instance exports only.
-      projectId ? { rows: [] } : pool.query('SELECT * FROM tools ORDER BY id'),
-    ]);
-
-    const exportData = {
-      version: '1.6',
-      exportDate: new Date().toISOString(),
-      scope: projectId ? 'project' : 'all',
-      data: {
-        projects: projects.rows,
-        people: people.rows,
-        businesses: businesses.rows,
-        cryptoWallets: cryptoWallets.rows,
-        relationships: relationships.rows,
-        properties: properties.rows,
-        assets: assets.rows,
-        transactions: transactions.rows,
-        wirelessNetworks: wirelessNetworks.rows,
-        osintRecords: osintRecords.rows,
-        tools: tools.rows,
-        todos: todos.rows,
-        customFields: customFields.rows,
-        modelOptions: modelOptions.rows,
-        cases: cases.rows,
-        travelHistory: travelHistory.rows,
-      },
-    };
-
-    res.setHeader('Content-Type', 'application/json');
-    res.setHeader('Content-Disposition',
-      `attachment; filename="osint-crm-export-${projectId ? `project-${projectId}-` : ''}${Date.now()}.json"`);
-    res.json(exportData);
+    const projectId = await exportScope(req.query.project_id);
+    sendExport(res, projectId, await buildExport(projectId));
   } catch (err) {
-    console.error('Error exporting data:', err);
-    res.status(500).json({ error: 'Failed to export data' });
+    exportFailed(res, err);
+  }
+});
+
+// The same file with the leaked credentials in it, sealed as one block: who
+// and which service is as sensitive as the password. The passphrase is in the
+// body, so it doesn't end up in an address or a proxy's log.
+app.post('/api/export', requireAdmin, validate(ExportWithLeaksSchema), async (req, res) => {
+  try {
+    if (!await leaksVisible(req, pool)) return res.status(403).json({ error: 'Leaked credentials are switched off, or not available to API tokens' });
+    const projectId = await exportScope(req.body.project_id);
+    const exportData = await buildExport(projectId);
+    const { rows } = await pool.query(
+      `SELECT * FROM leaked_credentials ${projectId ? 'WHERE project_id = $1' : ''} ORDER BY id`, projectId ? [projectId] : []);
+    const records = rows.map((r) => ({ id: r.id, ...Object.fromEntries(LEAK_FIELDS.map((k) => [k, r[k]])), secret: r.secret_enc ? openLeak(r.secret_enc) : null }));
+    await pool.query(
+      `INSERT INTO audit_logs (entity_type, entity_id, field_name, old_value, new_value, action, user_id)
+       VALUES ('leaked_credential', $1, 'export', NULL, $2, 'view', $3)`,
+      [projectId || 0, `${rows.length} exported, encrypted with a passphrase${projectId ? ` (project ${projectId})` : ''}`, req.session.userId]);
+    exportData.leakedCredentials = {
+      count: records.length,
+      unreadable: records.filter((r) => r.kind !== 'none' && r.secret === null).length,
+      sealed: encryptWithPassphrase(req.body.passphrase, JSON.stringify(records)),
+    };
+    sendExport(res, projectId, exportData);
+  } catch (err) {
+    exportFailed(res, err);
   }
 });
 
@@ -448,6 +504,23 @@ app.post('/api/import', requireAdmin, async (req, res) => {
 
   // ?strict=1 — roll back on any record failure instead of best-effort partial import
   const strictMode = req.query.strict === '1';
+
+  // Leaked credentials in the file: read before anything is written, so a
+  // wrong passphrase doesn't leave half an import behind.
+  let leaks = [];
+  let leaksSkipped = null;
+  if (importData.leakedCredentials?.sealed) {
+    if (!await leaksVisible(req, pool)) leaksSkipped = 'leaked credentials are switched off here';
+    else if (!importData.passphrase) leaksSkipped = 'no passphrase given';
+    else {
+      try {
+        leaks = JSON.parse(decryptWithPassphrase(String(importData.passphrase), importData.leakedCredentials.sealed));
+        if (!Array.isArray(leaks)) throw new Error('not a list');
+      } catch (err) {
+        return res.status(400).json({ error: err.message === 'Wrong passphrase' ? 'Wrong passphrase' : 'The leaked credentials in the file could not be read' });
+      }
+    }
+  }
 
   // Every case-scoped table now has a NOT NULL project_id (issue #83), so
   // imported data has to land somewhere explicit -- there's no reasonable
@@ -772,6 +845,49 @@ app.post('/api/import', requireAdmin, async (req, res) => {
       });
     }
 
+    // Online accounts (in the file since 1.7). An owner that isn't in the
+    // file is reported, and the account kept without one.
+    const accountIdMapping = {};
+    const { accountRow, insertAccount } = require('./utils/onlineAccounts');
+    const { OnlineAccountUpdateSchema } = require('./middleware/schemas');
+    for (const account of importData.data.onlineAccounts || []) {
+      const label = `onlineAccount:${account?.platform || ''}/${account?.username || account?.url || account?.id}`;
+      await tryInsert(label, async () => {
+        const parsed = OnlineAccountUpdateSchema.safeParse(account);
+        if (!parsed.success) throw new Error(parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; '));
+        const person = account.person_id != null ? personIdMapping[account.person_id] || null : null;
+        const business = account.business_id != null ? businessIdMapping[account.business_id] || null : null;
+        const { values, error } = accountRow({ ...parsed.data, person_id: person, business_id: business, case_id: remapCase(account) });
+        if (error) throw new Error(error);
+        const created = await insertAccount(client, importProjectId, values);
+        if (account.id != null) accountIdMapping[account.id] = created.id;
+        count('onlineAccounts');
+        if ((account.person_id != null && !person) || (account.business_id != null && !business)) {
+          importErrors.push({ record: label, error: 'imported without its owner, who is not in the file' });
+        }
+      });
+    }
+
+    // Leaked credentials: the block is only readable with its passphrase.
+    if (leaksSkipped) importErrors.push({ record: `leakedCredentials (${importData.leakedCredentials.count ?? '?'})`, error: `skipped: ${leaksSkipped}` });
+    for (const leak of leaks) {
+      const label = `leakedCredential:${leak?.id}`;
+      await tryInsert(label, async () => {
+        const parsed = LeakedCredentialUpdateSchema.safeParse(leak);
+        if (!parsed.success) throw new Error(parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; '));
+        const mapped = (map, id) => (id != null ? map[id] || null : null);
+        const placed = {
+          person_id: mapped(personIdMapping, leak.person_id), business_id: mapped(businessIdMapping, leak.business_id), account_id: mapped(accountIdMapping, leak.account_id),
+        };
+        const { values, error } = leakRow({ ...parsed.data, ...placed }, importProjectId);
+        if (error) throw new Error(error);
+        await insertLeak(client, importProjectId, values);
+        count('leakedCredentials');
+        const lost = Object.keys(placed).filter((k) => leak[k] != null && !placed[k]);
+        if (lost.length) importErrors.push({ record: label, error: `imported without its ${lost.map((k) => k.replace('_id', '')).join(' and ')}, not in the file` });
+      });
+    }
+
     if (importData.data.transactions) {
       for (const tx of importData.data.transactions) {
         await tryInsert(`transaction:${tx.item_label || tx.transaction_type}`, () => client.query(
@@ -955,6 +1071,7 @@ app.post('/api/import', requireAdmin, async (req, res) => {
     const ids = {
       cases: caseIdMapping, people: personIdMapping, businesses: businessIdMapping, properties: propertyIdMapping,
       assets: assetIdMapping, cryptoWallets: walletIdMapping, relationships: relationshipIdMapping,
+      onlineAccounts: accountIdMapping,
     };
 
     if (importErrors.length > 0) {

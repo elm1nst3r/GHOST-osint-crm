@@ -431,3 +431,45 @@ describe('saved records in the report (#96)', () => {
     expect(REPORT_TYPE_PRESETS.summary.includeRecords).toBe(false);
   });
 });
+
+describe('online accounts', () => {
+  const people = [{ id: 1, first_name: 'Ivan', last_name: 'Petrov' }, { id: 2, first_name: 'Anna', last_name: 'Orlova' }];
+  const accounts = [
+    { platform: 'x', username: 'ivan|1', url: 'https://x.com/ivan', person_id: 1, first_name: 'Ivan', last_name: 'Petrov', status: 'active' },
+    { platform: 'telegram', username: 'anna', person_id: 2, first_name: 'Anna', last_name: 'Orlova', status: 'unknown' },
+    { platform: 'forum.example', url: 'https://forum.example/u/7', status: 'unknown' },
+  ];
+  const data = { people, businesses: [], locations: [], todos: [], records: [], accounts, cases: [] };
+  const only = { ...REPORT_TYPE_PRESETS.summary, includeSummary: false, includeTodos: false, includeCharts: false, includeAccounts: true };
+  test('a general report lists all, a person profile only theirs', () => {
+    const all = generateMarkdown(data, { ...only, reportType: 'summary' });
+    expect(all).toContain('| X (Twitter) | ivan\\|1 | https://x.com/ivan | Ivan Petrov | Active |');
+    expect(all).toContain('forum.example'); expect(all).toContain('Unknown');
+    const one = generateMarkdown({ ...data, selectedPerson: people[1] }, { ...only, reportType: 'person-profile' });
+    expect(one).toContain('Telegram'); expect(one).not.toContain('X (Twitter)'); expect(one).not.toContain('forum.example');
+  });
+});
+
+describe('leaked credentials in a report', () => {
+  const only = { ...REPORT_TYPE_PRESETS.summary, includeSummary: false, includeTodos: false, includeCharts: false };
+  const leaks = [
+    { id: 1, person_id: 1, first_name: 'Ivan', last_name: 'P', login: 'ivan@x.com', service: 'shop.example', kind: 'password', secret: 'a|b`c', same_secret_logins: 2, leak_name: 'Collection #1', leak_date: '2019-01' },
+    { id: 2, person_id: 1, login: 'ivan2', kind: 'none', same_secret_logins: 0 },
+  ];
+  const data = { people: [{ id: 1, first_name: 'Ivan', last_name: 'P' }], businesses: [], locations: [], todos: [], leaks, selectedCase: null, selectedPerson: null };
+
+  it('are in no preset', () => {
+    for (const preset of Object.values(REPORT_TYPE_PRESETS)) expect([preset.includeLeaks, preset.leakSecrets]).toEqual([false, false]);
+    expect(generateMarkdown(data, only)).not.toContain('ivan@x.com');
+  });
+  it('are masked unless the passwords were chosen', () => {
+    const masked = generateMarkdown(data, { ...only, includeLeaks: true });
+    expect(masked).toContain('ivan@x.com');
+    expect(masked).toContain('Same password on 2 logins');
+    expect(masked).toContain('Exposed, password unknown');
+    expect(masked).not.toContain('a\\|b');
+    expect(generateMarkdown(data, { ...only, includeLeaks: true, leakSecrets: true })).toContain('``a\\|b`c``');
+    // Chosen, but this one could not be shown.
+    expect(generateMarkdown({ ...data, leaks: [{ ...leaks[0], secret: undefined }] }, { ...only, includeLeaks: true, leakSecrets: true })).toContain('••••••••');
+  });
+});

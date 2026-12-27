@@ -3,6 +3,9 @@ import { saveAs } from 'file-saver';
 import i18n from '../i18n';
 import { formatPersonName } from './personName';
 import { recordSections } from './recordNormalize';
+import { platformName } from './platforms';
+import { accountName, ownerName } from './onlineAccounts';
+import { leakFound, leakOrigin } from './leakedCredentials';
 import { formatDate as formatLocalDate, formatDateTime as formatLocalDateTime, formatNumber, formatDay as formatLocalDay } from './format';
 
 // 12.5 → "12.5" / "12,5" in the report's language.
@@ -60,6 +63,8 @@ export const REPORT_SECTIONS = [
   'includeConnections',
   'includeLocations',
   'includeOsintData',
+  'includeAccounts',
+  'includeLeaks',
   'includeRecords',
   'includeTodos',
   'includeCharts',
@@ -74,6 +79,9 @@ export const REPORT_TYPE_PRESETS = {
     includeConnections: true,
     includeLocations: true,
     includeOsintData: true,
+    includeAccounts: true,
+    includeLeaks: false,
+    leakSecrets: false,
     includeRecords: true,
     includeTodos: true,
     includeCharts: true,
@@ -86,6 +94,9 @@ export const REPORT_TYPE_PRESETS = {
     includeConnections: false,
     includeLocations: false,
     includeOsintData: false,
+    includeAccounts: false,
+    includeLeaks: false,
+    leakSecrets: false,
     includeRecords: false,
     includeTodos: true,
     includeCharts: true,
@@ -98,6 +109,9 @@ export const REPORT_TYPE_PRESETS = {
     includeConnections: true,
     includeLocations: true,
     includeOsintData: true,
+    includeAccounts: true,
+    includeLeaks: false,
+    leakSecrets: false,
     includeRecords: true,
     includeTodos: false,
     includeCharts: false,
@@ -124,6 +138,34 @@ const recordTitle = (group) => [group.tool || t('recordsAddedByHand'),
   t('recordCount', { count: group.rows.length })].filter(Boolean).join(' · ');
 const recordFound = (record) => [record.retrieved_at ? formatDate(record.retrieved_at) : '',
   record.occurrences > 1 ? t('foundTimes', { count: record.occurrences }) : ''].filter(Boolean).join(' · ');
+// Online accounts of the people in the report; the others (a business's, or
+// nobody's yet) when the report isn't about one person.
+export const accountsIn = (accounts, people, subjects) => {
+  const ids = new Set(subjects.map((p) => p.id));
+  return (Array.isArray(accounts) ? accounts : []).filter((a) => (a.person_id ? ids.has(a.person_id) : subjects === people));
+};
+const accountCells = (a) => [platformName(a.platform), accountName(a), a.url || '', ownerName(a) || t('accountOwnerUnknown'),
+  [a.status !== 'unknown' && i18n.t(`onlineAccounts.statuses.${a.status}`), a.verification && i18n.t(`linkDetails.verifications.${a.verification}`),
+    a.confidence != null && i18n.t('linkDetails.sure', { value: a.confidence })].filter(Boolean).join(', '),
+  a.notes || ''];
+const ACCOUNT_COLUMNS = ['colPlatform', 'colUsername', 'colLink', 'colOwner', 'colStatus', 'colNotes'];
+
+// Leaked credentials: only when chosen, and masked unless the passwords were
+// asked for (ReportGenerator fetches those; each one is logged).
+const leakCells = (c, secrets) => [c.login || '', c.service || '',
+  c.kind === 'none' ? i18n.t('leaks.kinds.none') : secrets && c.secret != null ? c.secret
+    : `•••••••• (${i18n.t(`leaks.kinds.${c.kind}`)}${c.hash_type ? `, ${c.hash_type}` : ''})`,
+  leakOrigin(c), leakFound(c), ownerName(c) || t('accountOwnerUnknown'),
+  [c.same_secret_logins > 1 && i18n.t(c.kind === 'hash' ? 'leaks.sameHash' : 'leaks.samePassword', { count: c.same_secret_logins }),
+    c.verification && i18n.t(`linkDetails.verifications.${c.verification}`), c.notes].filter(Boolean).join('. ')];
+// Inline code in a table: backticks get a longer fence, pipes an escape.
+const codeCell = (v) => {
+  const fence = '`'.repeat(Math.max(0, ...(String(v).match(/`+/g) || []).map((m) => m.length)) + 1);
+  const text = String(v).replace(/\r?\n/g, ' ').replace(/\|/g, '\\|');
+  return /^`|`$|^ | $/.test(text) ? `${fence} ${text} ${fence}` : `${fence}${text}${fence}`;
+};
+const LEAK_COLUMNS = ['colLogin', 'colService', 'colPassword', 'colLeak', 'colFoundIn', 'colOwner', 'colNotes'];
+
 const sectionsFor = (subjects, records) => recordSections(subjects, Array.isArray(records) ? records : []);
 
 // ── Markdown generator ──────────────────────────────────────────────────────
@@ -217,6 +259,21 @@ export const generateMarkdown = (data, options) => {
         md += `\n`;
       });
     }
+  }
+
+  const accounts = options.includeAccounts ? accountsIn(data.accounts, people, subjects) : [];
+  if (accounts.length > 0) {
+    const cell = (v) => String(v ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>');
+    md += `## ${t('onlineAccounts')}\n\n| ${ACCOUNT_COLUMNS.map((c) => t(c)).join(' | ')} |\n|${ACCOUNT_COLUMNS.map(() => '---').join('|')}|\n`;
+    md += `${accounts.map((a) => `| ${accountCells(a).map(cell).join(' | ')} |`).join('\n')}\n\n`;
+  }
+
+  const leaks = options.includeLeaks ? accountsIn(data.leaks, people, subjects) : [];
+  if (leaks.length > 0) {
+    // A password may hold any character: shown as code, without line breaks.
+    const cell = (v) => String(v ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>');
+    md += `## ${t('leakedCredentials')}\n\n| ${LEAK_COLUMNS.map((c) => t(c)).join(' | ')} |\n|${LEAK_COLUMNS.map(() => '---').join('|')}|\n`;
+    md += `${leaks.map((c) => `| ${leakCells(c, options.leakSecrets).map((v, i) => (i === 2 && options.leakSecrets && c.secret != null ? codeCell(v) : cell(v))).join(' | ')} |`).join('\n')}\n\n`;
   }
 
   if (options.includeRecords) {
@@ -488,6 +545,28 @@ export const downloadWord = async (data, options) => {
         children.push(blank());
       });
     }
+  }
+
+  const accounts = options.includeAccounts ? accountsIn(data.accounts, people, subjects) : [];
+  if (accounts.length > 0) {
+    children.push(p(t('onlineAccounts'), HeadingLevel.HEADING_1));
+    accounts.forEach((a) => {
+      const [platform, name, ...rest] = accountCells(a);
+      children.push(p(`${platform}: ${name}`, HeadingLevel.HEADING_3));
+      rest.forEach((value, i) => { if (value) children.push(p(`${t(ACCOUNT_COLUMNS[i + 2])}: ${value}`)); });
+    });
+    children.push(blank());
+  }
+
+  const leaks = options.includeLeaks ? accountsIn(data.leaks, people, subjects) : [];
+  if (leaks.length > 0) {
+    children.push(p(t('leakedCredentials'), HeadingLevel.HEADING_1));
+    leaks.forEach((c) => {
+      const [login, ...rest] = leakCells(c, options.leakSecrets);
+      children.push(p(login || c.service || `#${c.id}`, HeadingLevel.HEADING_3));
+      rest.forEach((value, i) => { if (value) children.push(p(`${t(LEAK_COLUMNS[i + 1])}: ${value}`)); });
+    });
+    children.push(blank());
   }
 
   if (options.includeRecords) {

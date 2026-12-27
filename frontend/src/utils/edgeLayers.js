@@ -24,11 +24,11 @@ const TYPES_BY_LAYER = {
   // "Broadly an exchange of value or gifts" — includes endorsements, not just
   // cash, per zbyte64's newspaper-endorsement example.
   financial: ['transaction'],
-  social: ['family', 'parent', 'child', 'spouse', 'sibling', 'friend', 'associate', 'enemy'],
+  social: ['family', 'parent', 'child', 'spouse', 'sibling', 'partner', 'guardian', 'ward', 'friend', 'associate', 'enemy'],
   investigative: ['suspect', 'witness', 'victim'],
   // Shared identifiers (emails, phones, usernames…) and wireless networks
   // (graph plan): traces rather than relationships.
-  digital: ['identifier', 'uses_network'],
+  digital: ['identifier', 'uses_network', 'has_account'],
   other: ['other'],
 };
 

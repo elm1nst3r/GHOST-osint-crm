@@ -2,8 +2,10 @@
 const fs = require('fs');
 const path = require('path');
 const { remapRelationship } = require('./importRemap');
-const { LinkDetailsSchema } = require('../middleware/schemas');
+const { LinkDetailsSchema, OnlineAccountUpdateSchema } = require('../middleware/schemas');
 const { DETAIL_COLUMNS } = require('./linkDetails');
+const { accountRow } = require('./onlineAccounts');
+const { PLATFORMS } = require('./platforms');
 
 const docs = path.join(__dirname, '..', '..', 'docs');
 const guide = path.join(docs, 'import-format.md');
@@ -18,6 +20,17 @@ const guide = path.join(docs, 'import-format.md');
       expect(remapRelationship(link, maps).ok).toBe(true);
       expect(LinkDetailsSchema.safeParse(link).error).toBeUndefined();
     }
+  });
+
+  test('every account in the example is valid, every field and platform described', () => {
+    const text = fs.readFileSync(guide, 'utf8');
+    for (const account of data.onlineAccounts) {
+      const parsed = OnlineAccountUpdateSchema.safeParse(account);
+      expect(parsed.error).toBeUndefined();
+      expect(accountRow(parsed.data).error).toBeUndefined();
+    }
+    for (const k of Object.keys(OnlineAccountUpdateSchema.shape)) if (k !== 'case_id') expect(text).toContain(`\`${k}\``);
+    for (const p of PLATFORMS) expect(text).toContain(`\`${p.id}\``);
   });
 
   test('every link detail is described', () => {

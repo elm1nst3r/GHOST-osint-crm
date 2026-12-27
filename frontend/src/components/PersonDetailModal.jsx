@@ -18,6 +18,7 @@ import { useUI } from '../contexts/UIContext';
 import { useProject } from '../contexts/ProjectContext';
 import { formatPersonName } from '../utils/personName';
 import FilesPanel from './files/FilesPanel';
+import AccountsPanel from './accounts/AccountsPanel';
 import PersonRecordsPanel from './records/PersonRecordsPanel';
 import { useModules } from '../contexts/ModulesContext';
 import ToolRunModal from './tools/ToolRunModal';
@@ -27,7 +28,7 @@ import { inputKindForOsint, operationsForInput, runnableTools } from '../utils/i
 const findingsOf = (osint) => (Array.isArray(osint.sources) ? osint.sources : (osint.source ? [osint.source] : []));
 const SHOWN_SOURCES = 5;
 // Tabs that belong to a module an admin can switch off.
-const TAB_MODULE = { records: 'tools', transactions: 'transactions', ledger: 'transactions', assets: 'assets', files: 'files' };
+const TAB_MODULE = { records: 'tools', transactions: 'transactions', ledger: 'transactions', assets: 'assets', files: 'files', accounts: 'accounts' };
 import DeceasedBadge from './DeceasedBadge';
 import { personAge, formatDay } from '../utils/format';
 import ShowInGraphButton from './ShowInGraphButton';
@@ -103,6 +104,7 @@ const PersonDetailModal = () => {
     setPeople((prev) => prev.map((p) => (p.id === person.id ? { ...p, osint_data: osintData } : p)));
     setSelectedPersonForDetail({ ...person, osint_data: osintData });
   };
+  const reloadOsint = () => { peopleAPI.getById(person.id).then((p) => handleOsintAdded(p.osint_data)).catch(() => {}); };
 
   useEffect(() => {
     if (!person?.id) return;
@@ -227,7 +229,7 @@ const PersonDetailModal = () => {
           {/* Tabs */}
           <div className="border-b border-gray-200 dark:border-gray-700 overflow-x-auto">
             <div className="flex min-w-max">
-            {['details', 'records', 'relationships', 'locations', 'travel', 'transactions', 'assets', 'ledger', 'files'].filter((tab) => moduleOn(TAB_MODULE[tab])).map((tab) => (
+            {['details', 'accounts', 'records', 'relationships', 'locations', 'travel', 'transactions', 'assets', 'ledger', 'files'].filter((tab) => moduleOn(TAB_MODULE[tab])).map((tab) => (
                <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
@@ -567,6 +569,12 @@ const PersonDetailModal = () => {
             {activeTab === 'ledger' && (
               <div className="p-6">
                 <EntityLedger entityType="people" entityId={person.id} />
+              </div>
+            )}
+
+            {activeTab === 'accounts' && (
+              <div className="p-6">
+                <AccountsPanel owner={{ person_id: person.id, project_id: person.project_id }} onMoved={reloadOsint} patterns />
               </div>
             )}
 

@@ -82,7 +82,7 @@ const useSourceLabel = () => {
       ui.selectedBusinessForDetail?.name ||
       ui.selectedPropertyForDetail?.name ||
       ui.selectedAssetForDetail?.name ||
-      ui.selectedCryptoWalletForDetail?.label || ui.selectedCryptoWalletForDetail?.address ||
+      ui.selectedOnlineAccountForDetail?.username || ui.selectedCryptoWalletForDetail?.label || ui.selectedCryptoWalletForDetail?.address ||
       null;
     return [activeProject?.name, t(`app.nav.${ui.activeSection}`, { defaultValue: ui.activeSection }), entity]
       .filter(Boolean).join(' · ');

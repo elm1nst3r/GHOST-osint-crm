@@ -48,6 +48,8 @@ they can do there depends on their project role.
 |---|:---:|:---:|:---:|
 | Read and write the project's records | ✅ | ✅ | ✅ |
 | See the project's member list | ✅ | ✅ | ✅ |
+| See that a login has leaked, and add or edit [leaked credentials](#leaked-credentials) | ✅ | ✅ | ✅ |
+| Show a leaked password | ✅ | ✅ | — |
 | Edit project settings (name, description, icon, status, cross-project linking) | ✅ | ✅ | — |
 | Add and remove investigators | ✅ | ✅ | — |
 | Add, promote, demote and remove managers | ✅ | — | — |
@@ -202,6 +204,27 @@ Other providers work the same way: register a "web" client with the redirect URI
 
 **Behind a reverse proxy.** Single sign-on needs GHOST served over HTTPS. Let the proxy in front of port 8080 terminate HTTPS and send `X-Forwarded-Proto: https` (Caddy, Traefik and most others do by default); GHOST passes it on to the backend. Set `TRUST_PROXY=2` in `.env` so the sign-in limits count each user's own address rather than the proxy's. If the sign-in round trip ends back on the sign-in page with no error, the backend log says whether the request reached it as plain HTTP.
 
+### Leaked Credentials
+
+Off until an administrator switches them on in Settings → Security. In some
+countries having or using leaked credentials is restricted or illegal, so check
+that first.
+
+They need a `SECRETS_KEY` of at least 32 characters on the server
+(`openssl rand -hex 32`). **Keep a copy of it.** If it is lost or changed, the
+stored passwords can't be read any more, and a database backup alone won't
+bring them back.
+
+- Everyone in a project sees which logins leaked and whether a password is
+  reused. Only owners, managers and administrators can show one, and the audit
+  log records who did.
+- API tokens and the MCP server get nothing of it.
+- Switching it off hides everything and closes the API. The entries stay stored,
+  encrypted, until you switch it on again or delete the project.
+- Notes and saved records are not encrypted. Keep passwords out of notes, and
+  move the ones in saved records over (open the record, then + next to the
+  password). A database backup made before that still has the old text.
+
 ### Managing Users (Admin only)
 1. Log in as admin
 2. Go to **Settings → User Management**
@@ -317,6 +340,9 @@ DB_HOST=db
 DB_NAME=osint_crm_db
 DB_PASSWORD=<generate with: openssl rand -base64 24>
 DB_PORT=5432
+
+# Optional. Needed for leaked credentials; keep a copy somewhere safe
+SECRETS_KEY=<generate with: openssl rand -hex 32>
 ```
 
 ⚠️ Never commit `.env` to version control. Never use placeholder values in production.

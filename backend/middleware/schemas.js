@@ -677,6 +677,90 @@ const CryptoWalletUpdateSchema = z.object({
   ...cryptoWalletBaseFields,
 });
 
+// ── Online accounts ───────────────────────────────────────────────────────────
+// A platform plus a username, id or link; a link to a known platform is enough
+// on its own (utils/platforms.js). Nothing has a default here: on an edit,
+// what isn't sent stays as it is.
+
+const onlineAccountFields = {
+  platform: optStr(100).describe('e.g. x, instagram, telegram; a site\'s domain for others. Taken from url when left out'),
+  username: optStr(255),
+  platform_user_id: optStr(255).describe('The platform\'s own id for the account; stays the same when it is renamed'),
+  url: optStr(2000).describe('Link to the profile. Filled in from the platform and username when left out'),
+  display_name: optStr(255),
+  status: z.union([z.enum(['active', 'private', 'suspended', 'deleted', 'unknown']), z.literal('').transform(() => null), z.null()]).optional(),
+  person_id: optId().describe('Owner. Leave both owners out when it is unknown'),
+  business_id: optId().describe('Owner'),
+  confidence: optNum(z.number().int().min(0).max(100)).describe('How sure it belongs to the owner, 0 to 100'),
+  verification: linkDetailFields.verification,
+  linked_email: optStr(255),
+  linked_phone: optStr(100),
+  created_on: partialDate,
+  first_seen: partialDate,
+  last_seen: partialDate,
+  last_checked: partialDate,
+  previous_usernames: z.array(z.object({ username: z.string().trim().min(1).max(255), until: partialDate })).max(100).optional(),
+  evidence: linkDetailFields.evidence.describe('Where it was found, and when'),
+  notes: optStr(10000),
+  case_id: optId(),
+};
+
+const OnlineAccountUpdateSchema = z.object(onlineAccountFields);
+const OnlineAccountCreateSchema = z.object({ project_id: reqId('project_id'), ...onlineAccountFields });
+const OnlineAccountMoveSchema = z.object({
+  entries: z.array(z.object({
+    person_id: reqId('person_id'), type: z.string().min(1).max(100), value: z.string().min(1).max(1000),
+  })).min(1).max(1000),
+});
+
+// ── Username suggestions (online-accounts plan, part 2) ───────────────────────
+const UsernameSuggestionAcceptSchema = z.object({
+  project_id: reqId('project_id'),
+  id: z.string().min(1).max(600),
+  // How the two are linked; not used when an account gets its owner.
+  relationship_type: z.string().max(100).nullish(),
+  // Why, in the reader's own language; GHOST writes one when it's left out.
+  note: z.string().max(5000).nullish(),
+});
+const UsernameSuggestionDismissSchema = z.object({
+  project_id: reqId('project_id'),
+  ids: z.array(z.string().min(1).max(600)).min(1).max(500),
+  dismissed: z.boolean().default(true),
+});
+
+// ── Leaked credentials (online-accounts plan, part 3) ─────────────────────────
+// `secret` is never returned by any list; what isn't sent on an edit stays.
+const leakFields = {
+  person_id: optId().describe('Whose login it is. Leave both owners out when it is unknown'),
+  business_id: optId().describe('Whose login it is'),
+  account_id: optId().describe('The online account it belongs to; the account\'s owner then counts as the owner'),
+  login: optStr(255).describe('The email address, username or phone number in the leak'),
+  service: optStr(255).describe('The website or service the login is for'),
+  leak_name: optStr(255).describe('The leak it comes from, e.g. "Collection #1"'),
+  leak_date: partialDate,
+  found_in: optStr(500).describe('Where you found it: a tool, a website, a file'),
+  found_on: partialDate,
+  kind: z.enum(['password', 'hash', 'none']).optional().describe('none: only known to be exposed'),
+  hash_type: optStr(50).describe('e.g. md5, sha1, bcrypt'),
+  secret: optStr(4000).describe('The password or hash. Stored encrypted; left out on an edit, it stays'),
+  verification: linkDetailFields.verification,
+  notes: optStr(10000),
+};
+const LeakedCredentialUpdateSchema = z.object(leakFields);
+const LeakedCredentialCreateSchema = z.object({ project_id: reqId('project_id'), ...leakFields });
+const { secret: _secret, ...leakFieldsWithoutSecret } = leakFields;
+const LeakedCredentialFromRecordSchema = z.object({
+  record_id: reqId('record_id'),
+  path: z.string().min(1).max(2000).describe('Where the password is in the record, e.g. result[2].password'),
+  ...leakFieldsWithoutSecret,
+  kind: z.enum(['password', 'hash']).default('password'),
+});
+const SettingsLeakedCredentialsSchema = z.object({ enabled: z.boolean() });
+const ExportWithLeaksSchema = z.object({
+  project_id: optId(),
+  passphrase: z.string().min(8, 'The passphrase must be at least 8 characters').max(500),
+});
+
 // ── Files (issue #97) ─────────────────────────────────────────────────────────
 // The upload is multipart: multer fills req.body with these as strings before
 // validate() runs, which is why ids go through the coercing helpers. One of
@@ -910,6 +994,16 @@ module.exports = {
   AssetUpdateSchema,
   CryptoWalletCreateSchema,
   CryptoWalletUpdateSchema,
+  OnlineAccountCreateSchema,
+  OnlineAccountUpdateSchema,
+  OnlineAccountMoveSchema,
+  UsernameSuggestionAcceptSchema,
+  UsernameSuggestionDismissSchema,
+  LeakedCredentialCreateSchema,
+  LeakedCredentialUpdateSchema,
+  LeakedCredentialFromRecordSchema,
+  SettingsLeakedCredentialsSchema,
+  ExportWithLeaksSchema,
   FileUploadSchema,
   FileUpdateSchema,
   OsintRecordsAddSchema,

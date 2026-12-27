@@ -25,7 +25,7 @@ function adjacency(graph) {
 export function findMatches(nodes, term, formatName = null) {
   const q = String(term || '').trim().toLowerCase();
   if (!q) return [];
-  return nodes.filter((n) => [nodeLabel(n, formatName), n.label, n.address, ...(n.aliases || [])]
+  return nodes.filter((n) => [nodeLabel(n, formatName), n.label, n.address, n.display_name, n.url, ...(n.aliases || [])]
     .filter(Boolean).join(' ').toLowerCase().includes(q)).map((n) => n.id);
 }
 

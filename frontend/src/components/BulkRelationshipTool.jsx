@@ -7,7 +7,8 @@ import { X, Link as LinkIcon, Upload, AlertCircle, Check, HelpCircle } from 'luc
 import { peopleAPI } from '../utils/api';
 
 const RELATIONSHIP_TYPES = [
-  'family', 'parent', 'child', 'spouse', 'sibling', 'friend', 'enemy', 'associate', 'employer',
+  'family', 'parent', 'child', 'spouse', 'sibling', 'partner', 'guardian', 'ward',
+  'friend', 'enemy', 'associate', 'employer',
   'suspect', 'witness', 'victim', 'other'
 ];
 

@@ -3,16 +3,20 @@
 // A person's saved records (issue #96): results integrations returned, kept
 // exactly as the provider sent them. Each shows where it came from (tool,
 // the source the record names, search, date, count); any value in it can be
-// added to the person's OSINT data later, keeping a link to the record.
+// added to the person's OSINT data later, keeping a link to the record. A
+// password in it can be moved to the leaked credentials instead.
 import { useEffect, useEffectEvent, useMemo, useState, useTransition } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Search, Trash2, Loader2, Plus, X, Database, ChevronDown, ChevronRight } from 'lucide-react';
-import { osintRecordsAPI, peopleAPI } from '../../utils/api';
+import { KeyRound, Search, Trash2, Loader2, Plus, X, Database, ChevronDown, ChevronRight } from 'lucide-react';
+import { leakedCredentialsAPI, osintRecordsAPI, peopleAPI } from '../../utils/api';
 import { useModelOptions } from '../../utils/useModelOptions';
 import { OSINT_DATA_TYPES } from '../../utils/constants';
 import { translateOptions } from '../../utils/optionLabels';
 import { guessOsintType } from '../../utils/integrations';
 import { formatDateTime } from '../../utils/format';
+import { useModules } from '../../contexts/ModulesContext';
+import { useData } from '../../contexts/DataContext';
+import { loginBeside, secretKind } from '../../utils/leakedCredentials';
 import JsonTree from './JsonTree';
 
 const LIMIT = 500;
@@ -50,10 +54,46 @@ const AddValueForm = ({ pick, types, onCancel, onAdd, busy }) => {
   );
 };
 
-const RecordCard = ({ record, types, personId, onDeleted, onOsintAdded }) => {
+// Taking a password out of the record: it is stored encrypted, and the record
+// keeps a note in its place.
+const MovePasswordForm = ({ pick, record, busy, onCancel, onMove }) => {
+  const { t } = useTranslation();
+  const [kind, setKind] = useState(secretKind(pick.path) || 'password');
+  const [login, setLogin] = useState(() => loginBeside(record.data, pick.path));
+  const [service, setService] = useState('');
+  const [leak, setLeak] = useState(record.record_source || '');
+  const input = 'block w-full mt-1 px-2 py-1.5 text-sm rounded-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800';
+  const small = 'text-xs text-gray-600 dark:text-gray-300';
+  return (
+    <form
+      className="mt-2 p-3 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/20 space-y-3"
+      onSubmit={(e) => { e.preventDefault(); onMove({ kind, login: login.trim() || null, service: service.trim() || null, leak_name: leak.trim().slice(0, 255) || null }); }}
+    >
+      <p className={small}>{t('leaks.record.intro')} <code dir="ltr" className="font-mono">{pick.path}</code></p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <label className={small}>{t('leaks.fields.kind')}
+          <select value={kind} onChange={(e) => setKind(e.target.value)} className={input}>{['password', 'hash'].map((k) => <option key={k} value={k}>{t(`leaks.kinds.${k}`)}</option>)}</select>
+        </label>
+        <label className={small}>{t('leaks.fields.login')}<input value={login} onChange={(e) => setLogin(e.target.value)} dir="ltr" maxLength={255} className={input} /></label>
+        <label className={small}>{t('leaks.fields.service')}<input value={service} onChange={(e) => setService(e.target.value)} maxLength={255} className={input} /></label>
+        <label className={small}>{t('leaks.fields.leak_name')}<input value={leak} onChange={(e) => setLeak(e.target.value)} maxLength={255} className={input} /></label>
+      </div>
+      <div className="flex flex-wrap justify-end gap-2">
+        <button type="button" onClick={onCancel} className="px-3 py-1.5 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{t('common.cancel')}</button>
+        <button type="submit" disabled={busy} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700 disabled:opacity-50">
+          {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}{t('leaks.record.move')}
+        </button>
+      </div>
+    </form>
+  );
+};
+
+const RecordCard = ({ record, types, personId, onDeleted, onOsintAdded, onDataChanged }) => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const [pick, setPick] = useState(null);
+  const { leaksOn } = useModules();
+  const { accountsChanged } = useData();
+  const [pick, setPick] = useState(null); // { path, value, move }
   const [confirming, setConfirming] = useState(false);
   const [message, setMessage] = useState(null);
   const [busy, startAction] = useTransition();
@@ -79,6 +119,22 @@ const RecordCard = ({ record, types, personId, onDeleted, onOsintAdded }) => {
       setPick(null);
       setMessage({ ok: true, text: res.added ? t('records.addedNew', { value }) : t('records.addedExisting', { value }) });
       onOsintAdded?.(res.osint_data);
+    } catch (err) {
+      setMessage({ ok: false, text: err.message });
+    }
+  });
+
+  const movePassword = (details) => startAction(async () => {
+    try {
+      const { data, remaining } = await leakedCredentialsAPI.fromRecord({
+        record_id: record.id, path: pick.path, ...details,
+        found_in: (record.tool_name || record.integration_id || t('records.import')).slice(0, 500),
+        found_on: record.retrieved_at ? new Date(record.retrieved_at).toISOString().slice(0, 10) : null,
+      });
+      setPick(null);
+      setMessage(remaining ? { warn: true, text: t('leaks.record.remaining', { count: remaining }) } : { ok: true, text: t('leaks.record.moved') });
+      onDataChanged(record.id, data);
+      accountsChanged();
     } catch (err) {
       setMessage({ ok: false, text: err.message });
     }
@@ -123,11 +179,15 @@ const RecordCard = ({ record, types, personId, onDeleted, onOsintAdded }) => {
       {open && (
         <div className="px-3 pb-3 border-t border-gray-100 dark:border-gray-700 pt-2 overflow-x-auto">
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">{t('records.pickHint')}</p>
-          <JsonTree value={record.data} onPick={(path, value) => { setMessage(null); setPick({ path, value }); }} />
-          {pick && <AddValueForm key={pick.path} pick={pick} types={types} busy={busy} onCancel={() => setPick(null)} onAdd={add} />}
+          <JsonTree value={record.data} onPick={(path, value) => { setMessage(null); setPick({ path, value, move: leaksOn && Boolean(secretKind(path)) }); }} />
+          {pick && leaksOn && (
+            <button type="button" onClick={() => setPick({ ...pick, move: !pick.move })} className="mt-3 text-sm text-accent-ink hover:underline">{t(pick.move ? 'leaks.record.instead' : 'leaks.record.offer')}</button>
+          )}
+          {pick?.move && <MovePasswordForm key={`move:${pick.path}`} pick={pick} record={record} busy={busy} onCancel={() => setPick(null)} onMove={movePassword} />}
+          {pick && !pick.move && <AddValueForm key={pick.path} pick={pick} types={types} busy={busy} onCancel={() => setPick(null)} onAdd={add} />}
         </div>
       )}
-      {message && <p className={`px-3 pb-2 text-xs ${message.ok ? 'text-green-700 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>{message.text}</p>}
+      {message && <p className={`px-3 pb-2 text-xs ${message.ok ? 'text-green-700 dark:text-green-400' : message.warn ? 'text-amber-700 dark:text-amber-400' : 'text-red-600 dark:text-red-400'}`}>{message.text}</p>}
     </div>
   );
 };
@@ -158,6 +218,7 @@ const PersonRecordsPanel = ({ personId, onOsintAdded, onCount }) => {
     ? state.records.filter((r) => `${JSON.stringify(r.data)} ${r.record_source || ''} ${r.query || ''} ${r.tool_name || ''}`.toLowerCase().includes(needle))
     : state.records;
 
+  const dataChanged = (id, data) => setState((s) => ({ ...s, records: s.records.map((r) => (r.id === id ? { ...r, data } : r)) }));
   const removed = (id) => {
     setState((s) => ({ ...s, records: s.records.filter((r) => r.id !== id), total: s.total - 1 }));
     onCount?.(state.total - 1);
@@ -186,7 +247,7 @@ const PersonRecordsPanel = ({ personId, onOsintAdded, onCount }) => {
       {!loading && !state.error && state.records.length === 0 && <p className="text-sm text-gray-500 dark:text-gray-400">{t('records.empty')}</p>}
       {!loading && needle && shown.length === 0 && state.records.length > 0 && <p className="text-sm text-gray-500 dark:text-gray-400">{t('records.noMatch')}</p>}
       {shown.map((r) => (
-        <RecordCard key={r.id} record={r} types={types} personId={personId} onDeleted={removed} onOsintAdded={onOsintAdded} />
+        <RecordCard key={r.id} record={r} types={types} personId={personId} onDeleted={removed} onDataChanged={dataChanged} onOsintAdded={onOsintAdded} />
       ))}
       {state.total > state.records.length && <p className="text-xs text-gray-500">{t('records.more', { count: state.records.length, total: state.total })}</p>}
     </div>

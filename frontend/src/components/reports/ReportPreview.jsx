@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { ChevronRight } from 'lucide-react';
-import { getFullName, resolveOptions, subjectsOf } from '../../utils/reportGenerators';
+import { getFullName, resolveOptions, subjectsOf, accountsIn } from '../../utils/reportGenerators';
 
 const StatRow = ({ label, value }) => (
   <div className="flex items-center justify-between py-1.5 border-b border-gray-100 dark:border-slate-700 last:border-0">
@@ -53,6 +53,8 @@ const ReportPreview = ({ data, reportOptions }) => {
           {opts.includeSummary     && <SectionEntry label={t('reportOptions.sections.executiveSummary')} />}
           {opts.includePeople      && <SectionEntry label={t('reportPreview.peopleProfilesCount', { count: subjects.length })} />}
           {opts.includeOsintData   && <SectionEntry label={t('reportPreview.osintIntelligence')} />}
+          {opts.includeAccounts    && <SectionEntry label={t('reportPreview.accountsCount', { count: accountsIn(data.accounts, people, subjects).length })} />}
+          {opts.includeLeaks       && <SectionEntry label={t('leaks.count', { count: accountsIn(data.leaks, people, subjects).length })} />}
           {opts.includeRecords     && <SectionEntry label={t('reportPreview.savedRecordsCount', { count: subjectRecords })} />}
           {opts.includeBusinesses  && <SectionEntry label={t('reportOptions.sections.businesses')} />}
           {opts.includeConnections && <SectionEntry label={t('reportPreview.connectionsAnalysis')} />}

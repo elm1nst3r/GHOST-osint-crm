@@ -3,13 +3,14 @@
 // and for admins the "require two-factor" switch.
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ShieldCheck, KeySquare, Users, Loader2 } from 'lucide-react';
+import { ShieldCheck, KeySquare, Users, Loader2, KeyRound } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { accountAPI } from '../../utils/authAPI';
 import { securityErrorMessage } from '../../utils/passkeys';
 import TwoFactorSection from './security/TwoFactorSection';
 import ApiTokensSection from './security/ApiTokensSection';
 import SecurityPolicySection from './security/SecurityPolicySection';
+import LeaksSection from './security/LeaksSection';
 import { ErrorNote } from './security/Dialog';
 
 const Section = ({ icon: Icon, title, description, children, first = false }) => (
@@ -60,6 +61,12 @@ const SecurityTab = () => {
       {currentUser?.role === 'admin' && security && (
         <Section icon={Users} title={t('security.policy.title')}>
           <SecurityPolicySection />
+        </Section>
+      )}
+
+      {currentUser?.role === 'admin' && (
+        <Section icon={KeyRound} title={t('leaks.title')}>
+          <LeaksSection />
         </Section>
       )}
     </div>

@@ -1,25 +1,45 @@
 {
-  "version": "1.6",
+  "version": "1.7",
   "data": {
     "cases": [
-      { "case_name": "Harbour warehouse", "description": "Who controls the warehouse?", "status": "active" }
+      {
+        "case_name": "Harbour warehouse",
+        "description": "Who controls the warehouse?",
+        "status": "active"
+      }
     ],
     "people": [
       {
         "id": 1,
         "first_name": "Ada",
         "last_name": "Example",
-        "aliases": ["A. Example"],
+        "aliases": [
+          "A. Example"
+        ],
         "date_of_birth": "1979-04-02",
         "category": "Person of Interest",
         "status": "Open",
         "case_name": "Harbour warehouse",
         "osint_data": [
-          { "type": "Email", "value": "ada@example.org", "notes": "Company website" },
-          { "type": "Phone", "value": "+44 20 7946 0000" }
+          {
+            "type": "Email",
+            "value": "ada@example.org",
+            "notes": "Company website"
+          },
+          {
+            "type": "Phone",
+            "value": "+44 20 7946 0000"
+          }
         ],
         "locations": [
-          { "type": "primary_residence", "address": "1 Example Street", "city": "London", "country": "United Kingdom", "latitude": 51.5072, "longitude": -0.1276 }
+          {
+            "type": "primary_residence",
+            "address": "1 Example Street",
+            "city": "London",
+            "country": "United Kingdom",
+            "latitude": 51.5072,
+            "longitude": -0.1276
+          }
         ]
       },
       {
@@ -34,14 +54,53 @@
       {
         "id": 1,
         "name": "Example Shipping Ltd",
-        "trade_names": ["ExShip"],
+        "trade_names": [
+          "ExShip"
+        ],
         "registration_number": "01234567",
         "status": "active",
         "case_name": "Harbour warehouse"
       }
     ],
+    "onlineAccounts": [
+      {
+        "id": 1,
+        "platform": "x",
+        "username": "ada_example",
+        "person_id": 1,
+        "display_name": "Ada",
+        "status": "active",
+        "created_on": "2019-06",
+        "last_seen": "2026-12-20",
+        "confidence": 80,
+        "verification": "confirmed",
+        "previous_usernames": [
+          {
+            "username": "ada1979",
+            "until": "2022"
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Link on the company website",
+            "url": "https://example.org/team",
+            "date": "2026-12-20"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "url": "https://www.instagram.com/unknown.example/",
+        "notes": "Nobody is tied to this one yet."
+      }
+    ],
     "cryptoWallets": [
-      { "id": 1, "address": "0x000000000000000000000000000000000000dEaD", "network": "ethereum", "label": "Payments" }
+      {
+        "id": 1,
+        "address": "0x000000000000000000000000000000000000dEaD",
+        "network": "ethereum",
+        "label": "Payments"
+      }
     ],
     "relationships": [
       {

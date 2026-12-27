@@ -50,9 +50,13 @@ const ROUTE_SCHEMAS = {
   'properties.js': shape(S.PropertyCreateSchema, S.PropertyUpdateSchema),
   'assets.js': shape(S.AssetCreateSchema, S.AssetUpdateSchema),
   'cryptoWallets.js': shape(S.CryptoWalletCreateSchema, S.CryptoWalletUpdateSchema),
+  'usernames.js': shape(S.UsernameSuggestionAcceptSchema, S.UsernameSuggestionDismissSchema),
+  'leakedCredentials.js': shape(S.LeakedCredentialCreateSchema, S.LeakedCredentialUpdateSchema, S.LeakedCredentialFromRecordSchema),
+  'onlineAccounts.js': shape(S.OnlineAccountCreateSchema, S.OnlineAccountUpdateSchema, S.OnlineAccountMoveSchema),
   'files.js': shape(S.FileUploadSchema, S.FileUpdateSchema),
   'transactions.js': shape(S.TransactionCreateSchema, S.TransactionUpdateSchema),
   'settings.js': shape(
+    S.SettingsLeakedCredentialsSchema,
     S.SettingsCustomFieldCreateSchema,
     S.SettingsCustomFieldUpdateSchema,
     S.SettingsModelOptionCreateSchema,

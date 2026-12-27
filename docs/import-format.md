@@ -5,8 +5,9 @@ such a file yourself, from a script, a converter or another tool, and import it
 into a project. [`import-example.json`](import-example.json) is a small complete
 example.
 
-This page describes **format 1.6** (GHOST 3.6.0 and later). Format 1.5 files
-import the same way; they just can't carry the link details marked *1.6*.
+This page describes **format 1.7** (GHOST 3.8.0 and later). Files in format 1.5
+and 1.6 import the same way. What a later format added is marked *1.6* or *1.7*;
+an older GHOST ignores those fields and lists.
 
 ## What you can rely on
 
@@ -37,23 +38,27 @@ had an `id` in the file *(GHOST 3.7.0 and later)*:
 ```
 
 The sections are `cases`, `people`, `businesses`, `properties`, `assets`,
-`cryptoWallets` and `relationships`. With the new id you can update a record
+`cryptoWallets`, `relationships` and, since format 1.7, `onlineAccounts`. With the new id you can update a record
 through the API, for example `PUT /api/people/57`.
 
 ## The file
 
 ```json
-{ "version": "1.6", "data": { "people": [], "businesses": [], "relationships": [] } }
+{ "version": "1.7", "data": { "people": [], "businesses": [], "relationships": [] } }
 ```
 
 `version` and `data` are required. Every list in `data` is optional:
-`cases`, `people`, `businesses`, `cryptoWallets`, `relationships`, `properties`,
-`assets`, `transactions`, `wirelessNetworks`, `travelHistory`, `todos`,
-`osintRecords`, `customFields`, `modelOptions`, `tools`. The first five are
-described below; for the others, export a project that has them and follow that.
+`cases`, `people`, `businesses`, `onlineAccounts`, `cryptoWallets`,
+`relationships`, `properties`, `assets`, `transactions`, `wirelessNetworks`,
+`travelHistory`, `todos`, `osintRecords`, `customFields`, `modelOptions`,
+`tools`. The first six are described below; for the others, export a project that has them and follow that.
 
 Dates are `YYYY-MM-DD` unless noted. A person's or business's dates must be full
 dates: leave the field out and put "born 1979" in the notes if that's all you know.
+
+A GHOST export can also have a block `leakedCredentials` next to `data`. It is
+encrypted with a passphrase and only meant for another GHOST: leave it out of
+files you write yourself.
 
 ### `cases`
 
@@ -95,6 +100,29 @@ Other records join a case with `case_name`.
 | `no_owner` | `true` for bodies nobody owns, such as authorities |
 | `employees` | List of `{ "name", "role", "person_id", "is_decision_maker" }` |
 
+### `onlineAccounts`
+
+*1.7.* Accounts on social media and other sites. A platform with a username or a
+link is enough, and so is just a link to a known platform.
+
+| Field | |
+| --- | --- |
+| `id` | Number, only needed to find the account under `ids` afterwards |
+| `platform` | `x`, `instagram`, `facebook`, `tiktok`, `youtube`, `linkedin`, `telegram`, `vk`, `reddit`, `github`, `discord`, `snapchat`, `threads`, `bluesky`, `mastodon`, `steam`, `twitch` or `pinterest`. For any other site use its domain, such as `forum.example`. Taken from `url` when left out. |
+| `username` | Without the `@`. On Mastodon with the server: `ada@mastodon.social` |
+| `url` | Link to the profile. Filled in from the platform and username when left out |
+| `platform_user_id` | The platform's own id for the account |
+| `person_id` or `business_id` | Id of the owner in this file, one of the two. Leave both out when the owner is unknown |
+| `display_name`, `linked_email`, `linked_phone`, `notes` | Text |
+| `status` | `active`, `private`, `suspended`, `deleted` or `unknown` |
+| `created_on`, `first_seen`, `last_seen`, `last_checked` | Full or partial dates: `2019`, `2019-06` or `2019-06-15` |
+| `confidence`, `verification` | How sure it is that the account is the owner's, as for a link (see `relationships`) |
+| `evidence` | Where and when it was found: a list, as for a link |
+| `previous_usernames` | List of `{ "username", "until" }`, `until` being a full or partial date |
+
+Someone's accounts can still go in `osint_data` as `Social Media`. GHOST offers to
+turn those that name a known platform into online accounts.
+
 ### `cryptoWallets`
 
 | Field | |
@@ -113,7 +141,7 @@ The links between people, businesses and wallets.
 | --- | --- |
 | `source_type`, `target_type` | Required: `person`, `business` or `crypto_wallet` |
 | `source_id`, `target_id` | Required: ids from this file |
-| `relationship_type` | Required. GHOST ships `family`, `parent`, `child`, `spouse`, `sibling`, `friend`, `associate`, `employer`, `employee`, `board_member`, `enemy`, `suspect`, `witness`, `victim` and `other`; others work too, and an admin can add them under Settings → Data Model. |
+| `relationship_type` | Required. GHOST ships `family`, `parent`, `child`, `spouse`, `sibling`, `partner`, `guardian`, `ward`, `friend`, `associate`, `employer`, `employee`, `board_member`, `enemy`, `suspect`, `witness`, `victim` and `other`; others work too, and an admin can add them under Settings → Data Model. |
 | `note` | Text |
 | `case_name` | Text |
 | `confidence` | *1.6.* Whole number from 0 to 100 |
@@ -123,8 +151,9 @@ The links between people, businesses and wallets.
 
 `relationship_type` says what the **target** is to the source: `employer` from
 Ada to a person means that person is Ada's employer, and `parent` that they are
-Ada's parent. `parent`, `child`, `spouse` and `sibling` are built in since GHOST
-3.7.0.
+Ada's parent, and `guardian` their guardian. `parent`, `child`, `spouse` and
+`sibling` are built in since GHOST 3.7.0, `partner`, `guardian` and `ward` since
+3.8.0.
 
 **One exception:** when a business owns another business, the `owner` link goes
 from the owner to the business it owns. When a person owns a business, it goes

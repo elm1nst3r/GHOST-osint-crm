@@ -10,6 +10,7 @@ import { __iconData as wifi } from 'lucide-react/icons/wifi';
 import { __iconData as mail } from 'lucide-react/icons/mail';
 import { __iconData as phone } from 'lucide-react/icons/phone';
 import { __iconData as atSign } from 'lucide-react/icons/at-sign';
+import { __iconData as contact } from 'lucide-react/icons/contact';
 import { __iconData as globe } from 'lucide-react/icons/globe';
 import { __iconData as link } from 'lucide-react/icons/link';
 import { __iconData as network } from 'lucide-react/icons/network';
@@ -17,11 +18,11 @@ import { __iconData as fingerprint } from 'lucide-react/icons/fingerprint-patter
 
 export const NODE_ICONS = {
   person: user, business: building, crypto_wallet: wallet, asset: gem,
-  property: house, wireless_network: wifi, identifier: fingerprint,
+  property: house, wireless_network: wifi, online_account: atSign, identifier: fingerprint,
 };
 
 export const IDENTIFIER_ICONS = {
-  email: mail, phone, username: atSign, domain: globe, url: link, ip: network,
+  email: mail, phone, username: contact, domain: globe, url: link, ip: network, account: atSign,
 };
 
 const escapeAttr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

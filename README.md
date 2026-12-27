@@ -153,6 +153,21 @@ administrator can change their own membership. Full details in
 - **Business relationships**: Link to people and other businesses
 - **Address and contact management**: Full business profiles
 
+### 👤 Online Accounts
+- **Social media and other profiles** as records of their own: platform, username, link, account ID, display name, status, dates, linked email and phone
+- **Paste a profile link** and the platform and username are filled in for 18 platforms; any other site is kept under its domain
+- **Belongs to a person, a business or nobody yet**, with how sure you are, where it was found, and earlier usernames
+- **The same account under two people links them in the graph**, however its link was written
+- **Username patterns**: someone's habits (stem, numbers such as a birth year, separators), suggestions of who may belong together with the reasons, and variations to try by hand
+- **Nothing is fetched**: GHOST never contacts a platform; a profile only opens when you click its link
+
+### 🔑 Leaked Credentials
+- **Off by default**: an administrator switches it on in Settings → Security, after setting `SECRETS_KEY`. Check first that you may keep such data: some countries restrict it
+- **Per login**: service, leak, where you found it, and the password, its hash, or only that it was exposed
+- **Password reuse**: see when the same password is on several logins, and get a suggestion when an uncommon one points to the same person
+- **Encrypted**, shown only to project owners, managers and administrators, each time logged; never in lists, searches, API tokens or MCP
+- **Out of the way**: move a password out of a saved record; exports and reports leave them out unless you ask
+
 ### 🪙 Crypto Wallet Tracking
 - **Wallet entities**: address, network/chain, label, and free-form tags (suspicious, exchange, mixer, scam…)
 - **14 networks**, recognised from the address: Bitcoin, Ethereum, Solana, Tron, BNB Smart Chain, Polygon, Litecoin, Bitcoin Cash, Dogecoin, Monero, Zcash, XRP Ledger, TON and Nano; add your own in the Data Model
@@ -422,7 +437,7 @@ GHOST-osint-crm/
 │   └── security-headers.conf    # Content-Security-Policy and other page headers
 ├── backend/                     # Node.js/Express API
 │   ├── server.js                # App entry point
-│   ├── routes/                  # 26 route modules (people, cases, projects, files, crypto wallets, assets, transactions, API docs…)
+│   ├── routes/                  # 32 route modules (people, cases, projects, files, online accounts, leaked credentials, crypto wallets, assets, transactions, API docs…)
 │   ├── middleware/              # Auth, audit, rate limiters, Zod schemas & validation
 │   ├── migrations/              # Knex schema migrations, applied automatically at startup
 │   ├── services/                # Geocoding providers, update check, archived-project retention

@@ -3,11 +3,19 @@ import { useTranslation } from 'react-i18next';
 import { Download, Upload, CheckCircle, AlertTriangle, RefreshCw } from 'lucide-react';
 import { exportAPI, importAPI } from '../../utils/api';
 import { useProject } from '../../contexts/ProjectContext';
+import { useModules } from '../../contexts/ModulesContext';
 import { formatDateTime } from '../../utils/format';
 
 const ImportExportTab = () => {
   const { t } = useTranslation();
   const { activeProjectId, activeProject } = useProject();
+  const { leaksOn } = useModules();
+  // Leaked credentials go in only when asked, encrypted with a passphrase.
+  const [withLeaks, setWithLeaks] = useState(false);
+  const [exportPassphrase, setExportPassphrase] = useState('');
+  const [importPassphrase, setImportPassphrase] = useState('');
+  const sealing = leaksOn && withLeaks;
+  const cannotExport = sealing && exportPassphrase.length < 8;
   const [isExporting, setIsExporting] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
   const [exportSuccess, setExportSuccess] = useState(false);
@@ -22,7 +30,7 @@ const ImportExportTab = () => {
     try {
       setIsExporting(true);
       setExportSuccess(false);
-      await exportAPI.export(projectId);
+      await exportAPI.export(projectId, sealing ? exportPassphrase : '');
       setExportSuccess(true);
       setTimeout(() => setExportSuccess(false), 3000);
     } catch (error) {
@@ -44,7 +52,9 @@ const ImportExportTab = () => {
       Object.entries(data.data).forEach(([key, arr]) => {
         if (Array.isArray(arr)) counts[key] = arr.length;
       });
+      setImportPassphrase('');
       setImportPreview({
+        leaks: data.leakedCredentials?.sealed ? data.leakedCredentials.count : 0,
         version: data.version,
         exportDate: data.exportDate,
         fileName: file.name,
@@ -70,7 +80,7 @@ const ImportExportTab = () => {
       setImportSuccess(false);
       setImportResult(null);
       setShowImportPreview(false);
-      const result = await importAPI.import(importPreview.rawData, activeProjectId);
+      const result = await importAPI.import(leaksOn && importPassphrase ? { ...importPreview.rawData, passphrase: importPassphrase } : importPreview.rawData, activeProjectId);
       setImportPreview(null);
       // Records were skipped: show which instead of reloading them out of sight.
       if (result?.partial) {
@@ -95,17 +105,31 @@ const ImportExportTab = () => {
         <p className="text-sm text-gray-600 dark:text-slate-400 mb-4">
           {t('settings.importExport.exportDescription')}
         </p>
+        {leaksOn && (
+          <div className="mb-4 space-y-2">
+            <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-300">
+              <input type="checkbox" checked={withLeaks} onChange={(e) => setWithLeaks(e.target.checked)} className="h-4 w-4 rounded-sm" />{t('leaks.export.include')}
+            </label>
+            {withLeaks && (
+              <label className="block text-sm text-gray-700 dark:text-slate-300 max-w-sm">
+                {t('leaks.export.passphrase')}
+                <input type="password" value={exportPassphrase} onChange={(e) => setExportPassphrase(e.target.value)} autoComplete="new-password" maxLength={500} className="input-base w-full mt-1" />
+                <span className="block mt-1 text-xs text-gray-600 dark:text-slate-400">{t('leaks.export.passphraseHint')}</span>
+              </label>
+            )}
+          </div>
+        )}
         <div className="flex flex-wrap gap-2">
           {activeProject && (
-            <button onClick={() => handleExport(activeProjectId)} disabled={isExporting} className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 flex items-center disabled:opacity-50 disabled:cursor-not-allowed">
+            <button onClick={() => handleExport(activeProjectId)} disabled={isExporting || cannotExport} className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 flex items-center disabled:opacity-50 disabled:cursor-not-allowed">
               <Download className="w-4 h-4 me-2" />{t('settings.importExport.exportProject', { name: activeProject.name })}
             </button>
           )}
-          <button onClick={() => handleExport()} disabled={isExporting} className={`px-4 py-2 rounded-md flex items-center disabled:opacity-50 disabled:cursor-not-allowed ${activeProject ? 'border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-700' : 'bg-blue-600 text-white hover:bg-blue-700'}`}>
+          <button onClick={() => handleExport()} disabled={isExporting || cannotExport} className={`px-4 py-2 rounded-md flex items-center disabled:opacity-50 disabled:cursor-not-allowed ${activeProject ? 'border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-700' : 'bg-blue-600 text-white hover:bg-blue-700'}`}>
             {isExporting ? <><div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current me-2"></div>{t('settings.importExport.exporting')}</> : <><Download className="w-4 h-4 me-2" />{t('settings.importExport.exportAllData')}</>}
           </button>
         </div>
-        <p className="text-xs text-gray-500 dark:text-slate-400 mt-2">{t('settings.importExport.exportNotIncluded')}</p>
+        <p className="text-xs text-gray-500 dark:text-slate-400 mt-2">{t('settings.importExport.exportNotIncluded')}{leaksOn && !withLeaks && ` ${t('leaks.export.notIncluded')}`}</p>
         {exportSuccess && <div className="mt-2 flex items-center text-green-600 text-sm"><CheckCircle className="w-4 h-4 me-1" />{t('settings.importExport.exportSuccess')}</div>}
       </div>
 
@@ -185,6 +209,18 @@ const ImportExportTab = () => {
                   ))}
                 </div>
               </div>
+              {importPreview.leaks > 0 && (
+                <div className="border-t pt-4 text-sm text-gray-700 dark:text-slate-300">
+                  <p>{t('leaks.import.found', { count: importPreview.leaks })} {!leaksOn && t('leaks.import.off')}</p>
+                  {leaksOn && (
+                    <label className="block mt-2 max-w-sm">
+                      {t('leaks.import.passphrase')}
+                      <input type="password" value={importPassphrase} onChange={(e) => setImportPassphrase(e.target.value)} autoComplete="off" maxLength={500} className="input-base w-full mt-1" />
+                      <span className="block mt-1 text-xs text-gray-600 dark:text-slate-400">{t('leaks.import.passphraseHint')}</span>
+                    </label>
+                  )}
+                </div>
+              )}
               <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
                 <div className="flex items-start">
                   <AlertTriangle className="w-5 h-5 text-amber-600 me-2 shrink-0 mt-0.5" />

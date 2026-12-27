@@ -11,18 +11,18 @@ export const FALLBACK_THEME = {
   selected: '#fbbf24', hover: '#fb7185', nodeText: '#e2e8f0',
   node: {
     person: '#60a5fa', business: '#4ade80', crypto_wallet: '#c084fc', asset: '#fb923c',
-    property: '#2dd4bf', wireless_network: '#38bdf8', identifier: '#94a3b8',
+    property: '#2dd4bf', wireless_network: '#38bdf8', online_account: '#818cf8', identifier: '#94a3b8',
   },
   edge: {
     family: '#34d399', friend: '#60a5fa', enemy: '#f87171', associate: '#64748b',
     employer: '#a78bfa', employee: '#c4b5fd', suspect: '#f87171', witness: '#fbbf24', victim: '#f472b6',
     owner: '#4ade80', owns_business: '#22c55e', board_member: '#a855f7', owns_property: '#14b8a6',
-    transaction: '#22d3ee', holds: '#f97316', uses_network: '#0ea5e9', identifier: '#64748b', other: '#475569',
+    transaction: '#22d3ee', holds: '#f97316', uses_network: '#0ea5e9', has_account: '#6366f1', identifier: '#64748b', other: '#475569',
   },
   matrix: false,
 };
 
-const NODE_VAR = { crypto_wallet: 'wallet', wireless_network: 'wireless' };
+const NODE_VAR = { crypto_wallet: 'wallet', wireless_network: 'wireless', online_account: 'account' };
 const cssName = (type) => type.replace(/_/g, '-');
 
 // The theme's graph colours, read from the element's computed style.
@@ -52,7 +52,7 @@ const LAYER_LINE = {
 };
 
 // Types whose direction means something get an arrow.
-const DIRECTED = ['owner', 'owns_business', 'owns_property', 'board_member', 'employee', 'employer', 'parent', 'child', 'holds', 'transaction'];
+const DIRECTED = ['owner', 'owns_business', 'owns_property', 'board_member', 'employee', 'employer', 'parent', 'child', 'guardian', 'ward', 'holds', 'transaction'];
 
 // `transitions: false` for big graphs: Cytoscape animates a style transition
 // element by element, which on thousands of elements takes seconds.
@@ -117,6 +117,7 @@ export function buildStylesheet(theme = FALLBACK_THEME, { transitions = true } =
     { selector: 'node.t-asset', style: { shape: 'round-diamond' } },
     { selector: 'node.t-property', style: { shape: 'round-pentagon' } },
     { selector: 'node.t-wireless_network', style: { shape: 'round-triangle' } },
+    { selector: 'node.t-online_account', style: { shape: 'round-octagon' } },
     // Someone from another project (cross-project link): dashed outline.
     { selector: 'node.foreign', style: { 'border-style': 'dashed' } },
     { selector: 'node.focus', style: { 'border-width': 4, 'border-color': t.selected } },
