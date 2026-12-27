@@ -36,6 +36,7 @@
     "expandSidebar": "Expand the menu"
   },
   "common": {
+    "amountInvalid": "Enter the value as a number like 1250 or 0.005, without thousands separators.",
     "loading": "در حال بارگذاری...",
     "loadingEllipsis": "در حال بارگذاری…",
     "loadMoreRemaining": "بارگذاری بیشتر ({{count}} باقی‌مانده)",
