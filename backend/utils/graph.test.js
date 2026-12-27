@@ -262,7 +262,7 @@ describe('online accounts', () => {
     const g = await build([account(5, 'x', 'ring', { person_id: 1, verification: 'confirmed' }), account(6, 'x', 'gollum')], ['online_account']);
     expect(edges(g)).toEqual(['person:1>online_account:5']);
     expect(g.edges[0]).toMatchObject({ type: 'has_account', verification: 'confirmed' });
-    expect(g.nodes.find((n) => n.id === 'online_account:6')).toMatchObject({ label: 'gollum', category: 'X (Twitter)', degree: 0 });
+    expect(g.nodes.find((n) => n.id === 'online_account:6')).toMatchObject({ label: 'gollum', category: 'X (Twitter)', platform: 'x', degree: 0 });
   });
 
   test('the same username on two platforms links nobody; the same account and phone do', async () => {

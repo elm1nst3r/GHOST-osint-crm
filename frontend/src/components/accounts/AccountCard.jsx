@@ -6,6 +6,7 @@ import { onlineAccountsAPI } from '../../utils/api';
 import { useUI } from '../../contexts/UIContext';
 import { useData } from '../../contexts/DataContext';
 import { platformName } from '../../utils/platforms';
+import PlatformIcon from './PlatformIcon';
 import { isWebUrl } from '../../utils/linkDetails';
 import { accountName, accountTitle, ownerName } from '../../utils/onlineAccounts';
 
@@ -55,8 +56,8 @@ export function AccountCard({ account, showOwner = true }) {
   return (
     <li className="group bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg p-4 min-w-0">
       <div className="flex items-start justify-between gap-2">
-        <button type="button" onClick={() => setSelectedOnlineAccountForDetail(account)} className="min-w-0 text-start font-semibold text-gray-900 dark:text-slate-100 hover:underline">
-          <bdi className="block truncate">{accountName(account)}</bdi>
+        <button type="button" onClick={() => setSelectedOnlineAccountForDetail(account)} className="min-w-0 flex items-center gap-x-2 text-start font-semibold text-gray-900 dark:text-slate-100 hover:underline">
+          <PlatformIcon platform={account.platform} className="w-5 h-5 shrink-0" /><bdi className="block truncate">{accountName(account)}</bdi>
         </button>
         <span className="flex shrink-0 reveal-on-hover transition-opacity">
           <button type="button" onClick={() => setEditingOnlineAccount(account)} title={t('common.edit')} aria-label={t('onlineAccounts.editNamed', { name: accountTitle(account) })} className={`${button} text-gray-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-700`}><Edit2 className="w-4 h-4" /></button>

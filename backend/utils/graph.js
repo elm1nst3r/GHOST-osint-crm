@@ -68,7 +68,7 @@ function entityNode(type, row, projectId) {
     case 'wireless_network':
       return { ...base, label: row.ssid || row.bssid || `#${row.id}`, category: row.network_type ?? null };
     case 'online_account':
-      return { ...base, label: row.username || row.display_name || row.platform_user_id || row.url, category: platformName(row.platform) };
+      return { ...base, label: row.username || row.display_name || row.platform_user_id || row.url, category: platformName(row.platform), platform: row.platform };
     default:
       return { ...base, label: `#${row.id}` };
   }

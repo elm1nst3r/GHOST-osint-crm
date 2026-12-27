@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import { onlineAccountsAPI } from '../../utils/api';
 import { useData } from '../../contexts/DataContext';
+import PlatformIcon from './PlatformIcon';
 import { platformName } from '../../utils/platforms';
 import { accountName, ownerName } from '../../utils/onlineAccounts';
 
@@ -51,7 +52,7 @@ const MoveEntriesDialog = ({ entries, showPerson = false, onMoved = null, onClos
               <label className="flex items-start gap-x-3 p-2 rounded-md cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-700/60">
                 <input type="checkbox" className="mt-1" checked={!skipped.has(i)} onChange={() => toggle(i)} />
                 <span className="min-w-0 text-sm">
-                  <span className="block text-gray-900 dark:text-slate-100"><bdi>{platformName(e.platform)}: {accountName(e)}</bdi>{showPerson && <bdi className="text-gray-600 dark:text-slate-400"> · {ownerName(e)}</bdi>}</span>
+                  <span className="block text-gray-900 dark:text-slate-100"><PlatformIcon platform={e.platform} className="w-4 h-4 inline-block align-text-bottom me-1.5" /><bdi>{platformName(e.platform)}: {accountName(e)}</bdi>{showPerson && <bdi className="text-gray-600 dark:text-slate-400"> · {ownerName(e)}</bdi>}</span>
                   <span className="block text-xs text-gray-600 dark:text-slate-400 break-all">{e.type}: <bdi>{e.value}</bdi></span>
                 </span>
               </label>

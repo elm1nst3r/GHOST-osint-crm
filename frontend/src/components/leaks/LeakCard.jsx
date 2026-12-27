@@ -2,8 +2,9 @@
 // Show asks for it, and the server logs who did.
 import { useEffect, useState, useTransition } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AtSign, Building2, Edit2, Eye, EyeOff, Trash2, User, UserRoundX } from 'lucide-react';
+import { Building2, Edit2, Eye, EyeOff, Trash2, User, UserRoundX } from 'lucide-react';
 import { leakedCredentialsAPI } from '../../utils/api';
+import PlatformIcon from '../accounts/PlatformIcon';
 import { platformName } from '../../utils/platforms';
 import { ownerName } from '../../utils/onlineAccounts';
 import { leakFound, leakOrigin, leakTitle, SHOWN_FOR_MS } from '../../utils/leakedCredentials';
@@ -81,7 +82,7 @@ const LeakCard = ({ credential: c, showOwner = true, onEdit, onChanged }) => {
         ))}
       </dl>
       {c.notes && <p className="mt-2 text-sm text-gray-700 dark:text-slate-300 whitespace-pre-wrap break-words" dir="auto">{c.notes}</p>}
-      {c.account_id && <p className="mt-2 text-sm text-gray-600 dark:text-slate-400 flex items-center gap-x-1.5 min-w-0"><AtSign className="w-4 h-4 shrink-0" /><bdi className="truncate">{platformName(c.account_platform)}{c.account_username && `: ${c.account_username}`}</bdi></p>}
+      {c.account_id && <p className="mt-2 text-sm text-gray-600 dark:text-slate-400 flex items-center gap-x-1.5 min-w-0"><PlatformIcon platform={c.account_platform} className="w-4 h-4 shrink-0" /><bdi className="truncate">{platformName(c.account_platform)}{c.account_username && `: ${c.account_username}`}</bdi></p>}
       {showOwner && (
         <p className="mt-2 text-sm text-gray-600 dark:text-slate-400 flex items-center gap-x-1.5 min-w-0">
           <Owner className="w-4 h-4 shrink-0" /><bdi className="truncate">{ownerName(c) || t('onlineAccounts.ownerUnknown')}</bdi>

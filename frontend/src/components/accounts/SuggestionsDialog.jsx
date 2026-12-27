@@ -4,7 +4,8 @@
 import { useEffect, useState, useTransition } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { AtSign, Building2, KeyRound, User, X } from 'lucide-react';
+import { Building2, KeyRound, User, X } from 'lucide-react';
+import PlatformIcon from './PlatformIcon';
 import { usernamesAPI } from '../../utils/api';
 import { useData } from '../../contexts/DataContext';
 import { formatPersonName } from '../../utils/personName';
@@ -20,15 +21,15 @@ const TONE = {
   medium: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
   weak: 'bg-gray-100 text-gray-700 dark:bg-slate-700 dark:text-slate-300',
 };
-const ICON = { person: User, business: Building2, online_account: AtSign, leaked_credential: KeyRound };
+const ICON = { person: User, business: Building2, leaked_credential: KeyRound };
 
 const Side = ({ side }) => {
-  const Icon = ICON[side.type];
+  const Icon = ICON[side.type] || PlatformIcon;
   const name = side.type === 'person' ? formatPersonName(side, `#${side.id}`) : side.type === 'business' ? side.name
     : side.type === 'leaked_credential' ? [side.login, side.service].filter(Boolean).join(' · ') : accountTitle(side);
   return (
     <span className="flex items-center gap-x-1.5 min-w-0">
-      <Icon className="w-4 h-4 shrink-0 text-gray-500 dark:text-slate-400" /><bdi className="font-medium text-gray-900 dark:text-slate-100 break-words min-w-0">{name}</bdi>
+      <Icon {...(Icon === PlatformIcon ? { platform: side.platform } : {})} className="w-4 h-4 shrink-0 text-gray-500 dark:text-slate-400" /><bdi className="font-medium text-gray-900 dark:text-slate-100 break-words min-w-0">{name}</bdi>
       {side.url && <span className="text-xs max-w-40"><ProfileLink url={side.url} /></span>}
     </span>
   );
