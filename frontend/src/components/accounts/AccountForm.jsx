@@ -2,16 +2,17 @@
 // platform and username (utils/onlineAccounts.js).
 import { useEffect, useId, useState, useTransition } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AtSign, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { onlineAccountsAPI, casesAPI } from '../../utils/api';
 import { useData } from '../../contexts/DataContext';
 import { useProject } from '../../contexts/ProjectContext';
-import { PLATFORMS } from '../../utils/platforms';
+import { PLATFORMS, platformFor } from '../../utils/platforms';
 import { localToday } from '../../utils/format';
 import {
   ACCOUNT_DATES, ACCOUNT_STATUSES, accountDraft, accountPayload, accountProblem, changeDraft, ownerName, replacedUsername,
 } from '../../utils/onlineAccounts';
 import { LinkDetailFields } from '../links/LinkDetails';
+import PlatformIcon from './PlatformIcon';
 import OwnerFields from './OwnerFields';
 
 // preset: the owner a new account starts with ({ person_id | business_id, project_id }).
@@ -74,7 +75,7 @@ const AccountForm = ({ account = null, preset = null, onClose }) => {
     <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-2 md:p-4">
       <div role="dialog" aria-modal="true" aria-label={t(account ? 'onlineAccounts.editTitle' : 'onlineAccounts.addTitle')} className="bg-white dark:bg-slate-800 rounded-lg shadow-2xl border border-gray-200 dark:border-slate-700 w-full max-w-2xl max-h-[90vh] flex flex-col">
         <div className="p-4 md:p-5 border-b border-gray-200 dark:border-slate-700 flex justify-between items-center">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-x-2"><AtSign className="w-5 h-5" />{t(account ? 'onlineAccounts.editTitle' : 'onlineAccounts.addTitle')}</h2>
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-x-2"><PlatformIcon platform={platformFor(draft.platform)?.id} className="w-5 h-5 shrink-0" />{t(account ? 'onlineAccounts.editTitle' : 'onlineAccounts.addTitle')}</h2>
           <button type="button" onClick={onClose} aria-label={t('common.close')} className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:text-slate-400 dark:hover:bg-slate-700"><X className="w-5 h-5" /></button>
         </div>
         <form onSubmit={submit} className="flex flex-col min-h-0">

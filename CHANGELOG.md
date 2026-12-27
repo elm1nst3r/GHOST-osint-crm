@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Platform symbols on online accounts:** X, Instagram, TikTok, Facebook and the
+  14 other platforms GHOST recognises show their own symbol in the lists, the
+  search and the graph. Any other site keeps the @.
+
 ### 🔄 Changed
 
 - **The Middle-earth test data covers the newer features:** online accounts

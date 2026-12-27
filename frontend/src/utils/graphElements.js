@@ -1,6 +1,7 @@
 // From GET /api/graph to what the graph draws (graph plan, phase 1): the
 // filters, layers and entity-type switches applied, then Cytoscape elements.
 // Pure, so it's unit-tested without a canvas.
+import { PLATFORM_ICONS } from './platformIcons';
 import { isTypeVisible, layerForType } from './edgeLayers';
 
 // Past this many entities a graph is "big": lighter layout and highlighting
@@ -152,6 +153,8 @@ export function toElements({ nodes, edges }, {
         classes: [
           `t-${n.type}`,
           n.type === 'identifier' ? `k-${n.kind}` : '',
+          // The platform's symbol; a site we have none for keeps the @.
+          Object.hasOwn(PLATFORM_ICONS, n.platform || '') ? `on-${n.platform}` : '',
           n.foreign ? 'foreign' : '',
           n.id === focusId ? 'focus' : '',
           marks?.match?.has(n.id) ? 'match' : '',

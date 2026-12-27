@@ -2,7 +2,8 @@
 // the theme. Cytoscape can't read CSS variables, so the --graph-* tokens
 // (themes/palette.js) are read once per theme and passed in here.
 import { mix } from '../themes/color';
-import { NODE_ICONS, IDENTIFIER_ICONS, iconUri } from './graphIcons';
+import { NODE_ICONS, IDENTIFIER_ICONS, iconUri, platformIconUri } from './graphIcons';
+import { PLATFORM_ICONS } from './platformIcons';
 import { EDGE_LAYERS, typesInLayer } from './edgeLayers';
 
 // GHOST's own colours, for when a variable is missing.
@@ -109,6 +110,9 @@ export function buildStylesheet(theme = FALLBACK_THEME, { transitions = true } =
   }
   for (const [kind, icon] of Object.entries(IDENTIFIER_ICONS)) {
     styles.push({ selector: `node.k-${kind}`, style: { 'background-image': iconUri(icon, t.node.identifier) } });
+  }
+  for (const id of Object.keys(PLATFORM_ICONS)) {
+    styles.push({ selector: `node.on-${id}`, style: { 'background-image': platformIconUri(id, t.node.online_account) } });
   }
   styles.push(
     { selector: 'node.t-identifier', style: { shape: 'round-rectangle', width: 26, height: 26, 'font-size': 10, color: mix(t.nodeText, t.bg, 0.75) } },

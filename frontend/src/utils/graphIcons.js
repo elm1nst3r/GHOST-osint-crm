@@ -15,6 +15,7 @@ import { __iconData as globe } from 'lucide-react/icons/globe';
 import { __iconData as link } from 'lucide-react/icons/link';
 import { __iconData as network } from 'lucide-react/icons/network';
 import { __iconData as fingerprint } from 'lucide-react/icons/fingerprint-pattern';
+import { PLATFORM_ICONS } from './platformIcons';
 
 export const NODE_ICONS = {
   person: user, business: building, crypto_wallet: wallet, asset: gem,
@@ -31,6 +32,10 @@ function nodeToSvg([tag, attrs, children = []]) {
   const a = Object.entries(attrs).filter(([k]) => k !== 'key').map(([k, v]) => ` ${k}="${escapeAttr(v)}"`).join('');
   return `<${tag}${a}>${children.map(nodeToSvg).join('')}</${tag}>`;
 }
+
+// A platform's symbol for its accounts, in the given colour.
+export const platformIconUri = (platform, color) => `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="${escapeAttr(color)}"><path d="${PLATFORM_ICONS[platform]}"/></svg>`)}`;
 
 // An icon as an SVG data URI in the given stroke colour.
 export function iconUri(icon, color) {

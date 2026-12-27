@@ -1,10 +1,11 @@
 // Everything known about one online account.
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AtSign, Building2, Edit2, User, X } from 'lucide-react';
+import { Building2, Edit2, User, X } from 'lucide-react';
 import { onlineAccountsAPI } from '../../utils/api';
 import { useUI } from '../../contexts/UIContext';
 import { useOpenEntity } from '../graph/useOpenEntity';
+import PlatformIcon from './PlatformIcon';
 import { platformName } from '../../utils/platforms';
 import { formatDate } from '../../utils/format';
 import { ACCOUNT_DATES, accountName, ownerName } from '../../utils/onlineAccounts';
@@ -43,7 +44,7 @@ const AccountDetailModal = ({ account: initial, onClose }) => {
       <div role="dialog" aria-modal="true" aria-label={accountName(account)} className="bg-white dark:bg-slate-800 rounded-lg shadow-2xl border border-gray-200 dark:border-slate-700 w-full max-w-2xl max-h-[90vh] flex flex-col">
         <div className="p-4 md:p-5 border-b border-gray-200 dark:border-slate-700 flex justify-between items-start gap-3">
           <div className="flex items-start gap-x-3 min-w-0">
-            <AtSign className="w-6 h-6 mt-0.5 shrink-0 text-gray-500 dark:text-slate-400" />
+            <PlatformIcon platform={account.platform} className="w-6 h-6 mt-0.5 shrink-0 text-gray-700 dark:text-slate-300" />
             <div className="min-w-0 space-y-1.5">
               <h2 className="text-xl font-bold text-gray-900 dark:text-white break-words"><bdi>{accountName(account)}</bdi></h2>
               <AccountChips account={account} />

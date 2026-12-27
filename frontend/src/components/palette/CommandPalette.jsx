@@ -12,6 +12,7 @@ import {
   CheckSquare, Paperclip, Wifi, Plus, SlidersHorizontal, NotebookPen, FolderOpen, Home, Users, Receipt,
   Wrench, Network, Map as MapIcon, Settings, AtSign,
 } from 'lucide-react';
+import PlatformIcon from '../accounts/PlatformIcon';
 import { searchAPI, filesAPI } from '../../utils/api';
 import { useUI } from '../../contexts/UIContext';
 import { useProject } from '../../contexts/ProjectContext';
@@ -20,6 +21,7 @@ import { useModules } from '../../contexts/ModulesContext';
 import { useScratchpad } from '../../contexts/ScratchpadContext';
 import { useOpenEntity } from '../graph/useOpenEntity';
 import { visibleNavGroups } from '../../utils/modules';
+import { platformFor } from '../../utils/platforms';
 import { phonePattern } from '../../utils/recordMatch';
 import {
   readRecent, pushRecent, filterItems, resultTarget, TYPE_MODULE,
@@ -143,7 +145,10 @@ const CommandPalette = ({ onClose, onOpenFile }) => {
   ].filter(Boolean);
 
   const recordItem = (r, hint) => ({
-    key: `rec:${r.type}:${r.id}`, icon: TYPE_ICON[r.type] || Search, label: r.title, sublabel: r.subtitle,
+    key: `rec:${r.type}:${r.id}`, icon: TYPE_ICON[r.type] || Search,
+    // An account's subtitle starts with its platform: the id in search results
+    // (search_doc_online_accounts), the name in recently opened ones (App).
+    platform: r.type === 'online_account' ? platformFor(r.subtitle?.split(' · ')[0])?.id : null, label: r.title, sublabel: r.subtitle,
     snippet: r.snippet, project: allProjects && r.project_id !== activeProjectId ? r.project_name : null,
     hint, marked: true, run: () => openRecord(r),
   });
@@ -259,7 +264,9 @@ const CommandPalette = ({ onClose, onOpenFile }) => {
                     onClick={() => item.run()}
                     className={`mx-2 px-2 py-2 rounded-lg flex items-start gap-x-3 cursor-pointer ${selected ? 'bg-slate-100 dark:bg-slate-700' : ''}`}
                   >
-                    <Icon className="w-4 h-4 mt-0.5 shrink-0 text-slate-500 dark:text-slate-400" />
+                    {item.platform
+                      ? <PlatformIcon platform={item.platform} className="w-4 h-4 mt-0.5 shrink-0 text-slate-500 dark:text-slate-400" />
+                      : <Icon className="w-4 h-4 mt-0.5 shrink-0 text-slate-500 dark:text-slate-400" />}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-baseline gap-x-2 min-w-0">
                         <bdi dir="auto" className="truncate text-sm text-slate-900 dark:text-slate-100">

@@ -172,3 +172,11 @@ describe('buildStylesheet', () => {
     expect(buildStylesheet(FALLBACK_THEME, { transitions: false }).some((r) => 'transition-property' in r.style)).toBe(false);
   });
 });
+
+test('an account shows its platform, and an unknown site the general icon', () => {
+  const nodes = [node('online_account:1', 'online_account', { platform: 'tiktok' }), node('online_account:2', 'online_account', { platform: 'forum.example' })];
+  const [a, b] = toElements({ nodes, edges: [] }, {}).map((e) => e.classes);
+  expect(a).toBe('t-online_account on-tiktok');
+  expect(b).toBe('t-online_account');
+  expect(buildStylesheet(FALLBACK_THEME).some((s) => s.selector === 'node.on-tiktok')).toBe(true);
+});

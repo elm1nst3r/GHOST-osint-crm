@@ -7,6 +7,7 @@ import { ExternalLink, Lightbulb, Plus } from 'lucide-react';
 import { usernamesAPI } from '../../utils/api';
 import { useUI } from '../../contexts/UIContext';
 import { useData } from '../../contexts/DataContext';
+import PlatformIcon from './PlatformIcon';
 import { platformName } from '../../utils/platforms';
 import { habitText, placesToTry } from '../../utils/usernameLinks';
 import SuggestionsDialog from './SuggestionsDialog';
@@ -80,7 +81,7 @@ const UsernamePatterns = ({ owner, accounts }) => {
           <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
             {places.map((p) => (
               <li key={p.platform} className="flex items-center justify-between gap-2 text-sm">
-                <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={t('usernames.openOn', { username, platform: p.name })} className="text-accent-ink hover:underline inline-flex items-center gap-x-1">{p.name}<ExternalLink className="w-3.5 h-3.5" /></a>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={t('usernames.openOn', { username, platform: p.name })} className="text-accent-ink hover:underline inline-flex items-center gap-x-1.5"><PlatformIcon platform={p.platform} className="w-4 h-4 shrink-0" />{p.name}<ExternalLink className="w-3.5 h-3.5" /></a>
                 <button type="button" onClick={() => setShowAddOnlineAccountForm({ ...owner, platform: p.platform, username, url: p.url })} title={t('usernames.addFound')} aria-label={`${t('usernames.addFound')}: ${p.name}`}
                   className="p-1.5 rounded-md text-gray-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-700"><Plus className="w-4 h-4" /></button>
               </li>
